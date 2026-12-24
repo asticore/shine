@@ -1,4 +1,4 @@
-/*! Shine widgets v1.0.0 | MIT | github.com/asticore/shine */
+/*! Shine widgets v1.1.0 | MIT | github.com/asticore/shine */
 @layer shine.tokens, shine.reset, shine.base, shine.components, shine.utilities;
 
 @layer shine.components {
@@ -55,7 +55,7 @@
 .table-selectable tbody tr[aria-selected="true"] > :first-child { box-shadow: inset 3px 0 0 var(--sh-tone, var(--sh-primary)); }
 .table :is(input[type="checkbox"], .checkbox) { vertical-align: middle; }
 
-/* Column resize handle: <th><span class="dt-resize"></span></th>; JS (Effix) sets the width */
+/* Column resize handle: <th><span class="dt-resize"></span></th>; JS (such as Spark) sets the width */
 .table th:has(> .dt-resize) { position: relative; }
 .dt-resize {
   position: absolute;
@@ -347,7 +347,7 @@
 /* ./widgets/skeleton.css */
 /* Skeleton — static placeholder shapes: .skeleton plus .skeleton-text, .skeleton-title, .skeleton-avatar,
    .skeleton-card, .skeleton-line (last line shorter via :last-child in .skeleton-text group).
-   Static by design; Effix adds the shimmer by animating the --sh-skeleton-shine custom property / background.
+   Static by design; for a moving shimmer use Spark (spark-shimmer).
    Knobs: --sh-skeleton-bg, --sh-skeleton-radius. */
 
 .skeleton {

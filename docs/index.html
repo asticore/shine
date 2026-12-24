@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shine CSS – ultra-light, pure-CSS framework</title>
-<meta name="description" content="Shine is an ultra-light, pure-CSS framework: utility classes, ready-made components and master design knobs. About 17 KB gzipped, no JavaScript required. Try the live theme builder and class playground.">
+<meta name="description" content="Shine is an ultra-light, pure-CSS framework: utility classes, ready-made components and master design knobs. About 17.5 KB gzipped, no JavaScript required. Try the live theme builder and class playground.">
 <meta name="theme-color" content="#4f46e5">
 <link rel="canonical" href="https://asticore.github.io/shine/docs/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shine CSS">
 <meta property="og:title" content="Shine CSS – ultra-light, pure-CSS framework">
-<meta property="og:description" content="Utility classes, ready-made components and master design knobs in about 17 KB gzipped. Build a theme live and export it.">
+<meta property="og:description" content="Utility classes, ready-made components and master design knobs in about 17.5 KB gzipped. Build a theme live and export it.">
 <meta property="og:url" content="https://asticore.github.io/shine/docs/">
 <meta property="og:image" content="https://asticore.github.io/shine/docs/logo.svg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../dist/shine.min.css">
+<link rel="stylesheet" href="../dist/shine-widgets.min.css">
 <style>
 /* Only what Shine does not ship: color-input chrome, code font, glow, sticky-on-desktop, iframe frame */
 section[id]{scroll-margin-top:4.5rem}
@@ -63,13 +64,13 @@ pre{white-space:pre;tab-size:2}
   <div class="container mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
     <div class="lg:col-span-3 stack gap-6">
       <p class="cluster gap-2">
-        <span class="badge badge-solid">17 KB gzipped</span>
+        <span class="badge badge-solid">17.5 KB gzipped</span>
         <span class="badge tone-success">0 KB JavaScript</span>
         <span class="badge tone-neutral">MIT</span>
       </p>
       <h1 id="h-hero" class="text-6xl font-extrabold tracking-tight m-0"><span class="text-gradient">Shine</span><span class="sr-only"> CSS framework</span></h1>
       <p class="lead m-0 max-w-xl">Ultra-light, pure-CSS framework: utility classes, ready-made components and master design knobs.</p>
-      <p class="text-muted m-0 max-w-xl">The whole framework is one stylesheet of <strong class="text-default">17 KB gzipped</strong> (measured with <code>node build.js</code>). Modals, drawers, dropdowns, tooltips and accordions run on native HTML, so there is nothing to compile and no script to load.</p>
+      <p class="text-muted m-0 max-w-xl">The whole framework is one stylesheet of <strong class="text-default">17.5 KB gzipped</strong> (measured with <code>node build.js</code>). Modals, drawers, dropdowns, tooltips and accordions run on native HTML, so there is nothing to compile and no script to load.</p>
       <div class="cluster gap-3">
         <a class="btn btn-lg" href="reference.html">Get started</a>
         <a class="btn btn-lg btn-outline" href="https://github.com/asticore/shine">GitHub</a>
@@ -78,7 +79,7 @@ pre{white-space:pre;tab-size:2}
       <div>
         <p class="label" id="l-install">Drop it in your &lt;head&gt;</p>
         <div class="flex items-stretch gap-2 max-w-xl" role="group" aria-labelledby="l-install">
-          <code class="flex-1 min-w-0 overflow-x-auto whitespace-nowrap bg-surface-2 border rounded-lg px-3 py-2 text-sm" id="install-code" tabindex="0">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@v1.0.0/dist/shine.min.css"&gt;</code>
+          <code class="flex-1 min-w-0 overflow-x-auto whitespace-nowrap bg-surface-2 border rounded-lg px-3 py-2 text-sm" id="install-code" tabindex="0">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@v1.1.0/dist/shine.min.css"&gt;</code>
           <button class="btn btn-outline flex-none" type="button" data-copy="#install-code">Copy</button>
         </div>
       </div>
@@ -483,16 +484,16 @@ pre{white-space:pre;tab-size:2}
 <div class="card-header flex flex-wrap items-center justify-between gap-2"><h3 class="card-title m-0 text-base" id="demo-modal">Modal</h3><span class="text-xs text-muted cluster gap-1"><code>modal</code> <code>modal-header</code> <code>modal-body</code> <code>modal-footer</code></span></div>
 <div class="card-body cluster gap-3 flex-1 content-start">
 <button class="btn" type="button" command="show-modal" commandfor="g-modal">Open modal</button>
-<dialog id="g-modal" class="modal" aria-labelledby="g-modal-t">
+<dialog id="g-modal" class="modal" closedby="any" aria-labelledby="g-modal-t">
   <div class="modal-header"><h4 class="card-title m-0" id="g-modal-t">Modal title</h4><button class="btn-close" type="button" command="close" commandfor="g-modal" aria-label="Close"></button></div>
-  <div class="modal-body">Native dialog: Esc or the backdrop closes it and focus is trapped by the browser.</div>
+  <div class="modal-body">Native dialog: Esc or a click outside closes it and focus is trapped by the browser.</div>
   <div class="modal-footer"><button class="btn btn-ghost" type="button" command="close" commandfor="g-modal">Cancel</button><button class="btn" type="button" command="close" commandfor="g-modal">OK</button></div>
 </dialog>
 </div>
 <details class="border-t"><summary class="px-4 py-2 text-sm cursor-pointer text-muted">Code</summary><pre class="m-0 p-4 bg-surface-2 overflow-x-auto text-sm" tabindex="0"><code>&lt;button class="btn" type="button" command="show-modal" commandfor="g-modal"&gt;Open modal&lt;/button&gt;
-&lt;dialog id="g-modal" class="modal" aria-labelledby="g-modal-t"&gt;
+&lt;dialog id="g-modal" class="modal" closedby="any" aria-labelledby="g-modal-t"&gt;
   &lt;div class="modal-header"&gt;&lt;h4 class="card-title m-0" id="g-modal-t"&gt;Modal title&lt;/h4&gt;&lt;button class="btn-close" type="button" command="close" commandfor="g-modal" aria-label="Close"&gt;&lt;/button&gt;&lt;/div&gt;
-  &lt;div class="modal-body"&gt;Native dialog: Esc or the backdrop closes it and focus is trapped by the browser.&lt;/div&gt;
+  &lt;div class="modal-body"&gt;Native dialog: Esc or a click outside closes it and focus is trapped by the browser.&lt;/div&gt;
   &lt;div class="modal-footer"&gt;&lt;button class="btn btn-ghost" type="button" command="close" commandfor="g-modal"&gt;Cancel&lt;/button&gt;&lt;button class="btn" type="button" command="close" commandfor="g-modal"&gt;OK&lt;/button&gt;&lt;/div&gt;
 &lt;/dialog&gt;</code></pre></details>
 </article>
@@ -705,6 +706,96 @@ pre{white-space:pre;tab-size:2}
 &lt;ul class="grid grid-cols-1 sm:grid-cols-3 grid-hairline list-none p-0 m-0 w-full"&gt;&lt;li class="p-4"&gt;One&lt;/li&gt;&lt;li class="p-4"&gt;Two&lt;/li&gt;&lt;li class="p-4"&gt;Three&lt;/li&gt;&lt;/ul&gt;
 &lt;div class="full-bleed bg-surface-2 py-6 text-center"&gt;Full-bleed band&lt;/div&gt;</code></pre></details>
 </article>
+<article class="flex flex-col card card-flat lg:col-span-2 min-w-0" aria-labelledby="demo-data-table">
+<div class="card-header flex flex-wrap items-center justify-between gap-2"><h3 class="card-title m-0 text-base" id="demo-data-table">Data table <span class="badge">widgets add-on</span></h3><span class="text-xs text-muted cluster gap-1"><code>dt</code> <code>dt-toolbar</code> <code>dt-pagebar</code> <code>table-selectable</code></span></div>
+<div class="card-body cluster gap-3 flex-1 content-start">
+<div class="dt w-full">
+  <div class="dt-toolbar"><input class="input dt-search" type="search" placeholder="Search" aria-label="Search people"><span class="dt-spacer"></span><button class="btn btn-sm btn-outline" type="button">Columns</button></div>
+  <div class="table-wrap"><table class="table table-hover">
+    <thead><tr><th scope="col" aria-sort="ascending">Name</th><th scope="col" aria-sort="none">Plan</th></tr></thead>
+    <tbody><tr><td>Ada</td><td>Pro</td></tr><tr class="active"><td>Lin</td><td>Free</td></tr></tbody>
+  </table></div>
+  <div class="dt-pagebar"><span>1-2 of 2</span><ul class="pagination"><li><span aria-current="page">1</span></li></ul></div>
+</div>
+</div>
+<details class="border-t"><summary class="px-4 py-2 text-sm cursor-pointer text-muted">Code</summary><pre class="m-0 p-4 bg-surface-2 overflow-x-auto text-sm" tabindex="0"><code>&lt;div class="dt w-full"&gt;
+  &lt;div class="dt-toolbar"&gt;&lt;input class="input dt-search" type="search" placeholder="Search" aria-label="Search people"&gt;&lt;span class="dt-spacer"&gt;&lt;/span&gt;&lt;button class="btn btn-sm btn-outline" type="button"&gt;Columns&lt;/button&gt;&lt;/div&gt;
+  &lt;div class="table-wrap"&gt;&lt;table class="table table-hover"&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th scope="col" aria-sort="ascending"&gt;Name&lt;/th&gt;&lt;th scope="col" aria-sort="none"&gt;Plan&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Ada&lt;/td&gt;&lt;td&gt;Pro&lt;/td&gt;&lt;/tr&gt;&lt;tr class="active"&gt;&lt;td&gt;Lin&lt;/td&gt;&lt;td&gt;Free&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+  &lt;/table&gt;&lt;/div&gt;
+  &lt;div class="dt-pagebar"&gt;&lt;span&gt;1-2 of 2&lt;/span&gt;&lt;ul class="pagination"&gt;&lt;li&gt;&lt;span aria-current="page"&gt;1&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</article>
+<article class="flex flex-col card card-flat min-w-0" aria-labelledby="demo-stepper">
+<div class="card-header flex flex-wrap items-center justify-between gap-2"><h3 class="card-title m-0 text-base" id="demo-stepper">Stepper <span class="badge">widgets add-on</span></h3><span class="text-xs text-muted cluster gap-1"><code>stepper</code> <code>step</code> <code>step-marker</code> <code>step-label</code></span></div>
+<div class="card-body cluster gap-3 flex-1 content-start">
+<ol class="stepper w-full">
+  <li class="step done"><span class="step-marker"></span><span class="step-label">Account</span></li>
+  <li class="step" aria-current="step"><span class="step-marker"></span><span class="step-label">Details</span></li>
+  <li class="step"><span class="step-marker"></span><span class="step-label">Done</span></li>
+</ol>
+</div>
+<details class="border-t"><summary class="px-4 py-2 text-sm cursor-pointer text-muted">Code</summary><pre class="m-0 p-4 bg-surface-2 overflow-x-auto text-sm" tabindex="0"><code>&lt;ol class="stepper w-full"&gt;
+  &lt;li class="step done"&gt;&lt;span class="step-marker"&gt;&lt;/span&gt;&lt;span class="step-label"&gt;Account&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="step" aria-current="step"&gt;&lt;span class="step-marker"&gt;&lt;/span&gt;&lt;span class="step-label"&gt;Details&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="step"&gt;&lt;span class="step-marker"&gt;&lt;/span&gt;&lt;span class="step-label"&gt;Done&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;</code></pre></details>
+</article>
+<article class="flex flex-col card card-flat min-w-0" aria-labelledby="demo-timeline">
+<div class="card-header flex flex-wrap items-center justify-between gap-2"><h3 class="card-title m-0 text-base" id="demo-timeline">Timeline <span class="badge">widgets add-on</span></h3><span class="text-xs text-muted cluster gap-1"><code>timeline</code> <code>timeline-item</code> <code>timeline-marker</code></span></div>
+<div class="card-body cluster gap-3 flex-1 content-start">
+<ol class="timeline">
+  <li class="timeline-item"><span class="timeline-marker tone-success">1</span><span class="timeline-date">January</span><div class="timeline-body"><strong>Kickoff</strong></div></li>
+  <li class="timeline-item" aria-current="step"><span class="timeline-marker"></span><span class="timeline-date">March</span><div class="timeline-body"><strong>Beta</strong></div></li>
+  <li class="timeline-item pending"><span class="timeline-marker"></span><span class="timeline-date">June</span><div class="timeline-body"><strong>Launch</strong></div></li>
+</ol>
+</div>
+<details class="border-t"><summary class="px-4 py-2 text-sm cursor-pointer text-muted">Code</summary><pre class="m-0 p-4 bg-surface-2 overflow-x-auto text-sm" tabindex="0"><code>&lt;ol class="timeline"&gt;
+  &lt;li class="timeline-item"&gt;&lt;span class="timeline-marker tone-success"&gt;1&lt;/span&gt;&lt;span class="timeline-date"&gt;January&lt;/span&gt;&lt;div class="timeline-body"&gt;&lt;strong&gt;Kickoff&lt;/strong&gt;&lt;/div&gt;&lt;/li&gt;
+  &lt;li class="timeline-item" aria-current="step"&gt;&lt;span class="timeline-marker"&gt;&lt;/span&gt;&lt;span class="timeline-date"&gt;March&lt;/span&gt;&lt;div class="timeline-body"&gt;&lt;strong&gt;Beta&lt;/strong&gt;&lt;/div&gt;&lt;/li&gt;
+  &lt;li class="timeline-item pending"&gt;&lt;span class="timeline-marker"&gt;&lt;/span&gt;&lt;span class="timeline-date"&gt;June&lt;/span&gt;&lt;div class="timeline-body"&gt;&lt;strong&gt;Launch&lt;/strong&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;/ol&gt;</code></pre></details>
+</article>
+<article class="flex flex-col card card-flat min-w-0" aria-labelledby="demo-calendar">
+<div class="card-header flex flex-wrap items-center justify-between gap-2"><h3 class="card-title m-0 text-base" id="demo-calendar">Calendar <span class="badge">widgets add-on</span></h3><span class="text-xs text-muted cluster gap-1"><code>calendar</code> <code>calendar-grid</code> <code>calendar-day</code></span></div>
+<div class="card-body cluster gap-3 flex-1 content-start">
+<div class="calendar">
+  <div class="calendar-head"><span>March</span></div>
+  <div class="calendar-grid">
+    <span class="calendar-dow">Mo</span><span class="calendar-dow">Tu</span><span class="calendar-dow">We</span><span class="calendar-dow">Th</span><span class="calendar-dow">Fr</span><span class="calendar-dow">Sa</span><span class="calendar-dow">Su</span>
+    <button type="button" class="calendar-day today">2</button><button type="button" class="calendar-day has-event">3</button><button type="button" class="calendar-day range-start">4</button><button type="button" class="calendar-day in-range">5</button><button type="button" class="calendar-day range-end">6</button><button type="button" class="calendar-day">7</button><button type="button" class="calendar-day">8</button>
+  </div>
+</div>
+</div>
+<details class="border-t"><summary class="px-4 py-2 text-sm cursor-pointer text-muted">Code</summary><pre class="m-0 p-4 bg-surface-2 overflow-x-auto text-sm" tabindex="0"><code>&lt;div class="calendar"&gt;
+  &lt;div class="calendar-head"&gt;&lt;span&gt;March&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="calendar-grid"&gt;
+    &lt;span class="calendar-dow"&gt;Mo&lt;/span&gt;&lt;span class="calendar-dow"&gt;Tu&lt;/span&gt;&lt;span class="calendar-dow"&gt;We&lt;/span&gt;&lt;span class="calendar-dow"&gt;Th&lt;/span&gt;&lt;span class="calendar-dow"&gt;Fr&lt;/span&gt;&lt;span class="calendar-dow"&gt;Sa&lt;/span&gt;&lt;span class="calendar-dow"&gt;Su&lt;/span&gt;
+    &lt;button type="button" class="calendar-day today"&gt;2&lt;/button&gt;&lt;button type="button" class="calendar-day has-event"&gt;3&lt;/button&gt;&lt;button type="button" class="calendar-day range-start"&gt;4&lt;/button&gt;&lt;button type="button" class="calendar-day in-range"&gt;5&lt;/button&gt;&lt;button type="button" class="calendar-day range-end"&gt;6&lt;/button&gt;&lt;button type="button" class="calendar-day"&gt;7&lt;/button&gt;&lt;button type="button" class="calendar-day"&gt;8&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</article>
+<article class="flex flex-col card card-flat min-w-0" aria-labelledby="demo-star-rating">
+<div class="card-header flex flex-wrap items-center justify-between gap-2"><h3 class="card-title m-0 text-base" id="demo-star-rating">Star rating <span class="badge">widgets add-on</span></h3><span class="text-xs text-muted cluster gap-1"><code>rating</code> <code>rating-input</code></span></div>
+<div class="card-body cluster gap-3 flex-1 content-start">
+<span class="rating" role="img" aria-label="3.5 out of 5" style="--sh-rating:3.5"></span>
+<div class="rating-input rating-lg" role="radiogroup" aria-label="Your rating">
+  <input type="radio" name="g-rate" id="g-r1"><label for="g-r1">1</label><input type="radio" name="g-rate" id="g-r2"><label for="g-r2">2</label><input type="radio" name="g-rate" id="g-r3"><label for="g-r3">3</label><input type="radio" name="g-rate" id="g-r4" checked><label for="g-r4">4</label><input type="radio" name="g-rate" id="g-r5"><label for="g-r5">5</label>
+</div>
+</div>
+<details class="border-t"><summary class="px-4 py-2 text-sm cursor-pointer text-muted">Code</summary><pre class="m-0 p-4 bg-surface-2 overflow-x-auto text-sm" tabindex="0"><code>&lt;span class="rating" role="img" aria-label="3.5 out of 5" style="--sh-rating:3.5"&gt;&lt;/span&gt;
+&lt;div class="rating-input rating-lg" role="radiogroup" aria-label="Your rating"&gt;
+  &lt;input type="radio" name="g-rate" id="g-r1"&gt;&lt;label for="g-r1"&gt;1&lt;/label&gt;&lt;input type="radio" name="g-rate" id="g-r2"&gt;&lt;label for="g-r2"&gt;2&lt;/label&gt;&lt;input type="radio" name="g-rate" id="g-r3"&gt;&lt;label for="g-r3"&gt;3&lt;/label&gt;&lt;input type="radio" name="g-rate" id="g-r4" checked&gt;&lt;label for="g-r4"&gt;4&lt;/label&gt;&lt;input type="radio" name="g-rate" id="g-r5"&gt;&lt;label for="g-r5"&gt;5&lt;/label&gt;
+&lt;/div&gt;</code></pre></details>
+</article>
+<article class="flex flex-col card card-flat min-w-0" aria-labelledby="demo-skeleton">
+<div class="card-header flex flex-wrap items-center justify-between gap-2"><h3 class="card-title m-0 text-base" id="demo-skeleton">Skeleton <span class="badge">widgets add-on</span></h3><span class="text-xs text-muted cluster gap-1"><code>skeleton</code> <code>skeleton-avatar</code> <code>skeleton-title</code> <code>skeleton-text</code></span></div>
+<div class="card-body cluster gap-3 flex-1 content-start">
+<div class="flex gap-3 items-start w-full" aria-busy="true"><span class="skeleton skeleton-avatar"></span><div class="flex-1"><span class="skeleton skeleton-title"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span></div></div>
+</div>
+<details class="border-t"><summary class="px-4 py-2 text-sm cursor-pointer text-muted">Code</summary><pre class="m-0 p-4 bg-surface-2 overflow-x-auto text-sm" tabindex="0"><code>&lt;div class="flex gap-3 items-start w-full" aria-busy="true"&gt;&lt;span class="skeleton skeleton-avatar"&gt;&lt;/span&gt;&lt;div class="flex-1"&gt;&lt;span class="skeleton skeleton-title"&gt;&lt;/span&gt;&lt;span class="skeleton skeleton-text"&gt;&lt;/span&gt;&lt;span class="skeleton skeleton-text"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
+</article>
     </div>
   </div>
 </section>
@@ -721,7 +812,7 @@ pre{white-space:pre;tab-size:2}
       <li class="card"><div class="card-body stack gap-2"><span class="avatar" aria-hidden="true">01</span><h3 class="card-title m-0">Master knobs</h3><p class="text-muted m-0">Brand color, theme, corner level, shadow depth and density set once on <code>&lt;html&gt;</code>. Everything follows.</p></div></li>
       <li class="card"><div class="card-body stack gap-2"><span class="avatar tone-accent" aria-hidden="true">02</span><h3 class="card-title m-0">Utilities without a compiler</h3><p class="text-muted m-0">Write <code>flex</code>, <code>p-4</code> and <code>md:grid-cols-3</code> straight in your HTML. Nothing to install.</p></div></li>
       <li class="card"><div class="card-body stack gap-2"><span class="avatar tone-success" aria-hidden="true">03</span><h3 class="card-title m-0">Components without JavaScript</h3><p class="text-muted m-0">Modals, drawers, dropdowns, tooltips, toasts, accordions: native <code>dialog</code>, <code>popover</code> and <code>details</code>.</p></div></li>
-      <li class="card"><div class="card-body stack gap-2"><span class="avatar tone-info" aria-hidden="true">04</span><h3 class="card-title m-0">17 KB gzipped</h3><p class="text-muted m-0">Smaller than most hero images. Trim it further with <code>node build.js --only=...</code>.</p></div></li>
+      <li class="card"><div class="card-body stack gap-2"><span class="avatar tone-info" aria-hidden="true">04</span><h3 class="card-title m-0">17.5 KB gzipped</h3><p class="text-muted m-0">Smaller than most hero images. Trim it further with <code>node build.js --only=...</code>.</p></div></li>
       <li class="card"><div class="card-body stack gap-2"><span class="avatar tone-warning" aria-hidden="true">05</span><h3 class="card-title m-0">Accessible by default</h3><p class="text-muted m-0">Semantic HTML targets, visible focus rings, a skip link, reduced-motion and print styles.</p></div></li>
       <li class="card"><div class="card-body stack gap-2"><span class="avatar tone-danger" aria-hidden="true">06</span><h3 class="card-title m-0">No specificity fights</h3><p class="text-muted m-0">Built on CSS cascade layers: your unlayered CSS beats Shine without <code>!important</code>.</p></div></li>
     </ul>

@@ -1,7 +1,7 @@
 {
   "name": "shine-css",
-  "version": "1.0.0",
-  "description": "Ultra-light pure-CSS framework (~17 KB gzip): utility classes, ready-made components and master design knobs. No JavaScript, no build step.",
+  "version": "1.1.0",
+  "description": "Ultra-light pure-CSS framework (~17.5 KB gzip): utility classes, ready-made components and master design knobs. No JavaScript, no build step.",
   "style": "dist/shine.min.css",
   "main": "dist/shine.min.css",
   "unpkg": "dist/shine.min.css",

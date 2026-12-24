@@ -52,7 +52,7 @@
 <div class="prose max-w-none">
 <p>Shine is a pure-CSS utility framework. Add one stylesheet and use class names. There is no JavaScript to load and no build step to run.</p>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/asticore/shine@v1.0.0/dist/shine.min.css&quot;&gt;</code></pre>
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/asticore/shine@v1.1.0/dist/shine.min.css&quot;&gt;</code></pre>
 <div class="prose max-w-none">
 <h3>How classes combine</h3>
 <p>A component class gives you the base look. Modifier classes change it. Tone classes recolor it. Utilities adjust it locally.</p>
@@ -152,7 +152,7 @@
 </section>
 <section id="components" aria-labelledby="h-components" class="space-y-8">
 <h2 id="h-components" class="text-3xl font-bold tracking-tight">Components</h2>
-<p class="max-w-prose">Eight small files. Each example below is live, followed by its exact HTML and a table of every class in the source file.</p>
+<p class="max-w-prose">Each example below is live, followed by its exact HTML and a table of every class in the source file.</p>
 <section id="c-layout" aria-labelledby="h-c-layout" class="space-y-4">
 <h3 id="h-c-layout" class="text-2xl font-semibold">Layout primitives</h3>
 <p class="max-w-prose">Easy-to-use building blocks for spacing and page width. Gap, width and section padding follow <code>--sh-stack-gap</code>, <code>--sh-center-max</code> and <code>--sh-section-gap</code>; utilities such as <code>gap-2</code> or <code>py-4</code> override them.</p>
@@ -440,12 +440,12 @@
 <div class="card card-flat overflow-hidden">
 <div class="card-header"><h4 class="font-semibold m-0">Modal</h4></div><div class="card-body flex flex-wrap items-center gap-3">
 <button class="btn" command="show-modal" commandfor="demo-modal">Open modal</button>
-<dialog id="demo-modal" class="modal" aria-labelledby="demo-modal-title">
+<dialog id="demo-modal" class="modal" closedby="any" aria-labelledby="demo-modal-title">
   <div class="modal-header">
     <h3 class="card-title" id="demo-modal-title">Modal title</h3>
     <button class="btn-close" command="close" commandfor="demo-modal" aria-label="Close"></button>
   </div>
-  <div class="modal-body">Esc or the backdrop closes it. Focus is trapped natively.</div>
+  <div class="modal-body">Esc closes it; closedby="any" adds a click outside. Focus is trapped natively.</div>
   <div class="modal-footer">
     <button class="btn btn-ghost" command="close" commandfor="demo-modal">Cancel</button>
     <button class="btn" command="close" commandfor="demo-modal">OK</button>
@@ -453,12 +453,12 @@
 </dialog>
 </div>
 <pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;button class=&quot;btn&quot; command=&quot;show-modal&quot; commandfor=&quot;demo-modal&quot;&gt;Open modal&lt;/button&gt;
-&lt;dialog id=&quot;demo-modal&quot; class=&quot;modal&quot; aria-labelledby=&quot;demo-modal-title&quot;&gt;
+&lt;dialog id=&quot;demo-modal&quot; class=&quot;modal&quot; closedby=&quot;any&quot; aria-labelledby=&quot;demo-modal-title&quot;&gt;
   &lt;div class=&quot;modal-header&quot;&gt;
     &lt;h3 class=&quot;card-title&quot; id=&quot;demo-modal-title&quot;&gt;Modal title&lt;/h3&gt;
     &lt;button class=&quot;btn-close&quot; command=&quot;close&quot; commandfor=&quot;demo-modal&quot; aria-label=&quot;Close&quot;&gt;&lt;/button&gt;
   &lt;/div&gt;
-  &lt;div class=&quot;modal-body&quot;&gt;Esc or the backdrop closes it. Focus is trapped natively.&lt;/div&gt;
+  &lt;div class=&quot;modal-body&quot;&gt;Esc closes it; closedby=&quot;any&quot; adds a click outside. Focus is trapped natively.&lt;/div&gt;
   &lt;div class=&quot;modal-footer&quot;&gt;
     &lt;button class=&quot;btn btn-ghost&quot; command=&quot;close&quot; commandfor=&quot;demo-modal&quot;&gt;Cancel&lt;/button&gt;
     &lt;button class=&quot;btn&quot; command=&quot;close&quot; commandfor=&quot;demo-modal&quot;&gt;OK&lt;/button&gt;
@@ -829,7 +829,7 @@
 </section>
 <section id="c-datatable" aria-labelledby="h-c-datatable" class="space-y-4">
 <h3 id="h-c-datatable" class="text-2xl font-semibold">Data table (widgets add-on)</h3>
-<p class="max-w-prose">Extends <code>.table</code> for interactive grids. Load <code>dist/shine-widgets.min.css</code> after the core. Sort arrows come from <code>aria-sort</code>, selected rows from <code>aria-selected="true"</code>; Shine only styles, your script (or Effix <code>efx-table</code>) sets the attributes.</p>
+<p class="max-w-prose">Extends <code>.table</code> for interactive grids. Load <code>dist/shine-widgets.min.css</code> after the core. Sort arrows come from <code>aria-sort</code>, selected rows from <code>aria-selected="true"</code>; Shine only styles, your script (or <a class="link underline" href="https://github.com/asticore/spark">Spark</a>) sets the attributes.</p>
 <div class="card card-flat overflow-hidden">
 <div class="card-body grid gap-5">
 <div class="dt">
@@ -957,7 +957,7 @@
 </section>
 <section id="c-skeleton" aria-labelledby="h-c-skeleton" class="space-y-4">
 <h3 id="h-c-skeleton" class="text-2xl font-semibold">Skeleton (widgets add-on)</h3>
-<p class="max-w-prose">Static grey placeholder shapes shown while content loads. They do not animate; a script (Effix shimmer) can animate the background.</p>
+<p class="max-w-prose">Static grey placeholder shapes shown while content loads. They do not animate; for a moving shimmer use <a class="link underline" href="https://github.com/asticore/spark">Spark</a>.</p>
 <div class="card card-flat overflow-hidden">
 <div class="card-body grid gap-5">
 <div class="flex gap-3 items-start" aria-busy="true"><span class="skeleton skeleton-avatar"></span><div class="flex-1"><span class="skeleton skeleton-title"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span></div></div>

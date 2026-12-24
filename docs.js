@@ -223,12 +223,12 @@ const COMPONENTS = [
 </div>
 <div class="toast tone-info">A static toast is just a card notice.</div>`, note: 'Showing needs a trigger: a <code>popovertarget</code> button works with no JS, but opening one automatically (after a save, say) needs <code>el.showPopover()</code>; popover="manual" does not auto-dismiss, so call <code>hidePopover()</code> after a timeout if you want that.' },
       { title: 'Modal', html: `<button class="btn" command="show-modal" commandfor="demo-modal">Open modal</button>
-<dialog id="demo-modal" class="modal" aria-labelledby="demo-modal-title">
+<dialog id="demo-modal" class="modal" closedby="any" aria-labelledby="demo-modal-title">
   <div class="modal-header">
     <h3 class="card-title" id="demo-modal-title">Modal title</h3>
     <button class="btn-close" command="close" commandfor="demo-modal" aria-label="Close"></button>
   </div>
-  <div class="modal-body">Esc or the backdrop closes it. Focus is trapped natively.</div>
+  <div class="modal-body">Esc closes it; closedby="any" adds a click outside. Focus is trapped natively.</div>
   <div class="modal-footer">
     <button class="btn btn-ghost" command="close" commandfor="demo-modal">Cancel</button>
     <button class="btn" command="close" commandfor="demo-modal">OK</button>
@@ -402,7 +402,7 @@ const COMPONENTS = [
   },
   {
     id: 'datatable', file: 'datatable', title: 'Data table (widgets add-on)',
-    intro: 'Extends <code>.table</code> for interactive grids. Load <code>dist/shine-widgets.min.css</code> after the core. Sort arrows come from <code>aria-sort</code>, selected rows from <code>aria-selected="true"</code>; Shine only styles, your script (or Effix <code>efx-table</code>) sets the attributes.',
+    intro: 'Extends <code>.table</code> for interactive grids. Load <code>dist/shine-widgets.min.css</code> after the core. Sort arrows come from <code>aria-sort</code>, selected rows from <code>aria-selected="true"</code>; Shine only styles, your script (or <a class="link underline" href="https://github.com/asticore/spark">Spark</a>) sets the attributes.',
     desc: {
       dt: 'Bordered, rounded wrapper for toolbar + table + pagination bar.', 'dt-toolbar': 'Row above the table for search, filters and the column menu.',
       'dt-pagebar': 'Row below the table: row count on one side, .pagination on the other.', 'dt-search': 'Flexible search field slot in the toolbar.',
@@ -463,7 +463,7 @@ const COMPONENTS = [
   },
   {
     id: 'skeleton', file: 'skeleton', title: 'Skeleton (widgets add-on)',
-    intro: 'Static grey placeholder shapes shown while content loads. They do not animate; a script (Effix shimmer) can animate the background.',
+    intro: 'Static grey placeholder shapes shown while content loads. They do not animate; for a moving shimmer use <a class="link underline" href="https://github.com/asticore/spark">Spark</a>.',
     desc: { skeleton: 'Grey placeholder block; hides its children.', 'skeleton-text': 'One line of text (last line of a group is shorter).', 'skeleton-title': 'Heading-sized bar.', 'skeleton-avatar': 'Round avatar placeholder.', 'skeleton-card': 'Card-sized block.', 'skeleton-line': 'Thin 1px rule.' },
     examples: [{ html: `<div class="flex gap-3 items-start" aria-busy="true"><span class="skeleton skeleton-avatar"></span><div class="flex-1"><span class="skeleton skeleton-title"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span></div></div>`, wrap: 'grid gap-5' }],
   },
@@ -567,7 +567,7 @@ sections.push(`<section id="getting-started" aria-labelledby="h-getting-started"
 <div class="prose max-w-none">
 <p>Shine is a pure-CSS utility framework. Add one stylesheet and use class names. There is no JavaScript to load and no build step to run.</p>
 </div>
-${pre('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@v1.0.0/dist/shine.min.css">')}
+${pre('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@v1.1.0/dist/shine.min.css">')}
 <div class="prose max-w-none">
 <h3>How classes combine</h3>
 <p>A component class gives you the base look. Modifier classes change it. Tone classes recolor it. Utilities adjust it locally.</p>
@@ -654,7 +654,7 @@ ${table(['Class', 'What it does'], rows)}
 });
 sections.push(`<section id="components" aria-labelledby="h-components" class="space-y-8">
 <h2 id="h-components" class="text-3xl font-bold tracking-tight">Components</h2>
-<p class="max-w-prose">Eight small files. Each example below is live, followed by its exact HTML and a table of every class in the source file.</p>
+<p class="max-w-prose">Each example below is live, followed by its exact HTML and a table of every class in the source file.</p>
 ${compSections.join('\n')}
 </section>`);
 

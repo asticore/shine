@@ -50,7 +50,7 @@
 .table-selectable tbody tr[aria-selected="true"] > :first-child { box-shadow: inset 3px 0 0 var(--sh-tone, var(--sh-primary)); }
 .table :is(input[type="checkbox"], .checkbox) { vertical-align: middle; }
 
-/* Column resize handle: <th><span class="dt-resize"></span></th>; JS (Effix) sets the width */
+/* Column resize handle: <th><span class="dt-resize"></span></th>; JS (such as Spark) sets the width */
 .table th:has(> .dt-resize) { position: relative; }
 .dt-resize {
   position: absolute;

@@ -59,5 +59,11 @@ withBrowsers(process.argv.slice(2), async ({ browser, open, check }) => {
   await home.setViewportSize({ width: 360, height: 740 });
   const sw = await home.evaluate(() => document.documentElement.scrollWidth);
   check('homepage fits a 360px phone', sw <= 360, sw);
+  // The theme builder survives a damaged share link, and light colors do not leak into the dark theme
+  await home.goto('about:blank');
+  await home.goto('file://' + path.join(__dirname, '../docs/index.html') + '#b=%');
+  await home.$eval('[name="ls.bg"]', e => { e.value = '#ffeeee'; e.dispatchEvent(new Event('input', { bubbles: true })); });
+  const css = await home.$eval('#out-css', e => e.textContent);
+  check('builder export keeps the dark background', /\[data-theme="dark"\] \{\s*--sh-bg: #0b0f19/.test(css), css);
   check('homepage has no script errors', errors.length === 0, errors);
 });
