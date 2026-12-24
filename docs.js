@@ -223,12 +223,12 @@ const COMPONENTS = [
 </div>
 <div class="toast tone-info">A static toast is just a card notice.</div>`, note: 'Showing needs a trigger: a <code>popovertarget</code> button works with no JS, but opening one automatically (after a save, say) needs <code>el.showPopover()</code>; popover="manual" does not auto-dismiss, so call <code>hidePopover()</code> after a timeout if you want that.' },
       { title: 'Modal', html: `<button class="btn" command="show-modal" commandfor="demo-modal">Open modal</button>
-<dialog id="demo-modal" class="modal" aria-labelledby="demo-modal-title">
+<dialog id="demo-modal" class="modal" closedby="any" aria-labelledby="demo-modal-title">
   <div class="modal-header">
     <h3 class="card-title" id="demo-modal-title">Modal title</h3>
     <button class="btn-close" command="close" commandfor="demo-modal" aria-label="Close"></button>
   </div>
-  <div class="modal-body">Esc or the backdrop closes it. Focus is trapped natively.</div>
+  <div class="modal-body">Esc closes it; closedby="any" adds a click outside. Focus is trapped natively.</div>
   <div class="modal-footer">
     <button class="btn btn-ghost" command="close" commandfor="demo-modal">Cancel</button>
     <button class="btn" command="close" commandfor="demo-modal">OK</button>
@@ -309,7 +309,7 @@ const COMPONENTS = [
     desc: {
       accordion: 'Bordered stack of &lt;details&gt; items with a chevron.', table: 'Full-width table with row borders.',
       'table-striped': 'Zebra rows.', 'table-hover': 'Highlights the row under the pointer.',
-      'table-compact': 'Tighter cell padding.', 'table-wrap': 'Scroll container for a table. Give it max-h-* and the header row sticks.',
+      'table-compact': 'Tighter cell padding.', 'table-wrap': 'Scroll container for a table. Give it max-h-64 or max-h-96 and the header row sticks. Add tabindex="0", role="region" and an aria-label so keyboard users can scroll it.',
       'table-bordered': 'Borders on every cell.', 'table-borderless': 'No cell borders.',
       'table-sticky-col': 'Pins the first column while the table scrolls sideways (inside .table-wrap).',
       'table-stack': 'On phones, each row becomes a card. Put data-label="Column" on every td.',
@@ -326,7 +326,7 @@ const COMPONENTS = [
   <details><summary>Second item</summary><p>More content.</p></details>
 </div>
 
-<div class="table-wrap max-h-full">
+<div class="table-wrap max-h-64" tabindex="0" role="region" aria-label="Team">
   <table class="table table-striped table-hover table-stack">
     <caption>Team (sort arrows come from aria-sort; stacks into cards on phones)</caption>
     <thead><tr><th aria-sort="ascending">Name</th><th aria-sort="none">Role</th><th class="text-right">Commits</th></tr></thead>
@@ -402,7 +402,7 @@ const COMPONENTS = [
   },
   {
     id: 'datatable', file: 'datatable', title: 'Data table (widgets add-on)',
-    intro: 'Extends <code>.table</code> for interactive grids. Load <code>dist/shine-widgets.min.css</code> after the core. Sort arrows come from <code>aria-sort</code>, selected rows from <code>aria-selected="true"</code>; Shine only styles, your script (or Effix <code>efx-table</code>) sets the attributes.',
+    intro: 'Extends <code>.table</code> for interactive grids. Load <code>dist/shine-widgets.min.css</code> after the core. Sort arrows come from <code>aria-sort</code>, selected rows from <code>aria-selected="true"</code>; Shine only styles, your script (or <a class="link underline" href="https://github.com/asticore/spark">Spark</a>) sets the attributes.',
     desc: {
       dt: 'Bordered, rounded wrapper for toolbar + table + pagination bar.', 'dt-toolbar': 'Row above the table for search, filters and the column menu.',
       'dt-pagebar': 'Row below the table: row count on one side, .pagination on the other.', 'dt-search': 'Flexible search field slot in the toolbar.',
@@ -463,20 +463,20 @@ const COMPONENTS = [
   },
   {
     id: 'skeleton', file: 'skeleton', title: 'Skeleton (widgets add-on)',
-    intro: 'Static grey placeholder shapes shown while content loads. They do not animate; a script (Effix shimmer) can animate the background.',
+    intro: 'Static grey placeholder shapes shown while content loads. They do not animate; for a moving shimmer use <a class="link underline" href="https://github.com/asticore/spark">Spark</a>.',
     desc: { skeleton: 'Grey placeholder block; hides its children.', 'skeleton-text': 'One line of text (last line of a group is shorter).', 'skeleton-title': 'Heading-sized bar.', 'skeleton-avatar': 'Round avatar placeholder.', 'skeleton-card': 'Card-sized block.', 'skeleton-line': 'Thin 1px rule.' },
     examples: [{ html: `<div class="flex gap-3 items-start" aria-busy="true"><span class="skeleton skeleton-avatar"></span><div class="flex-1"><span class="skeleton skeleton-title"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span></div></div>`, wrap: 'grid gap-5' }],
   },
   {
     id: 'calendar', file: 'calendar', title: 'Calendar (widgets add-on)',
-    intro: 'Month grid of 7 columns. Week start is just the order of the weekday headers and the leading blank/outside days in your markup. Days are buttons with <code>aria-selected</code>, <code>today</code>, <code>outside</code>, <code>has-event</code> or range classes.',
-    desc: { calendar: 'Bordered month box.', 'calendar-head': 'Title row (month name, prev/next buttons).', 'calendar-grid': '7-column grid for weekday names and days.', 'calendar-dow': 'Weekday column heading.', 'calendar-day': 'A day cell (button).', today: 'Outlines today (or aria-current="date").', outside: 'Day from the neighbouring month.', 'in-range': 'Day inside a selected range.', 'range-start': 'First day of a range.', 'range-end': 'Last day of a range.', selected: 'Selected day (aria-selected="true" also works).', 'has-event': 'Adds an event dot under the number.', 'calendar-dots': 'Several event dots in a row.' },
+    intro: 'Month grid of 7 columns. Week start is just the order of the weekday headers and the leading blank/outside days in your markup. Days are buttons with <code>aria-pressed="true"</code> when selected, <code>today</code>, <code>outside</code>, <code>has-event</code> or range classes.',
+    desc: { calendar: 'Bordered month box.', 'calendar-head': 'Title row (month name, prev/next buttons).', 'calendar-grid': '7-column grid for weekday names and days.', 'calendar-dow': 'Weekday column heading.', 'calendar-day': 'A day cell (button).', today: 'Outlines today (or aria-current="date").', outside: 'Day from the neighbouring month.', 'in-range': 'Day inside a selected range.', 'range-start': 'First day of a range.', 'range-end': 'Last day of a range.', selected: 'Selected day (aria-pressed="true" does the same; use aria-selected="true" on role="gridcell").', 'has-event': 'Adds an event dot under the number.', 'calendar-dots': 'Several event dots in a row.' },
     examples: [{ html: `<div class="calendar">
   <div class="calendar-head"><button class="btn btn-sm btn-ghost" aria-label="Previous month">&lsaquo;</button><span>March 2025</span><button class="btn btn-sm btn-ghost" aria-label="Next month">&rsaquo;</button></div>
   <div class="calendar-grid">
     <span class="calendar-dow">Mo</span><span class="calendar-dow">Tu</span><span class="calendar-dow">We</span><span class="calendar-dow">Th</span><span class="calendar-dow">Fr</span><span class="calendar-dow">Sa</span><span class="calendar-dow">Su</span>
     <button class="calendar-day outside">24</button><button class="calendar-day outside">25</button><button class="calendar-day outside">26</button><button class="calendar-day outside">27</button><button class="calendar-day outside">28</button><button class="calendar-day">1</button><button class="calendar-day">2</button>
-    <button class="calendar-day today has-event">3</button><button class="calendar-day range-start">4</button><button class="calendar-day in-range">5</button><button class="calendar-day range-end">6</button><button class="calendar-day" disabled>7</button><button class="calendar-day" aria-selected="true">8</button><button class="calendar-day">9</button>
+    <button class="calendar-day today has-event">3</button><button class="calendar-day range-start">4</button><button class="calendar-day in-range">5</button><button class="calendar-day range-end">6</button><button class="calendar-day" disabled>7</button><button class="calendar-day" aria-pressed="true">8</button><button class="calendar-day">9</button>
   </div>
 </div>`, wrap: 'grid gap-5' }],
   },
@@ -484,7 +484,7 @@ const COMPONENTS = [
 
 /* ------------------------------------------------------------------ helpers */
 function classesOf(file) {
-  const css = stripComments(read(fs.existsSync(path.join(ROOT, `src/components/${file}.css`)) ? `src/components/${file}.css` : `src/widgets/${file}.css`)).replace(/@media print\s*\{[\s\S]*?\}\s*\}/g, '');
+  const css = stripComments(read(fs.existsSync(path.join(ROOT, `src/components/${file}.css`)) ? `src/components/${file}.css` : `src/widgets/${file}.css`)).replace(/@media (?:print|\(forced-colors: active\))\s*\{[\s\S]*?\}\s*\}/g, '');
   const found = [];
   for (const m of css.matchAll(/([^{}]+)\{[^{}]*\}/g)) {
     if (m[1].trim().startsWith('@')) continue;
@@ -497,7 +497,7 @@ function classesOf(file) {
 }
 
 const code = s => `<code class="font-mono text-sm bg-surface-2 px-1 rounded">${esc(s)}</code>`;
-const pre = s => `<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>${esc(s)}</code></pre>`;
+const pre = s => `<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>${esc(s)}</code></pre>`;
 const table = (head, rows, cls = 'table table-compact table-striped') =>
   `<div class="table-wrap"><table class="${cls}"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>\n${rows.join('\n')}\n</tbody></table></div>`;
 
@@ -522,7 +522,7 @@ function parseUtilities(css) {
     let d = 1, j = b + 1;
     while (d && j < css.length) { if (css[j] === '{') d++; else if (css[j] === '}') d--; j++; }
     const body = css.slice(b + 1, j - 1).trim(); i = j;
-    if (prelude.startsWith('@')) continue;
+    if (/^(@|:where\()/.test(prelude)) continue; // at-rules and shared plumbing are not classes
     rules.push({ sel: prelude, body, kinds: [...kinds], group });
   }
   return { header, rules };
@@ -567,7 +567,7 @@ sections.push(`<section id="getting-started" aria-labelledby="h-getting-started"
 <div class="prose max-w-none">
 <p>Shine is a pure-CSS utility framework. Add one stylesheet and use class names. There is no JavaScript to load and no build step to run.</p>
 </div>
-${pre('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@v1.0.0/dist/shine.min.css">')}
+${pre('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@v1.1.0/dist/shine.min.css">')}
 <div class="prose max-w-none">
 <h3>How classes combine</h3>
 <p>A component class gives you the base look. Modifier classes change it. Tone classes recolor it. Utilities adjust it locally.</p>
@@ -654,7 +654,7 @@ ${table(['Class', 'What it does'], rows)}
 });
 sections.push(`<section id="components" aria-labelledby="h-components" class="space-y-8">
 <h2 id="h-components" class="text-3xl font-bold tracking-tight">Components</h2>
-<p class="max-w-prose">Eight small files. Each example below is live, followed by its exact HTML and a table of every class in the source file.</p>
+<p class="max-w-prose">Each example below is live, followed by its exact HTML and a table of every class in the source file.</p>
 ${compSections.join('\n')}
 </section>`);
 
@@ -678,7 +678,7 @@ ${table(['Class', 'CSS', 'Variants'], u.rows, 'table table-compact table-hover u
 
 // 6. Variants
 const bpRows = Object.entries(BREAKPOINTS).map(([k, v]) => `<tr><td>${code(k + ':')}</td><td>${v}px and up</td><td>${code(`${k}:grid-cols-3`)}</td></tr>`);
-toc.push({ id: 'variants', label: 'Variants and cascade', sub: [{ id: 'v-responsive', label: 'Responsive' }, { id: 'v-state', label: 'Hover and focus' }, { id: 'v-layers', label: 'Cascade layers' }, { id: 'v-opacity', label: 'Opacity modifiers' }, { id: 'v-tailwind', label: 'Differences from Tailwind' }] });
+toc.push({ id: 'variants', label: 'Variants and cascade', sub: [{ id: 'v-responsive', label: 'Responsive' }, { id: 'v-state', label: 'Hover' }, { id: 'v-layers', label: 'Cascade layers' }, { id: 'v-opacity', label: 'Opacity modifiers' }, { id: 'v-tailwind', label: 'Differences from Tailwind' }] });
 sections.push(`<section id="variants" aria-labelledby="h-variants" class="space-y-8">
 <h2 id="h-variants" class="text-3xl font-bold tracking-tight">Variants and cascade</h2>
 <section id="v-responsive" aria-labelledby="h-v-responsive" class="space-y-3">
@@ -688,9 +688,9 @@ ${table(['Prefix', 'Min width', 'Example'], bpRows)}
 ${pre('<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">…</div>')}
 </section>
 <section id="v-state" aria-labelledby="h-v-state" class="space-y-3">
-<h3 id="h-v-state" class="text-xl font-semibold">Hover and focus</h3>
-<p class="max-w-prose">${code('hover:')} applies on pointer hover. ${code('focus:')} applies on <code>:focus-visible</code>, so it only shows for keyboard focus. They exist on colors, opacity, shadow and underline.</p>
-${pre('<a class="text-muted hover:text-primary focus:underline" href="#">Link</a>')}
+<h3 id="h-v-state" class="text-xl font-semibold">Hover</h3>
+<p class="max-w-prose">${code('hover:')} applies on pointer hover and exists on colors, opacity, shadow and underline. ${code('group-hover:')} applies when a parent with ${code('class="group"')} is hovered. Keyboard focus needs no class: every focusable element gets a visible ring.</p>
+${pre('<a class="text-muted hover:text-primary hover:underline" href="#">Link</a>')}
 <p class="max-w-prose">There is no <code>dark:</code> variant. Themes switch dark mode through tokens, so the same classes work in both.</p>
 </section>
 <section id="v-layers" aria-labelledby="h-v-layers" class="space-y-3">
@@ -713,7 +713,7 @@ ${pre('<div class="bg-primary bg-o-50 p-4">Half-transparent primary</div>')}
 <li><strong>Spacing scales</strong> with <code>--sh-space</code> (default .25rem): <code>p-4</code> is 4 units.</li>
 <li><strong>No arbitrary values</strong> like <code>w-[13px]</code>; use inline styles or your own CSS.</li>
 <li><strong>No <code>dark:</code> variant.</strong> Use <code>data-theme</code>.</li>
-<li><strong>Fewer variants.</strong> Only responsive on layout, hover and focus on colors and effects.</li>
+<li><strong>Fewer variants.</strong> Only responsive on layout, hover on colors and effects.</li>
 </ul>
 </section>
 </section>`);
@@ -769,7 +769,7 @@ ${tocHtml('list-none p-0 m-0 space-y-2')}
 <main id="main" class="lg:col-span-3 min-w-0 py-8 space-y-8">
 <header class="space-y-3">
 <h1 class="text-4xl font-bold tracking-tight">Shine CSS reference</h1>
-<p class="text-lg text-muted max-w-prose">Every class and data attribute in Shine, with live examples. This page is generated from the CSS source, so it always matches the code. <a class="link" href="index.html">Try the playground</a>.</p>
+<p class="text-lg text-muted max-w-prose">Every class and data attribute in Shine, with live examples. This page is generated from the CSS source, so it always matches the code. <a class="link underline" href="index.html">Try the playground</a>.</p>
 </header>
 ${sections.join('\n')}
 </main>
@@ -806,5 +806,14 @@ ${sections.join('\n')}
 
 fs.mkdirSync(path.join(ROOT, 'docs'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'docs/reference.html'), html);
+/* Every class used in the docs must exist in dist/ or in the page's own <style> (run build.js first) */
+const classNames = css => [...stripComments(css).matchAll(/\.((?:\\.|[A-Za-z_-])(?:\\.|[\w-])*)/g)].map(m => unesc(m[1]));
+const shipped = new Set(['group', 'util-table', ...classNames(read('dist/shine.css')), ...classNames(read('dist/shine-widgets.css'))]);
+for (const page of ['docs/index.html', 'docs/reference.html', 'README.md']) {
+  const src = read(page).replace(/&quot;/g, '"');
+  const known = new Set([...shipped, ...[...src.matchAll(/<style>([\s\S]*?)<\/style>/g)].flatMap(m => classNames(m[1]))]);
+  const unknown = new Set([...src.matchAll(/class="([^"$]*)"/g)].flatMap(m => m[1].split(/\s+/)).filter(c => c && !known.has(c)));
+  if (unknown.size) { console.error(`${page}: class not in the built CSS: ${[...unknown].join(', ')}`); process.exitCode = 1; }
+}
 warnings.forEach(w => console.warn('docs: ' + w));
 console.log(`docs/reference.html  ${(html.length / 1024).toFixed(1)} KB  (${utilCount} utility rules, ${tokens.length} tokens, ${knobs.size} knobs)`);

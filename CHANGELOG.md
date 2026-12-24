@@ -1,8 +1,31 @@
 # Changelog
 
-## Unreleased
+## v1.1.0
 
-### Widgets add-on (`dist/shine-widgets.min.css`, ~3 KB gzip, load after `shine.css`)
+### Fixed
+- `hidden` now hides every component and display utility
+- `-translate-x-1/2` and `-translate-y-1/2` combine
+- `stretched-link` inside `card-body`, `card-title` and other card parts covers the whole card
+- Sticky tables: the pinned corner cell stays on top; scrolling tables print in full
+- `data-theme="light"` and `"auto"` sections reset fully inside a dark page
+- Long modals keep their header and footer in view and open at the top
+- Tooltips wrap, and hidden ones no longer widen the page
+- Windows high-contrast mode shows switches, progress, ratings and selected items
+- Right-to-left layouts for navbar, breadcrumb, menus, dropdowns, select, switch, accordion and prose
+- `node build.js` rejects unknown options and module names, and accepts `components/layout`
+
+### Changed
+- Contrast: colored text is slightly stronger in both themes (`--sh-brand-text`); error hints, badges and link buttons pass AA in dark mode
+- Text fields use 16px on touch screens, so iPhones do not zoom on focus
+- Progress, meter, rating and skeleton tracks are darker
+- Navigation, table and prose spacing use logical (start/end) properties
+
+### Added
+- `max-h-64`, `max-h-96`
+- npm exports `shine-css/widgets` and `shine-css/dist/*`; the release attaches the widgets files
+- Tests for components, build options and accessibility
+
+### Widgets add-on (`dist/shine-widgets.min.css`, ~3.3 KB gzip, load after `shine.css`)
 Kept out of the core so `shine.min.css` stays within its 17.5 KB gzip budget.
 - Data table (#14): toolbar, search/filter slots, page bar, empty state, selectable rows, resize handle, comfortable density, sticky header
 - Timeline (#15): vertical, horizontal, alternating, icon/image/dot markers

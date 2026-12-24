@@ -1,4 +1,4 @@
-// Cross-browser smoke test for dist/shine.css.
+// Cross-browser smoke test for dist/shine.min.css, the file people load.
 // Usage: node tests/smoke.js [chromium|firefox|webkit ...]   (default: chromium)
 // Needs Playwright with the requested browsers installed.
 const fs = require('fs');
@@ -9,7 +9,7 @@ const root = path.join(__dirname, '..');
 const page = path.join(root, 'dist', '_smoke.html');
 const B = ['primary', 'secondary', 'accent', 'success', 'warning', 'danger', 'info'];
 
-const html = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shine.css"></head><body>
+const html = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shine.min.css"></head><body>
 <div data-radius="5"><button id="btn" class="btn">Button</button><div id="card" class="card">Card</div></div>
 <div data-btn-radius="5"><button id="pill" class="btn btn-outline tone-danger">Pill</button></div>
 <section id="dark" data-theme="dark" style="--sh-primary:#e11d48">

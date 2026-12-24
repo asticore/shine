@@ -9,9 +9,12 @@
 .bottom-full{bottom:100%}
 .inset-2{inset:calc(var(--sh-space)*2)}
 .inset-4{inset:calc(var(--sh-space)*4)}
-.-translate-x-1\/2{translate:-50% 0}
-.-translate-y-1\/2{translate:0 -50%}
-.-translate-1\/2{translate:-50% -50%}
+@property --sh-tx{syntax:"*";inherits:false}
+@property --sh-ty{syntax:"*";inherits:false}
+:where(.-translate-x-1\/2,.-translate-y-1\/2,.-translate-1\/2){translate:var(--sh-tx,0) var(--sh-ty,0)}
+.-translate-x-1\/2{--sh-tx:-50%}
+.-translate-y-1\/2{--sh-ty:-50%}
+.-translate-1\/2{--sh-tx:-50%;--sh-ty:-50%}
 .object-center{object-position:center}
 .object-top{object-position:top}
 .overflow-clip{overflow:clip}
@@ -33,6 +36,7 @@
 .border-separate{border-collapse:separate}
 .caption-top{caption-side:top}
 .caption-bottom{caption-side:bottom}
+@media print{.table-wrap{overflow:visible;max-height:none}}
 
 /* Logical / RTL-aware spacing and edges */
 .ps-0{padding-inline-start:0}

@@ -81,3 +81,4 @@
 .timeline-horizontal .timeline-marker { grid-row: 1; grid-column: 1; }
 .timeline-horizontal .timeline-date { grid-row: 2; grid-column: 1; line-height: inherit; }
 .timeline-horizontal .timeline-body { grid-row: 3; grid-column: 1; }
+@media (forced-colors: active) { .timeline-marker { border: 1px solid; } .timeline-item::before { background: CanvasText; } }

@@ -74,10 +74,12 @@
 .carousel-hide-bar::-webkit-scrollbar { display: none; }
 
 .stretched-link::after { content: ""; position: absolute; inset: 0; }
-:has(> .stretched-link), .card:has(.stretched-link) { position: relative; }
+/* The parent anchors the link, except inside the parts of a card: there the whole card does */
+:where(:has(> .stretched-link):not(.card-header, .card-body, .card-footer, .card-title)), .card:has(.stretched-link) { position: relative; }
 
 .indicator { position: relative; display: inline-flex; }
-.indicator-item { position: absolute; top: 0; right: 0; translate: 50% -50%; z-index: 1; }
+.indicator-item { position: absolute; top: 0; inset-inline-end: 0; translate: 50% -50%; z-index: 1; }
+.indicator-item:dir(rtl) { translate: -50% -50%; }
 
 .dot {
   display: inline-block;
@@ -123,4 +125,14 @@
 }
 @media (prefers-reduced-transparency: reduce) {
   .glass { background: var(--sh-surface); backdrop-filter: none; }
+}
+
+/* Windows high contrast: the system drops author backgrounds, so redraw what is only a background */
+@media (forced-colors: active) {
+  .switch, .progress, .meter, .segmented { border: 1px solid; }
+  .switch::before, .dot, .progress::-webkit-progress-value { background: CanvasText; }
+  .progress::-moz-progress-bar { background: CanvasText; }
+  .switch:checked,
+  :is(.tabs, .menu, .list-group, .pagination, .segmented) :is([aria-current], [aria-selected="true"], [aria-pressed="true"], .active, label:has(:checked)) { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .switch:checked::before { background: HighlightText; }
 }

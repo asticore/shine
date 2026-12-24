@@ -1,4 +1,4 @@
-/*! Shine CSS v1.0.0 | MIT | github.com/asticore/shine */
+/*! Shine CSS v1.1.0 | MIT | github.com/asticore/shine */
 @layer shine.tokens, shine.reset, shine.base, shine.components, shine.utilities;
 
 @layer shine.tokens {
@@ -32,6 +32,8 @@
   --sh-on-warning: #fff;
   --sh-on-danger: #fff;
   --sh-on-info: #fff;
+
+  --sh-brand-text: 90%;      /* share of brand color in colored text; the rest is --sh-text, for contrast */
 
   /* ---- Surfaces (light) ------------------------------------------------- */
   --sh-bg: #fff;          /* page */
@@ -78,19 +80,26 @@
    <section data-theme="dark"> just that section (it also paints its own bg)
    data-theme="auto"           follow the OS setting
    ------------------------------------------------------------------------ */
+/* Every theme sets the same tokens, so a section can flip back inside another theme */
+[data-theme="auto"],
 [data-theme="light"] {
-  --sh-brand-text: 100%;
+  --sh-brand-text: 90%;
   --sh-bg: #fff;
   --sh-surface: #f8fafc;
   --sh-surface-2: #f1f5f9;
   --sh-text: #0f172a;
   --sh-text-muted: #5f6e84;
   --sh-border: #e2e8f0;
+  --sh-shadow-1: 0 1px 2px rgb(0 0 0 / .06), 0 1px 3px rgb(0 0 0 / .08);
+  --sh-shadow-2: 0 2px 4px rgb(0 0 0 / .06), 0 4px 8px rgb(0 0 0 / .08);
+  --sh-shadow-3: 0 4px 8px rgb(0 0 0 / .06), 0 10px 20px rgb(0 0 0 / .10);
+  --sh-shadow-4: 0 8px 16px rgb(0 0 0 / .08), 0 20px 40px rgb(0 0 0 / .12);
+  --sh-shadow-5: 0 12px 24px rgb(0 0 0 / .10), 0 32px 64px rgb(0 0 0 / .18);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --sh-brand-text: 75%; /* brand-colored text mixes toward --sh-text for contrast */
+  --sh-brand-text: 65%;
   --sh-bg: #0b0f19;
   --sh-surface: #121826;
   --sh-surface-2: #1c2433;
@@ -107,7 +116,7 @@
 
 @media (prefers-color-scheme: dark) {
   [data-theme="auto"] {
-    --sh-brand-text: 75%;
+    --sh-brand-text: 65%;
     --sh-bg: #0b0f19;
     --sh-surface: #121826;
     --sh-surface-2: #1c2433;
@@ -294,7 +303,8 @@ hr {
 
 summary { display: list-item; }
 
-[hidden]:not([hidden="until-found"]) { display: none; }
+/* The only !important in Shine: without it .btn, .flex and other display rules (later layers) would show a hidden element */
+[hidden]:not([hidden="until-found"]) { display: none !important; }
 }
 
 @layer shine.base {
@@ -544,7 +554,7 @@ hr { border-color: var(--sh-border); }
 .btn-link:hover:where(:not(:disabled,[aria-disabled="true"])),
 .btn-link:active {
   background: transparent;
-  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)), black 15%);
+  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 45%, var(--sh-text));
 }
 
 .btn-block {
@@ -664,11 +674,17 @@ hr { border-color: var(--sh-border); }
 
 .select {
   appearance: none;
-  padding-right: calc(var(--sh-space) * 9);
+  padding-inline-end: calc(var(--sh-space) * 9);
   background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2394a3b8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='m5 8 5 5 5-5'/></svg>");
   background-repeat: no-repeat;
   background-position: right calc(var(--sh-space) * 2.5) center;
   background-size: 1.25em;
+}
+.select:dir(rtl) { background-position-x: calc(var(--sh-space) * 2.5); }
+
+/* iPhones zoom the page when a field under 16px gets focus */
+@media (pointer: coarse) {
+  .input, .select, .textarea { font-size: 1rem; }
 }
 
 .textarea {
@@ -703,20 +719,18 @@ hr { border-color: var(--sh-border); }
   content: "";
   position: absolute;
   top: .125rem;
-  left: .125rem;
+  inset-inline-start: .125rem;
   width: 1.25rem;
   height: 1.25rem;
   background-color: #fff;
   border-radius: 9999px;
   box-shadow: 0 1px 2px rgb(0 0 0 / .25);
-  transition: transform var(--sh-duration) var(--sh-ease);
+  transition: inset-inline-start var(--sh-duration) var(--sh-ease);
 }
 .switch:checked {
   background-color: var(--sh-tone, var(--sh-primary));
 }
-.switch:checked::before {
-  transform: translateX(1rem);
-}
+.switch:checked::before { inset-inline-start: 1.125rem; }
 .switch:disabled {
   opacity: .5;
   cursor: not-allowed;
@@ -742,7 +756,7 @@ hr { border-color: var(--sh-border); }
 }
 .is-invalid + .hint,
 [aria-invalid="true"] + .hint {
-  color: var(--sh-danger);
+  color: color-mix(in oklab, var(--sh-danger) 65%, var(--sh-text));
 }
 
 /* ---- Input group, range, file ------------------------------------------ */
@@ -816,7 +830,7 @@ hr { border-color: var(--sh-border); }
   border: var(--sh-border-width) solid transparent;
   border-radius: var(--sh-badge-radius, 9999px);
   background: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 15%, transparent);
-  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 75%, var(--sh-text));
+  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 65%, var(--sh-text));
   font-size: .75rem;
   font-weight: 600;
   line-height: 1.25;
@@ -831,7 +845,7 @@ hr { border-color: var(--sh-border); }
 .badge-outline {
   background: transparent;
   border-color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 60%, transparent);
-  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 75%, var(--sh-text));
+  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 65%, var(--sh-text));
 }
 
 .avatar {
@@ -942,6 +956,7 @@ hr { border-color: var(--sh-border); }
   border-radius: var(--sh-card-radius, var(--sh-radius));
   opacity: 0;
   transform: scale(.96);
+  scroll-padding-block: 5rem; /* keep focused fields clear of the pinned header and footer */
 }
 
 .modal-sm { max-width: min(24rem, 100% - 2rem); }
@@ -1007,6 +1022,11 @@ html:has(:modal) {
   gap: calc(var(--sh-space) * 2);
   border-top: var(--sh-border-width) solid var(--sh-border);
 }
+
+/* Long modals scroll their body; title and actions stay in view */
+.modal-header, .modal-footer { position: sticky; z-index: 1; background: var(--sh-surface); }
+.modal-header { top: 0; }
+.modal-footer { bottom: 0; }
 
 /* ---- Offcanvas (left by default) --------------------------------------- */
 .offcanvas {
@@ -1091,7 +1111,7 @@ html:has(:modal) {
 .dropdown-menu[popover] {
   position: absolute;
   top: 100%;
-  left: 0;
+  inset-inline-start: 0;
   z-index: 50;
   min-width: 12rem;
   margin-top: calc(var(--sh-space) * 1);
@@ -1103,8 +1123,7 @@ html:has(:modal) {
 }
 
 .dropdown-end > .menu {
-  left: auto;
-  right: 0;
+  inset-inline: auto 0;
 }
 
 /* Popover dropdown: <button popovertarget=id> + <div popover class="menu dropdown-menu">. Anchored to its invoker. */
@@ -1135,7 +1154,7 @@ html:has(:modal) {
   background: transparent;
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
   text-decoration: none;
 }
 
@@ -1173,17 +1192,23 @@ html:has(:modal) {
   font-size: .75rem;
   font-weight: 400;
   line-height: 1.4;
-  white-space: nowrap;
+  width: max-content;
+  max-width: min(16rem, 80vw);
+  white-space: normal;
   pointer-events: none;
+  display: none; /* a merely invisible tooltip would still widen the page */
   opacity: 0;
-  visibility: hidden;
   transform: translateX(-50%);
-  transition: opacity var(--sh-duration) var(--sh-ease), visibility var(--sh-duration);
+  transition: opacity var(--sh-duration) var(--sh-ease), display var(--sh-duration) allow-discrete;
 }
 
 [data-tooltip]:is(:hover, :focus-visible, :focus-within)::after {
+  display: block;
   opacity: 1;
-  visibility: visible;
+}
+
+@starting-style {
+  [data-tooltip]:is(:hover, :focus-visible, :focus-within)::after { opacity: 0; }
 }
 
 [data-tooltip-pos="bottom"]::after {
@@ -1277,7 +1302,7 @@ html:has(:modal) {
 }
 
 .navbar-end {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .breadcrumb {
@@ -1292,7 +1317,7 @@ html:has(:modal) {
 
 .breadcrumb li + li::before {
   content: "/";
-  margin-right: calc(var(--sh-space) * 2);
+  margin-inline-end: calc(var(--sh-space) * 2);
   color: var(--sh-text-muted);
 }
 
@@ -1437,7 +1462,7 @@ html:has(:modal) {
   flex: none;
   width: .5rem;
   height: .5rem;
-  margin-right: .25rem;
+  margin-inline-end: .25rem;
   border-right: 2px solid var(--sh-text-muted);
   border-bottom: 2px solid var(--sh-text-muted);
   transform: rotate(45deg);
@@ -1499,7 +1524,8 @@ html:has(:modal) {
 /* Scroll container; give it max-h-* for a sticky header, add .table-sticky-col for a pinned first column */
 .table-wrap { overflow: auto; }
 .table-wrap thead th { position: sticky; top: 0; z-index: 1; background: var(--sh-table-head-bg, var(--sh-bg)); }
-.table-sticky-col :is(th, td):first-child { position: sticky; left: 0; background: var(--sh-table-head-bg, var(--sh-bg)); }
+.table-sticky-col :is(th, td):first-child { position: sticky; inset-inline-start: 0; background: var(--sh-table-head-bg, var(--sh-bg)); }
+.table-sticky-col thead th:first-child { z-index: 2; }
 
 /* Stack rows as cards on phones: add data-label="Column" to each <td> */
 @media (max-width: 639.98px) {
@@ -1518,12 +1544,12 @@ html:has(:modal) {
   height: .5rem;
   border: 0;
   border-radius: 9999px;
-  background: var(--sh-surface-2);
+  background: color-mix(in oklab, var(--sh-text) 15%, var(--sh-bg));
   overflow: hidden;
 }
 
 .progress::-webkit-progress-bar {
-  background: var(--sh-surface-2);
+  background: color-mix(in oklab, var(--sh-text) 15%, var(--sh-bg));
 }
 
 .progress::-webkit-progress-value {
@@ -1545,13 +1571,13 @@ html:has(:modal) {
   height: .5rem;
   border: 0;
   border-radius: 9999px;
-  background: var(--sh-surface-2);
+  background: color-mix(in oklab, var(--sh-text) 15%, var(--sh-bg));
   overflow: hidden;
 }
 .meter::-webkit-meter-bar {
   height: .5rem;
   border: 0;
-  background: var(--sh-surface-2);
+  background: color-mix(in oklab, var(--sh-text) 15%, var(--sh-bg));
 }
 .meter::-webkit-meter-optimum-value { background: var(--sh-success); }
 .meter::-webkit-meter-suboptimum-value { background: var(--sh-warning); }
@@ -1597,7 +1623,7 @@ html:has(:modal) {
 :where(.prose) h4 { font-size: 1rem; }
 
 :where(.prose) :is(ul, ol) {
-  padding-left: 1.5em;
+  padding-inline-start: 1.5em;
 }
 
 :where(.prose) ul { list-style: disc; }
@@ -1611,8 +1637,8 @@ html:has(:modal) {
 }
 
 :where(.prose) blockquote {
-  padding-left: 1em;
-  border-left: 4px solid var(--sh-tone, var(--sh-primary));
+  padding-inline-start: 1em;
+  border-inline-start: 4px solid var(--sh-tone, var(--sh-primary));
   color: var(--sh-text-muted);
   font-style: italic;
 }
@@ -1660,7 +1686,7 @@ html:has(:modal) {
 :where(.prose) :is(th, td) {
   padding: .5em .75em;
   border-bottom: var(--sh-border-width) solid var(--sh-border);
-  text-align: left;
+  text-align: start;
 }
 
 .skip-link {
@@ -1773,10 +1799,12 @@ html:has(:modal) {
 .carousel-hide-bar::-webkit-scrollbar { display: none; }
 
 .stretched-link::after { content: ""; position: absolute; inset: 0; }
-:has(> .stretched-link), .card:has(.stretched-link) { position: relative; }
+/* The parent anchors the link, except inside the parts of a card: there the whole card does */
+:where(:has(> .stretched-link):not(.card-header, .card-body, .card-footer, .card-title)), .card:has(.stretched-link) { position: relative; }
 
 .indicator { position: relative; display: inline-flex; }
-.indicator-item { position: absolute; top: 0; right: 0; translate: 50% -50%; z-index: 1; }
+.indicator-item { position: absolute; top: 0; inset-inline-end: 0; translate: 50% -50%; z-index: 1; }
+.indicator-item:dir(rtl) { translate: -50% -50%; }
 
 .dot {
   display: inline-block;
@@ -1822,6 +1850,16 @@ html:has(:modal) {
 }
 @media (prefers-reduced-transparency: reduce) {
   .glass { background: var(--sh-surface); backdrop-filter: none; }
+}
+
+/* Windows high contrast: the system drops author backgrounds, so redraw what is only a background */
+@media (forced-colors: active) {
+  .switch, .progress, .meter, .segmented { border: 1px solid; }
+  .switch::before, .dot, .progress::-webkit-progress-value { background: CanvasText; }
+  .progress::-moz-progress-bar { background: CanvasText; }
+  .switch:checked,
+  :is(.tabs, .menu, .list-group, .pagination, .segmented) :is([aria-current], [aria-selected="true"], [aria-pressed="true"], .active, label:has(:checked)) { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .switch:checked::before { background: HighlightText; }
 }
 }
 
@@ -2410,6 +2448,8 @@ html:has(:modal) {
 .max-w-6xl{max-width:72rem}
 .max-w-7xl{max-width:80rem}
 .max-w-prose{max-width:65ch}
+.max-h-64{max-height:calc(var(--sh-space)*64)}
+.max-h-96{max-height:calc(var(--sh-space)*96)}
 .max-h-full{max-height:100%}
 .max-h-screen{max-height:100vh;max-height:100dvh}
 .size-4{width:calc(var(--sh-space)*4);height:calc(var(--sh-space)*4)}
@@ -2724,9 +2764,12 @@ html:has(:modal) {
 .bottom-full{bottom:100%}
 .inset-2{inset:calc(var(--sh-space)*2)}
 .inset-4{inset:calc(var(--sh-space)*4)}
-.-translate-x-1\/2{translate:-50% 0}
-.-translate-y-1\/2{translate:0 -50%}
-.-translate-1\/2{translate:-50% -50%}
+@property --sh-tx{syntax:"*";inherits:false}
+@property --sh-ty{syntax:"*";inherits:false}
+:where(.-translate-x-1\/2,.-translate-y-1\/2,.-translate-1\/2){translate:var(--sh-tx,0) var(--sh-ty,0)}
+.-translate-x-1\/2{--sh-tx:-50%}
+.-translate-y-1\/2{--sh-ty:-50%}
+.-translate-1\/2{--sh-tx:-50%;--sh-ty:-50%}
 .object-center{object-position:center}
 .object-top{object-position:top}
 .overflow-clip{overflow:clip}
@@ -2748,6 +2791,7 @@ html:has(:modal) {
 .border-separate{border-collapse:separate}
 .caption-top{caption-side:top}
 .caption-bottom{caption-side:bottom}
+@media print{.table-wrap{overflow:visible;max-height:none}}
 
 /* Logical / RTL-aware spacing and edges */
 .ps-0{padding-inline-start:0}

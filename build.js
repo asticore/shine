@@ -14,6 +14,7 @@
      node build.js                      full build
      node build.js --exclude=alert,badge   drop modules by file name
      node build.js --only=tokens,reset,base,button   keep only these
+     node build.js --exclude=components/layout     "layout" and "extras" exist in both folders; the bare name means both
 */
 const fs = require('fs');
 const path = require('path');
@@ -30,10 +31,22 @@ const args = Object.fromEntries(process.argv.slice(2).map(a => {
 
 const index = fs.readFileSync(path.join(SRC, 'index.css'), 'utf8');
 const layerDecl = (index.match(/@layer[^;{]+;/) || [''])[0];
-const imports = [...index.matchAll(/@import\s+url\(["']?([^"')]+)["']?\)\s+layer\(([^)]+)\);/g)]
-  .map(m => ({ file: m[1], layer: m[2], name: path.basename(m[1], '.css') }))
-  .filter(i => !args.exclude || !args.exclude.includes(i.name))
-  .filter(i => !args.only || args.only.includes(i.name));
+const all = [...index.matchAll(/@import\s+url\(["']?([^"')]+)["']?\)\s+layer\(([^)]+)\);/g)]
+  .map(m => ({ file: m[1], layer: m[2], name: path.basename(m[1], '.css'), id: m[1].replace(/^\.\/|\.css$/g, '') }));
+
+// Refuse typos: a misspelled module would otherwise vanish from the build without a word
+const unknown = [
+  ...Object.keys(args).filter(k => k !== 'only' && k !== 'exclude').map(k => `--${k}`),
+  ...[...(args.only || []), ...(args.exclude || [])].filter(n => !all.some(i => n === i.name || n === i.id)),
+];
+if (unknown.length) {
+  console.error(`unknown: ${unknown.join(', ')}\nusage: node build.js [--only=a,b] [--exclude=a,b]\nmodules: ${all.map(i => i.id).join(', ')}`);
+  process.exit(1);
+}
+const picked = (list, i) => list.includes(i.name) || list.includes(i.id);
+const imports = all
+  .filter(i => !args.exclude || !picked(args.exclude, i))
+  .filter(i => !args.only || picked(args.only, i));
 
 const VARIANTS = ['responsive', 'hover', 'focus', 'print', 'group-hover'];
 

@@ -28,6 +28,8 @@
   --sh-on-danger: #fff;
   --sh-on-info: #fff;
 
+  --sh-brand-text: 90%;      /* share of brand color in colored text; the rest is --sh-text, for contrast */
+
   /* ---- Surfaces (light) ------------------------------------------------- */
   --sh-bg: #fff;          /* page */
   --sh-surface: #f8fafc;     /* cards, panels */
@@ -73,19 +75,26 @@
    <section data-theme="dark"> just that section (it also paints its own bg)
    data-theme="auto"           follow the OS setting
    ------------------------------------------------------------------------ */
+/* Every theme sets the same tokens, so a section can flip back inside another theme */
+[data-theme="auto"],
 [data-theme="light"] {
-  --sh-brand-text: 100%;
+  --sh-brand-text: 90%;
   --sh-bg: #fff;
   --sh-surface: #f8fafc;
   --sh-surface-2: #f1f5f9;
   --sh-text: #0f172a;
   --sh-text-muted: #5f6e84;
   --sh-border: #e2e8f0;
+  --sh-shadow-1: 0 1px 2px rgb(0 0 0 / .06), 0 1px 3px rgb(0 0 0 / .08);
+  --sh-shadow-2: 0 2px 4px rgb(0 0 0 / .06), 0 4px 8px rgb(0 0 0 / .08);
+  --sh-shadow-3: 0 4px 8px rgb(0 0 0 / .06), 0 10px 20px rgb(0 0 0 / .10);
+  --sh-shadow-4: 0 8px 16px rgb(0 0 0 / .08), 0 20px 40px rgb(0 0 0 / .12);
+  --sh-shadow-5: 0 12px 24px rgb(0 0 0 / .10), 0 32px 64px rgb(0 0 0 / .18);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --sh-brand-text: 75%; /* brand-colored text mixes toward --sh-text for contrast */
+  --sh-brand-text: 65%;
   --sh-bg: #0b0f19;
   --sh-surface: #121826;
   --sh-surface-2: #1c2433;
@@ -102,7 +111,7 @@
 
 @media (prefers-color-scheme: dark) {
   [data-theme="auto"] {
-    --sh-brand-text: 75%;
+    --sh-brand-text: 65%;
     --sh-bg: #0b0f19;
     --sh-surface: #121826;
     --sh-surface-2: #1c2433;

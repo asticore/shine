@@ -48,7 +48,7 @@ jobs:
         with:
           node-version: 22
       - if: steps.tag.outputs.run == 'true'
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - if: steps.tag.outputs.run == 'true'
         run: npx playwright install --with-deps chromium firefox webkit
       - if: steps.tag.outputs.run == 'true'
@@ -70,7 +70,7 @@ jobs:
           TAG: ${{ steps.tag.outputs.tag }}
         run: |
           mkdir -p release
-          cp dist/shine.min.css dist/shine.css release/
+          cp dist/*.css release/
           zip -qr "release/shine-$TAG.zip" dist src README.md LICENSE CHANGELOG.md
       - if: steps.tag.outputs.run == 'true'
         name: Create or update the GitHub release

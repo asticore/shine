@@ -99,3 +99,4 @@
 }
 .stepper-vertical .step.done:not(:last-child)::after { background: var(--sh-tone, var(--sh-primary)); }
 .stepper-vertical .step::before { display: none; }
+@media (forced-colors: active) { .step + .step::before, .step.done + .step::before, .stepper-vertical .step:not(:last-child)::after { background: CanvasText; } .step[aria-current="step"] .step-marker { border-color: Highlight; } }

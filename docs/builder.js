@@ -22,7 +22,7 @@ document.addEventListener('click', async e => {
 const COLORS = ['primary', 'secondary', 'accent', 'success', 'warning', 'danger', 'info'];
 const D = { theme: 'light', primary: '#4f46e5', secondary: '#64748b', accent: '#db2777', success: '#15803d', warning: '#b45309', danger: '#dc2626', info: '#0369a1', auto: true,
   radius: 2, btn: '', card: '', input: '', shadow: 1, density: '', space: 0.25, font: '', size: 16,
-  'ls.bg': '#ffffff', 'ls.surface': '#f8fafc', 'ls.surface-2': '#f1f5f9', 'ls.text': '#0f172a', 'ls.text-muted': '#64748b', 'ls.border': '#e2e8f0',
+  'ls.bg': '#ffffff', 'ls.surface': '#f8fafc', 'ls.surface-2': '#f1f5f9', 'ls.text': '#0f172a', 'ls.text-muted': '#5f6e84', 'ls.border': '#e2e8f0',
   'ds.bg': '#0b0f19', 'ds.surface': '#121826', 'ds.surface-2': '#1c2433', 'ds.text': '#f1f5f9', 'ds.text-muted': '#94a3b8', 'ds.border': '#263042' };
 const PRESETS = {
   default: {},
@@ -80,7 +80,9 @@ function exports(o) {
   const block = (sel, obj) => Object.keys(obj).length ? `${sel} {\n${Object.entries(obj).map(([k, val]) => `  ${k}: ${val};`).join('\n')}\n}\n` : '';
   const pre = k => Object.fromEntries(Object.entries(changed(k)).map(([n, val]) => ['--sh-' + n, val]));
   const ls = pre('ls'), ds = pre('ds');
-  const text = block(':root', css) + (S.size != D.size ? `html {\n  font-size: ${S.size}px;\n}\n` : '') + block(':root, [data-theme="light"]', ls) + block('[data-theme="dark"]', ds) +
+  // :root here is unlayered, so it would also beat Shine's dark theme: restate the dark value of every changed light one
+  for (const n in ls) ds[n] ??= S['ds.' + n.slice(5)];
+  const text = block(':root', css) + (S.size != D.size ? `html {\n  font-size: ${S.size}px;\n}\n` : '') + block(':root, [data-theme="light"], [data-theme="auto"]', ls) + block('[data-theme="dark"]', ds) +
     (Object.keys(ds).length ? `@media (prefers-color-scheme: dark) {\n  [data-theme="auto"] {\n${Object.entries(ds).map(([k, val]) => `    ${k}: ${val};`).join('\n')}\n  }\n}\n` : '');
   return { html: `<html lang="en"${attrs}${style ? ` style="${style}"` : ''}>`, css: text || '/* defaults: nothing overridden */\n' };
 }
@@ -115,8 +117,10 @@ $('#dl-css').addEventListener('click', () => {
   a.download = 'theme.css'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 (() => { // restore: URL hash wins over localStorage
-  let raw = location.hash.startsWith('#b=') ? decodeURIComponent(location.hash.slice(3)) : store.get('shine-builder');
-  try { S = { ...D, ...JSON.parse(raw || '{}') }; } catch (e) { S = { ...D }; }
+  try {
+    const raw = location.hash.startsWith('#b=') ? decodeURIComponent(location.hash.slice(3)) : store.get('shine-builder');
+    S = { ...D, ...JSON.parse(raw || '{}') };
+  } catch (e) { S = { ...D }; }
 })();
 
 /* ---------- class playground ---------- */
@@ -126,7 +130,7 @@ let sel = null, known = null, timer;
 const idoc = () => fr.contentDocument;
 function loadTemplate() { ta.value = $('#tpl-' + tpl.value).innerHTML.trim(); render(); }
 function render() {
-  fr.srcdoc = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="${cssUrl}"><style>[data-sel]{outline:2px dashed #e11d48!important;outline-offset:2px}</style></head><body>${ta.value}</body></html>`;
+  fr.srcdoc = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="${cssUrl}"><link rel="stylesheet" href="${cssUrl.replace('shine.min', 'shine-widgets.min')}"><style>[data-sel]{outline:2px dashed #e11d48!important;outline-offset:2px}</style></head><body>${ta.value}</body></html>`;
 }
 function playTheme() { const d = idoc(); if (d && d.documentElement) applyTo(d.documentElement, calc()); }
 function choose(el) {

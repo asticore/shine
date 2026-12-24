@@ -8,7 +8,7 @@
   border: var(--sh-border-width) solid transparent;
   border-radius: var(--sh-badge-radius, 9999px);
   background: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 15%, transparent);
-  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 75%, var(--sh-text));
+  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 65%, var(--sh-text));
   font-size: .75rem;
   font-weight: 600;
   line-height: 1.25;
@@ -23,7 +23,7 @@
 .badge-outline {
   background: transparent;
   border-color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 60%, transparent);
-  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 75%, var(--sh-text));
+  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 65%, var(--sh-text));
 }
 
 .avatar {
