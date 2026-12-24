@@ -74,7 +74,8 @@
 .carousel-hide-bar::-webkit-scrollbar { display: none; }
 
 .stretched-link::after { content: ""; position: absolute; inset: 0; }
-:has(> .stretched-link), .card:has(.stretched-link) { position: relative; }
+/* The parent anchors the link, except inside the parts of a card: there the whole card does */
+:where(:has(> .stretched-link):not(.card-header, .card-body, .card-footer, .card-title)), .card:has(.stretched-link) { position: relative; }
 
 .indicator { position: relative; display: inline-flex; }
 .indicator-item { position: absolute; top: 0; right: 0; translate: 50% -50%; z-index: 1; }

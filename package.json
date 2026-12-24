@@ -22,7 +22,7 @@
   "scripts": {
     "build": "node build.js && node docs.js",
     "docs": "node docs.js",
-    "test": "node tests/smoke.js chromium firefox webkit"
+    "test": "node tests/smoke.js chromium firefox webkit && node tests/components.js chromium firefox webkit"
   },
   "repository": {
     "type": "git",

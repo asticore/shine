@@ -326,7 +326,7 @@ const COMPONENTS = [
   <details><summary>Second item</summary><p>More content.</p></details>
 </div>
 
-<div class="table-wrap max-h-full">
+<div class="table-wrap max-h-64">
   <table class="table table-striped table-hover table-stack">
     <caption>Team (sort arrows come from aria-sort; stacks into cards on phones)</caption>
     <thead><tr><th aria-sort="ascending">Name</th><th aria-sort="none">Role</th><th class="text-right">Commits</th></tr></thead>
@@ -522,7 +522,7 @@ function parseUtilities(css) {
     let d = 1, j = b + 1;
     while (d && j < css.length) { if (css[j] === '{') d++; else if (css[j] === '}') d--; j++; }
     const body = css.slice(b + 1, j - 1).trim(); i = j;
-    if (prelude.startsWith('@')) continue;
+    if (/^(@|:where\()/.test(prelude)) continue; // at-rules and shared plumbing are not classes
     rules.push({ sel: prelude, body, kinds: [...kinds], group });
   }
   return { header, rules };
@@ -678,7 +678,7 @@ ${table(['Class', 'CSS', 'Variants'], u.rows, 'table table-compact table-hover u
 
 // 6. Variants
 const bpRows = Object.entries(BREAKPOINTS).map(([k, v]) => `<tr><td>${code(k + ':')}</td><td>${v}px and up</td><td>${code(`${k}:grid-cols-3`)}</td></tr>`);
-toc.push({ id: 'variants', label: 'Variants and cascade', sub: [{ id: 'v-responsive', label: 'Responsive' }, { id: 'v-state', label: 'Hover and focus' }, { id: 'v-layers', label: 'Cascade layers' }, { id: 'v-opacity', label: 'Opacity modifiers' }, { id: 'v-tailwind', label: 'Differences from Tailwind' }] });
+toc.push({ id: 'variants', label: 'Variants and cascade', sub: [{ id: 'v-responsive', label: 'Responsive' }, { id: 'v-state', label: 'Hover' }, { id: 'v-layers', label: 'Cascade layers' }, { id: 'v-opacity', label: 'Opacity modifiers' }, { id: 'v-tailwind', label: 'Differences from Tailwind' }] });
 sections.push(`<section id="variants" aria-labelledby="h-variants" class="space-y-8">
 <h2 id="h-variants" class="text-3xl font-bold tracking-tight">Variants and cascade</h2>
 <section id="v-responsive" aria-labelledby="h-v-responsive" class="space-y-3">
@@ -688,9 +688,9 @@ ${table(['Prefix', 'Min width', 'Example'], bpRows)}
 ${pre('<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">…</div>')}
 </section>
 <section id="v-state" aria-labelledby="h-v-state" class="space-y-3">
-<h3 id="h-v-state" class="text-xl font-semibold">Hover and focus</h3>
-<p class="max-w-prose">${code('hover:')} applies on pointer hover. ${code('focus:')} applies on <code>:focus-visible</code>, so it only shows for keyboard focus. They exist on colors, opacity, shadow and underline.</p>
-${pre('<a class="text-muted hover:text-primary focus:underline" href="#">Link</a>')}
+<h3 id="h-v-state" class="text-xl font-semibold">Hover</h3>
+<p class="max-w-prose">${code('hover:')} applies on pointer hover and exists on colors, opacity, shadow and underline. ${code('group-hover:')} applies when a parent with ${code('class="group"')} is hovered. Keyboard focus needs no class: every focusable element gets a visible ring.</p>
+${pre('<a class="text-muted hover:text-primary hover:underline" href="#">Link</a>')}
 <p class="max-w-prose">There is no <code>dark:</code> variant. Themes switch dark mode through tokens, so the same classes work in both.</p>
 </section>
 <section id="v-layers" aria-labelledby="h-v-layers" class="space-y-3">
@@ -713,7 +713,7 @@ ${pre('<div class="bg-primary bg-o-50 p-4">Half-transparent primary</div>')}
 <li><strong>Spacing scales</strong> with <code>--sh-space</code> (default .25rem): <code>p-4</code> is 4 units.</li>
 <li><strong>No arbitrary values</strong> like <code>w-[13px]</code>; use inline styles or your own CSS.</li>
 <li><strong>No <code>dark:</code> variant.</strong> Use <code>data-theme</code>.</li>
-<li><strong>Fewer variants.</strong> Only responsive on layout, hover and focus on colors and effects.</li>
+<li><strong>Fewer variants.</strong> Only responsive on layout, hover on colors and effects.</li>
 </ul>
 </section>
 </section>`);
@@ -806,5 +806,14 @@ ${sections.join('\n')}
 
 fs.mkdirSync(path.join(ROOT, 'docs'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'docs/reference.html'), html);
+/* Every class used in the docs must exist in dist/ or in the page's own <style> (run build.js first) */
+const classNames = css => [...stripComments(css).matchAll(/\.((?:\\.|[A-Za-z_-])(?:\\.|[\w-])*)/g)].map(m => unesc(m[1]));
+const shipped = new Set(['group', 'util-table', ...classNames(read('dist/shine.css')), ...classNames(read('dist/shine-widgets.css'))]);
+for (const page of ['docs/index.html', 'docs/reference.html', 'README.md']) {
+  const src = read(page).replace(/&quot;/g, '"');
+  const known = new Set([...shipped, ...[...src.matchAll(/<style>([\s\S]*?)<\/style>/g)].flatMap(m => classNames(m[1]))]);
+  const unknown = new Set([...src.matchAll(/class="([^"$]*)"/g)].flatMap(m => m[1].split(/\s+/)).filter(c => c && !known.has(c)));
+  if (unknown.size) { console.error(`${page}: class not in the built CSS: ${[...unknown].join(', ')}`); process.exitCode = 1; }
+}
 warnings.forEach(w => console.warn('docs: ' + w));
 console.log(`docs/reference.html  ${(html.length / 1024).toFixed(1)} KB  (${utilCount} utility rules, ${tokens.length} tokens, ${knobs.size} knobs)`);

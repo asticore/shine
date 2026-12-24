@@ -80,6 +80,8 @@
 .max-w-6xl{max-width:72rem}
 .max-w-7xl{max-width:80rem}
 .max-w-prose{max-width:65ch}
+.max-h-64{max-height:calc(var(--sh-space)*64)}
+.max-h-96{max-height:calc(var(--sh-space)*96)}
 .max-h-full{max-height:100%}
 .max-h-screen{max-height:100vh;max-height:100dvh}
 .size-4{width:calc(var(--sh-space)*4);height:calc(var(--sh-space)*4)}

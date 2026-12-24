@@ -78,6 +78,8 @@
    <section data-theme="dark"> just that section (it also paints its own bg)
    data-theme="auto"           follow the OS setting
    ------------------------------------------------------------------------ */
+/* Every theme sets the same tokens, so a section can flip back inside another theme */
+[data-theme="auto"],
 [data-theme="light"] {
   --sh-brand-text: 100%;
   --sh-bg: #fff;
@@ -86,6 +88,11 @@
   --sh-text: #0f172a;
   --sh-text-muted: #5f6e84;
   --sh-border: #e2e8f0;
+  --sh-shadow-1: 0 1px 2px rgb(0 0 0 / .06), 0 1px 3px rgb(0 0 0 / .08);
+  --sh-shadow-2: 0 2px 4px rgb(0 0 0 / .06), 0 4px 8px rgb(0 0 0 / .08);
+  --sh-shadow-3: 0 4px 8px rgb(0 0 0 / .06), 0 10px 20px rgb(0 0 0 / .10);
+  --sh-shadow-4: 0 8px 16px rgb(0 0 0 / .08), 0 20px 40px rgb(0 0 0 / .12);
+  --sh-shadow-5: 0 12px 24px rgb(0 0 0 / .10), 0 32px 64px rgb(0 0 0 / .18);
   color-scheme: light;
 }
 
@@ -294,7 +301,8 @@ hr {
 
 summary { display: list-item; }
 
-[hidden]:not([hidden="until-found"]) { display: none; }
+/* The only !important in Shine: without it .btn, .flex and other display rules (later layers) would show a hidden element */
+[hidden]:not([hidden="until-found"]) { display: none !important; }
 }
 
 @layer shine.base {
@@ -942,6 +950,7 @@ hr { border-color: var(--sh-border); }
   border-radius: var(--sh-card-radius, var(--sh-radius));
   opacity: 0;
   transform: scale(.96);
+  scroll-padding-block: 5rem; /* keep focused fields clear of the pinned header and footer */
 }
 
 .modal-sm { max-width: min(24rem, 100% - 2rem); }
@@ -1007,6 +1016,11 @@ html:has(:modal) {
   gap: calc(var(--sh-space) * 2);
   border-top: var(--sh-border-width) solid var(--sh-border);
 }
+
+/* Long modals scroll their body; title and actions stay in view */
+.modal-header, .modal-footer { position: sticky; z-index: 1; background: var(--sh-surface); }
+.modal-header { top: 0; }
+.modal-footer { bottom: 0; }
 
 /* ---- Offcanvas (left by default) --------------------------------------- */
 .offcanvas {
@@ -1173,17 +1187,23 @@ html:has(:modal) {
   font-size: .75rem;
   font-weight: 400;
   line-height: 1.4;
-  white-space: nowrap;
+  width: max-content;
+  max-width: min(16rem, 80vw);
+  white-space: normal;
   pointer-events: none;
+  display: none; /* a merely invisible tooltip would still widen the page */
   opacity: 0;
-  visibility: hidden;
   transform: translateX(-50%);
-  transition: opacity var(--sh-duration) var(--sh-ease), visibility var(--sh-duration);
+  transition: opacity var(--sh-duration) var(--sh-ease), display var(--sh-duration) allow-discrete;
 }
 
 [data-tooltip]:is(:hover, :focus-visible, :focus-within)::after {
+  display: block;
   opacity: 1;
-  visibility: visible;
+}
+
+@starting-style {
+  [data-tooltip]:is(:hover, :focus-visible, :focus-within)::after { opacity: 0; }
 }
 
 [data-tooltip-pos="bottom"]::after {
@@ -1499,7 +1519,8 @@ html:has(:modal) {
 /* Scroll container; give it max-h-* for a sticky header, add .table-sticky-col for a pinned first column */
 .table-wrap { overflow: auto; }
 .table-wrap thead th { position: sticky; top: 0; z-index: 1; background: var(--sh-table-head-bg, var(--sh-bg)); }
-.table-sticky-col :is(th, td):first-child { position: sticky; left: 0; background: var(--sh-table-head-bg, var(--sh-bg)); }
+.table-sticky-col :is(th, td):first-child { position: sticky; inset-inline-start: 0; background: var(--sh-table-head-bg, var(--sh-bg)); }
+.table-sticky-col thead th:first-child { z-index: 2; }
 
 /* Stack rows as cards on phones: add data-label="Column" to each <td> */
 @media (max-width: 639.98px) {
@@ -1773,7 +1794,8 @@ html:has(:modal) {
 .carousel-hide-bar::-webkit-scrollbar { display: none; }
 
 .stretched-link::after { content: ""; position: absolute; inset: 0; }
-:has(> .stretched-link), .card:has(.stretched-link) { position: relative; }
+/* The parent anchors the link, except inside the parts of a card: there the whole card does */
+:where(:has(> .stretched-link):not(.card-header, .card-body, .card-footer, .card-title)), .card:has(.stretched-link) { position: relative; }
 
 .indicator { position: relative; display: inline-flex; }
 .indicator-item { position: absolute; top: 0; right: 0; translate: 50% -50%; z-index: 1; }
@@ -2410,6 +2432,8 @@ html:has(:modal) {
 .max-w-6xl{max-width:72rem}
 .max-w-7xl{max-width:80rem}
 .max-w-prose{max-width:65ch}
+.max-h-64{max-height:calc(var(--sh-space)*64)}
+.max-h-96{max-height:calc(var(--sh-space)*96)}
 .max-h-full{max-height:100%}
 .max-h-screen{max-height:100vh;max-height:100dvh}
 .size-4{width:calc(var(--sh-space)*4);height:calc(var(--sh-space)*4)}
@@ -2724,9 +2748,12 @@ html:has(:modal) {
 .bottom-full{bottom:100%}
 .inset-2{inset:calc(var(--sh-space)*2)}
 .inset-4{inset:calc(var(--sh-space)*4)}
-.-translate-x-1\/2{translate:-50% 0}
-.-translate-y-1\/2{translate:0 -50%}
-.-translate-1\/2{translate:-50% -50%}
+@property --sh-tx{syntax:"*";inherits:false}
+@property --sh-ty{syntax:"*";inherits:false}
+:where(.-translate-x-1\/2,.-translate-y-1\/2,.-translate-1\/2){translate:var(--sh-tx,0) var(--sh-ty,0)}
+.-translate-x-1\/2{--sh-tx:-50%}
+.-translate-y-1\/2{--sh-ty:-50%}
+.-translate-1\/2{--sh-tx:-50%;--sh-ty:-50%}
 .object-center{object-position:center}
 .object-top{object-position:top}
 .overflow-clip{overflow:clip}
@@ -2748,6 +2775,7 @@ html:has(:modal) {
 .border-separate{border-collapse:separate}
 .caption-top{caption-side:top}
 .caption-bottom{caption-side:bottom}
+@media print{.table-wrap{overflow:visible;max-height:none}}
 
 /* Logical / RTL-aware spacing and edges */
 .ps-0{padding-inline-start:0}

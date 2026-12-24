@@ -62,7 +62,7 @@ Wrap rules that need prefixes:
 - Follow Tailwind names where they exist (`flex`, `p-4`, `text-lg`, `rounded-lg`, `grid-cols-3`).
 - Escape specials: `.w-1\/2`, `.p-0\.5`, `.-mt-2`.
 - Components: short noun + modifiers: `.btn .btn-sm .btn-lg .btn-outline .btn-ghost .btn-soft .btn-block`.
-- No `!important`, no IDs, no element-qualified utilities.
+- No `!important` (one exception: `[hidden]` in `reset.css`), no IDs, no element-qualified utilities.
 
 ## Style
 - 2-space indent, one declaration per line in components; utilities may be one rule per line.

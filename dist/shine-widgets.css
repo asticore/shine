@@ -390,7 +390,7 @@
 }
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(7, var(--_cell));
+  grid-template-columns: repeat(7, minmax(0, var(--_cell)));
   row-gap: calc(var(--sh-space) * .5);
   justify-items: center;
 }

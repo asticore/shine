@@ -100,7 +100,8 @@
 /* Scroll container; give it max-h-* for a sticky header, add .table-sticky-col for a pinned first column */
 .table-wrap { overflow: auto; }
 .table-wrap thead th { position: sticky; top: 0; z-index: 1; background: var(--sh-table-head-bg, var(--sh-bg)); }
-.table-sticky-col :is(th, td):first-child { position: sticky; left: 0; background: var(--sh-table-head-bg, var(--sh-bg)); }
+.table-sticky-col :is(th, td):first-child { position: sticky; inset-inline-start: 0; background: var(--sh-table-head-bg, var(--sh-bg)); }
+.table-sticky-col thead th:first-child { z-index: 2; }
 
 /* Stack rows as cards on phones: add data-label="Column" to each <td> */
 @media (max-width: 639.98px) {
