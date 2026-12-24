@@ -9,6 +9,8 @@
   "exports": {
     ".": "./dist/shine.min.css",
     "./full": "./dist/shine.css",
+    "./widgets": "./dist/shine-widgets.min.css",
+    "./dist/*": "./dist/*",
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
@@ -22,7 +24,7 @@
   "scripts": {
     "build": "node build.js && node docs.js",
     "docs": "node docs.js",
-    "test": "node tests/smoke.js chromium firefox webkit && node tests/components.js chromium firefox webkit && node tests/a11y.js chromium firefox webkit"
+    "test": "node tests/build.js && node tests/smoke.js chromium firefox webkit && node tests/components.js chromium firefox webkit && node tests/a11y.js chromium firefox webkit"
   },
   "repository": {
     "type": "git",
