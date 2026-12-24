@@ -92,7 +92,7 @@
 .btn-link:hover:where(:not(:disabled,[aria-disabled="true"])),
 .btn-link:active {
   background: transparent;
-  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)), black 15%);
+  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 45%, var(--sh-text));
 }
 
 .btn-block {

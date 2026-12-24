@@ -42,7 +42,7 @@
 }
 
 .navbar-end {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .breadcrumb {
@@ -57,7 +57,7 @@
 
 .breadcrumb li + li::before {
   content: "/";
-  margin-right: calc(var(--sh-space) * 2);
+  margin-inline-end: calc(var(--sh-space) * 2);
   color: var(--sh-text-muted);
 }
 

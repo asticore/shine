@@ -309,7 +309,7 @@ const COMPONENTS = [
     desc: {
       accordion: 'Bordered stack of &lt;details&gt; items with a chevron.', table: 'Full-width table with row borders.',
       'table-striped': 'Zebra rows.', 'table-hover': 'Highlights the row under the pointer.',
-      'table-compact': 'Tighter cell padding.', 'table-wrap': 'Scroll container for a table. Give it max-h-* and the header row sticks.',
+      'table-compact': 'Tighter cell padding.', 'table-wrap': 'Scroll container for a table. Give it max-h-64 or max-h-96 and the header row sticks. Add tabindex="0", role="region" and an aria-label so keyboard users can scroll it.',
       'table-bordered': 'Borders on every cell.', 'table-borderless': 'No cell borders.',
       'table-sticky-col': 'Pins the first column while the table scrolls sideways (inside .table-wrap).',
       'table-stack': 'On phones, each row becomes a card. Put data-label="Column" on every td.',
@@ -326,7 +326,7 @@ const COMPONENTS = [
   <details><summary>Second item</summary><p>More content.</p></details>
 </div>
 
-<div class="table-wrap max-h-64">
+<div class="table-wrap max-h-64" tabindex="0" role="region" aria-label="Team">
   <table class="table table-striped table-hover table-stack">
     <caption>Team (sort arrows come from aria-sort; stacks into cards on phones)</caption>
     <thead><tr><th aria-sort="ascending">Name</th><th aria-sort="none">Role</th><th class="text-right">Commits</th></tr></thead>
@@ -469,14 +469,14 @@ const COMPONENTS = [
   },
   {
     id: 'calendar', file: 'calendar', title: 'Calendar (widgets add-on)',
-    intro: 'Month grid of 7 columns. Week start is just the order of the weekday headers and the leading blank/outside days in your markup. Days are buttons with <code>aria-selected</code>, <code>today</code>, <code>outside</code>, <code>has-event</code> or range classes.',
-    desc: { calendar: 'Bordered month box.', 'calendar-head': 'Title row (month name, prev/next buttons).', 'calendar-grid': '7-column grid for weekday names and days.', 'calendar-dow': 'Weekday column heading.', 'calendar-day': 'A day cell (button).', today: 'Outlines today (or aria-current="date").', outside: 'Day from the neighbouring month.', 'in-range': 'Day inside a selected range.', 'range-start': 'First day of a range.', 'range-end': 'Last day of a range.', selected: 'Selected day (aria-selected="true" also works).', 'has-event': 'Adds an event dot under the number.', 'calendar-dots': 'Several event dots in a row.' },
+    intro: 'Month grid of 7 columns. Week start is just the order of the weekday headers and the leading blank/outside days in your markup. Days are buttons with <code>aria-pressed="true"</code> when selected, <code>today</code>, <code>outside</code>, <code>has-event</code> or range classes.',
+    desc: { calendar: 'Bordered month box.', 'calendar-head': 'Title row (month name, prev/next buttons).', 'calendar-grid': '7-column grid for weekday names and days.', 'calendar-dow': 'Weekday column heading.', 'calendar-day': 'A day cell (button).', today: 'Outlines today (or aria-current="date").', outside: 'Day from the neighbouring month.', 'in-range': 'Day inside a selected range.', 'range-start': 'First day of a range.', 'range-end': 'Last day of a range.', selected: 'Selected day (aria-pressed="true" does the same; use aria-selected="true" on role="gridcell").', 'has-event': 'Adds an event dot under the number.', 'calendar-dots': 'Several event dots in a row.' },
     examples: [{ html: `<div class="calendar">
   <div class="calendar-head"><button class="btn btn-sm btn-ghost" aria-label="Previous month">&lsaquo;</button><span>March 2025</span><button class="btn btn-sm btn-ghost" aria-label="Next month">&rsaquo;</button></div>
   <div class="calendar-grid">
     <span class="calendar-dow">Mo</span><span class="calendar-dow">Tu</span><span class="calendar-dow">We</span><span class="calendar-dow">Th</span><span class="calendar-dow">Fr</span><span class="calendar-dow">Sa</span><span class="calendar-dow">Su</span>
     <button class="calendar-day outside">24</button><button class="calendar-day outside">25</button><button class="calendar-day outside">26</button><button class="calendar-day outside">27</button><button class="calendar-day outside">28</button><button class="calendar-day">1</button><button class="calendar-day">2</button>
-    <button class="calendar-day today has-event">3</button><button class="calendar-day range-start">4</button><button class="calendar-day in-range">5</button><button class="calendar-day range-end">6</button><button class="calendar-day" disabled>7</button><button class="calendar-day" aria-selected="true">8</button><button class="calendar-day">9</button>
+    <button class="calendar-day today has-event">3</button><button class="calendar-day range-start">4</button><button class="calendar-day in-range">5</button><button class="calendar-day range-end">6</button><button class="calendar-day" disabled>7</button><button class="calendar-day" aria-pressed="true">8</button><button class="calendar-day">9</button>
   </div>
 </div>`, wrap: 'grid gap-5' }],
   },
@@ -484,7 +484,7 @@ const COMPONENTS = [
 
 /* ------------------------------------------------------------------ helpers */
 function classesOf(file) {
-  const css = stripComments(read(fs.existsSync(path.join(ROOT, `src/components/${file}.css`)) ? `src/components/${file}.css` : `src/widgets/${file}.css`)).replace(/@media print\s*\{[\s\S]*?\}\s*\}/g, '');
+  const css = stripComments(read(fs.existsSync(path.join(ROOT, `src/components/${file}.css`)) ? `src/components/${file}.css` : `src/widgets/${file}.css`)).replace(/@media (?:print|\(forced-colors: active\))\s*\{[\s\S]*?\}\s*\}/g, '');
   const found = [];
   for (const m of css.matchAll(/([^{}]+)\{[^{}]*\}/g)) {
     if (m[1].trim().startsWith('@')) continue;
@@ -497,7 +497,7 @@ function classesOf(file) {
 }
 
 const code = s => `<code class="font-mono text-sm bg-surface-2 px-1 rounded">${esc(s)}</code>`;
-const pre = s => `<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>${esc(s)}</code></pre>`;
+const pre = s => `<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>${esc(s)}</code></pre>`;
 const table = (head, rows, cls = 'table table-compact table-striped') =>
   `<div class="table-wrap"><table class="${cls}"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>\n${rows.join('\n')}\n</tbody></table></div>`;
 
@@ -769,7 +769,7 @@ ${tocHtml('list-none p-0 m-0 space-y-2')}
 <main id="main" class="lg:col-span-3 min-w-0 py-8 space-y-8">
 <header class="space-y-3">
 <h1 class="text-4xl font-bold tracking-tight">Shine CSS reference</h1>
-<p class="text-lg text-muted max-w-prose">Every class and data attribute in Shine, with live examples. This page is generated from the CSS source, so it always matches the code. <a class="link" href="index.html">Try the playground</a>.</p>
+<p class="text-lg text-muted max-w-prose">Every class and data attribute in Shine, with live examples. This page is generated from the CSS source, so it always matches the code. <a class="link underline" href="index.html">Try the playground</a>.</p>
 </header>
 ${sections.join('\n')}
 </main>

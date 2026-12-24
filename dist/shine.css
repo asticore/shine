@@ -33,6 +33,8 @@
   --sh-on-danger: #fff;
   --sh-on-info: #fff;
 
+  --sh-brand-text: 90%;      /* share of brand color in colored text; the rest is --sh-text, for contrast */
+
   /* ---- Surfaces (light) ------------------------------------------------- */
   --sh-bg: #fff;          /* page */
   --sh-surface: #f8fafc;     /* cards, panels */
@@ -81,7 +83,7 @@
 /* Every theme sets the same tokens, so a section can flip back inside another theme */
 [data-theme="auto"],
 [data-theme="light"] {
-  --sh-brand-text: 100%;
+  --sh-brand-text: 90%;
   --sh-bg: #fff;
   --sh-surface: #f8fafc;
   --sh-surface-2: #f1f5f9;
@@ -97,7 +99,7 @@
 }
 
 [data-theme="dark"] {
-  --sh-brand-text: 75%; /* brand-colored text mixes toward --sh-text for contrast */
+  --sh-brand-text: 65%;
   --sh-bg: #0b0f19;
   --sh-surface: #121826;
   --sh-surface-2: #1c2433;
@@ -114,7 +116,7 @@
 
 @media (prefers-color-scheme: dark) {
   [data-theme="auto"] {
-    --sh-brand-text: 75%;
+    --sh-brand-text: 65%;
     --sh-bg: #0b0f19;
     --sh-surface: #121826;
     --sh-surface-2: #1c2433;
@@ -552,7 +554,7 @@ hr { border-color: var(--sh-border); }
 .btn-link:hover:where(:not(:disabled,[aria-disabled="true"])),
 .btn-link:active {
   background: transparent;
-  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)), black 15%);
+  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 45%, var(--sh-text));
 }
 
 .btn-block {
@@ -672,11 +674,17 @@ hr { border-color: var(--sh-border); }
 
 .select {
   appearance: none;
-  padding-right: calc(var(--sh-space) * 9);
+  padding-inline-end: calc(var(--sh-space) * 9);
   background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2394a3b8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='m5 8 5 5 5-5'/></svg>");
   background-repeat: no-repeat;
   background-position: right calc(var(--sh-space) * 2.5) center;
   background-size: 1.25em;
+}
+.select:dir(rtl) { background-position-x: calc(var(--sh-space) * 2.5); }
+
+/* iPhones zoom the page when a field under 16px gets focus */
+@media (pointer: coarse) {
+  .input, .select, .textarea { font-size: 1rem; }
 }
 
 .textarea {
@@ -711,20 +719,18 @@ hr { border-color: var(--sh-border); }
   content: "";
   position: absolute;
   top: .125rem;
-  left: .125rem;
+  inset-inline-start: .125rem;
   width: 1.25rem;
   height: 1.25rem;
   background-color: #fff;
   border-radius: 9999px;
   box-shadow: 0 1px 2px rgb(0 0 0 / .25);
-  transition: transform var(--sh-duration) var(--sh-ease);
+  transition: inset-inline-start var(--sh-duration) var(--sh-ease);
 }
 .switch:checked {
   background-color: var(--sh-tone, var(--sh-primary));
 }
-.switch:checked::before {
-  transform: translateX(1rem);
-}
+.switch:checked::before { inset-inline-start: 1.125rem; }
 .switch:disabled {
   opacity: .5;
   cursor: not-allowed;
@@ -750,7 +756,7 @@ hr { border-color: var(--sh-border); }
 }
 .is-invalid + .hint,
 [aria-invalid="true"] + .hint {
-  color: var(--sh-danger);
+  color: color-mix(in oklab, var(--sh-danger) 65%, var(--sh-text));
 }
 
 /* ---- Input group, range, file ------------------------------------------ */
@@ -824,7 +830,7 @@ hr { border-color: var(--sh-border); }
   border: var(--sh-border-width) solid transparent;
   border-radius: var(--sh-badge-radius, 9999px);
   background: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 15%, transparent);
-  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 75%, var(--sh-text));
+  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 65%, var(--sh-text));
   font-size: .75rem;
   font-weight: 600;
   line-height: 1.25;
@@ -839,7 +845,7 @@ hr { border-color: var(--sh-border); }
 .badge-outline {
   background: transparent;
   border-color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 60%, transparent);
-  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 75%, var(--sh-text));
+  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 65%, var(--sh-text));
 }
 
 .avatar {
@@ -1105,7 +1111,7 @@ html:has(:modal) {
 .dropdown-menu[popover] {
   position: absolute;
   top: 100%;
-  left: 0;
+  inset-inline-start: 0;
   z-index: 50;
   min-width: 12rem;
   margin-top: calc(var(--sh-space) * 1);
@@ -1117,8 +1123,7 @@ html:has(:modal) {
 }
 
 .dropdown-end > .menu {
-  left: auto;
-  right: 0;
+  inset-inline: auto 0;
 }
 
 /* Popover dropdown: <button popovertarget=id> + <div popover class="menu dropdown-menu">. Anchored to its invoker. */
@@ -1149,7 +1154,7 @@ html:has(:modal) {
   background: transparent;
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
   text-decoration: none;
 }
 
@@ -1297,7 +1302,7 @@ html:has(:modal) {
 }
 
 .navbar-end {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .breadcrumb {
@@ -1312,7 +1317,7 @@ html:has(:modal) {
 
 .breadcrumb li + li::before {
   content: "/";
-  margin-right: calc(var(--sh-space) * 2);
+  margin-inline-end: calc(var(--sh-space) * 2);
   color: var(--sh-text-muted);
 }
 
@@ -1457,7 +1462,7 @@ html:has(:modal) {
   flex: none;
   width: .5rem;
   height: .5rem;
-  margin-right: .25rem;
+  margin-inline-end: .25rem;
   border-right: 2px solid var(--sh-text-muted);
   border-bottom: 2px solid var(--sh-text-muted);
   transform: rotate(45deg);
@@ -1539,12 +1544,12 @@ html:has(:modal) {
   height: .5rem;
   border: 0;
   border-radius: 9999px;
-  background: var(--sh-surface-2);
+  background: color-mix(in oklab, var(--sh-text) 15%, var(--sh-bg));
   overflow: hidden;
 }
 
 .progress::-webkit-progress-bar {
-  background: var(--sh-surface-2);
+  background: color-mix(in oklab, var(--sh-text) 15%, var(--sh-bg));
 }
 
 .progress::-webkit-progress-value {
@@ -1566,13 +1571,13 @@ html:has(:modal) {
   height: .5rem;
   border: 0;
   border-radius: 9999px;
-  background: var(--sh-surface-2);
+  background: color-mix(in oklab, var(--sh-text) 15%, var(--sh-bg));
   overflow: hidden;
 }
 .meter::-webkit-meter-bar {
   height: .5rem;
   border: 0;
-  background: var(--sh-surface-2);
+  background: color-mix(in oklab, var(--sh-text) 15%, var(--sh-bg));
 }
 .meter::-webkit-meter-optimum-value { background: var(--sh-success); }
 .meter::-webkit-meter-suboptimum-value { background: var(--sh-warning); }
@@ -1618,7 +1623,7 @@ html:has(:modal) {
 :where(.prose) h4 { font-size: 1rem; }
 
 :where(.prose) :is(ul, ol) {
-  padding-left: 1.5em;
+  padding-inline-start: 1.5em;
 }
 
 :where(.prose) ul { list-style: disc; }
@@ -1632,8 +1637,8 @@ html:has(:modal) {
 }
 
 :where(.prose) blockquote {
-  padding-left: 1em;
-  border-left: 4px solid var(--sh-tone, var(--sh-primary));
+  padding-inline-start: 1em;
+  border-inline-start: 4px solid var(--sh-tone, var(--sh-primary));
   color: var(--sh-text-muted);
   font-style: italic;
 }
@@ -1681,7 +1686,7 @@ html:has(:modal) {
 :where(.prose) :is(th, td) {
   padding: .5em .75em;
   border-bottom: var(--sh-border-width) solid var(--sh-border);
-  text-align: left;
+  text-align: start;
 }
 
 .skip-link {
@@ -1798,7 +1803,8 @@ html:has(:modal) {
 :where(:has(> .stretched-link):not(.card-header, .card-body, .card-footer, .card-title)), .card:has(.stretched-link) { position: relative; }
 
 .indicator { position: relative; display: inline-flex; }
-.indicator-item { position: absolute; top: 0; right: 0; translate: 50% -50%; z-index: 1; }
+.indicator-item { position: absolute; top: 0; inset-inline-end: 0; translate: 50% -50%; z-index: 1; }
+.indicator-item:dir(rtl) { translate: -50% -50%; }
 
 .dot {
   display: inline-block;
@@ -1844,6 +1850,16 @@ html:has(:modal) {
 }
 @media (prefers-reduced-transparency: reduce) {
   .glass { background: var(--sh-surface); backdrop-filter: none; }
+}
+
+/* Windows high contrast: the system drops author backgrounds, so redraw what is only a background */
+@media (forced-colors: active) {
+  .switch, .progress, .meter, .segmented { border: 1px solid; }
+  .switch::before, .dot, .progress::-webkit-progress-value { background: CanvasText; }
+  .progress::-moz-progress-bar { background: CanvasText; }
+  .switch:checked,
+  :is(.tabs, .menu, .list-group, .pagination, .segmented) :is([aria-current], [aria-selected="true"], [aria-pressed="true"], .active, label:has(:checked)) { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .switch:checked::before { background: HighlightText; }
 }
 }
 

@@ -45,25 +45,25 @@
 <main id="main" class="lg:col-span-3 min-w-0 py-8 space-y-8">
 <header class="space-y-3">
 <h1 class="text-4xl font-bold tracking-tight">Shine CSS reference</h1>
-<p class="text-lg text-muted max-w-prose">Every class and data attribute in Shine, with live examples. This page is generated from the CSS source, so it always matches the code. <a class="link" href="index.html">Try the playground</a>.</p>
+<p class="text-lg text-muted max-w-prose">Every class and data attribute in Shine, with live examples. This page is generated from the CSS source, so it always matches the code. <a class="link underline" href="index.html">Try the playground</a>.</p>
 </header>
 <section id="getting-started" aria-labelledby="h-getting-started" class="space-y-4">
 <h2 id="h-getting-started" class="text-3xl font-bold tracking-tight">Getting started</h2>
 <div class="prose max-w-none">
 <p>Shine is a pure-CSS utility framework. Add one stylesheet and use class names. There is no JavaScript to load and no build step to run.</p>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/asticore/shine@v1.0.0/dist/shine.min.css&quot;&gt;</code></pre>
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/asticore/shine@v1.0.0/dist/shine.min.css&quot;&gt;</code></pre>
 <div class="prose max-w-none">
 <h3>How classes combine</h3>
 <p>A component class gives you the base look. Modifier classes change it. Tone classes recolor it. Utilities adjust it locally.</p>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;button class=&quot;btn btn-outline tone-danger mt-4 md:mt-0&quot;&gt;Delete&lt;/button&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;button class=&quot;btn btn-outline tone-danger mt-4 md:mt-0&quot;&gt;Delete&lt;/button&gt;
 &lt;!--     base   style       tone         utilities    --&gt;</code></pre>
 <div class="prose max-w-none">
 <h3>Knobs first, utilities second</h3>
 <p>Start by setting a few <a href="#knobs">master knobs</a> on <code>&lt;html&gt;</code>: theme, corner radius, shadow, density and brand colors. The whole site follows. Reach for utility classes only when one element needs to differ. Your own CSS always wins over Shine, so you never need <code>!important</code>.</p>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;html data-theme=&quot;auto&quot; data-radius=&quot;3&quot; data-shadow=&quot;2&quot; style=&quot;--sh-primary:#0ea5e9&quot;&gt;</code></pre>
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;html data-theme=&quot;auto&quot; data-radius=&quot;3&quot; data-shadow=&quot;2&quot; style=&quot;--sh-primary:#0ea5e9&quot;&gt;</code></pre>
 </section>
 <section id="knobs" aria-labelledby="h-knobs" class="space-y-6">
 <h2 id="h-knobs" class="text-3xl font-bold tracking-tight">Master knobs</h2>
@@ -71,7 +71,7 @@
 <section id="knob-attrs" aria-labelledby="h-knob-attrs" class="space-y-4">
 <h3 id="h-knob-attrs" class="text-xl font-semibold">Data attributes</h3>
 <div class="table-wrap"><table class="table table-compact table-striped"><thead><tr><th scope="col">Attribute</th><th scope="col">Values</th><th scope="col">What it changes</th></tr></thead><tbody>
-<tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">data-theme</code></td><td><code class="font-mono text-sm" title="100%">light</code> · <code class="font-mono text-sm" title="75%">dark</code> · <code class="font-mono text-sm" title="75%">auto</code></td><td>Page background, surfaces, text, borders and shadows. A themed element paints its own background, so a dark section can sit inside a light page. <span class="text-muted">Set on: html or any section.</span></td></tr>
+<tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">data-theme</code></td><td><code class="font-mono text-sm" title="90%">light</code> · <code class="font-mono text-sm" title="65%">dark</code> · <code class="font-mono text-sm" title="65%">auto</code></td><td>Page background, surfaces, text, borders and shadows. A themed element paints its own background, so a dark section can sit inside a light page. <span class="text-muted">Set on: html or any section.</span></td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">data-radius</code></td><td><code class="font-mono text-sm" title="0">0</code> · <code class="font-mono text-sm" title=".25rem">1</code> · <code class="font-mono text-sm" title=".5rem">2</code> · <code class="font-mono text-sm" title=".75rem">3</code> · <code class="font-mono text-sm" title="1.25rem">4</code> · <code class="font-mono text-sm" title="2rem">5</code></td><td>Corner level for every rounded thing: buttons, cards, inputs, modals and the rounded-* utilities. <span class="text-muted">Set on: html or any element.</span></td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">data-btn-radius</code></td><td><code class="font-mono text-sm" title="0">0</code> · <code class="font-mono text-sm" title=".25rem">1</code> · <code class="font-mono text-sm" title=".5rem">2</code> · <code class="font-mono text-sm" title=".75rem">3</code> · <code class="font-mono text-sm" title="1.25rem">4</code> · <code class="font-mono text-sm" title="9999px">5</code></td><td>Corner level for buttons only (and pagination, tabs pills, close buttons). 5 makes pills. <span class="text-muted">Set on: any element.</span></td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">data-card-radius</code></td><td><code class="font-mono text-sm" title="0">0</code> · <code class="font-mono text-sm" title=".25rem">1</code> · <code class="font-mono text-sm" title=".5rem">2</code> · <code class="font-mono text-sm" title=".75rem">3</code> · <code class="font-mono text-sm" title="1.25rem">4</code> · <code class="font-mono text-sm" title="2rem">5</code></td><td>Corner level for cards, modals, menus and accordions. <span class="text-muted">Set on: any element.</span></td></tr>
@@ -107,6 +107,7 @@
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-on-warning</code></td><td class="font-mono text-sm break-all">#fff</td><td><span class="inline-block size-5 rounded border" style="background:var(--sh-on-warning)" role="img" aria-label="#fff"></span></td><td class="text-sm text-muted">Brand</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-on-danger</code></td><td class="font-mono text-sm break-all">#fff</td><td><span class="inline-block size-5 rounded border" style="background:var(--sh-on-danger)" role="img" aria-label="#fff"></span></td><td class="text-sm text-muted">Brand</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-on-info</code></td><td class="font-mono text-sm break-all">#fff</td><td><span class="inline-block size-5 rounded border" style="background:var(--sh-on-info)" role="img" aria-label="#fff"></span></td><td class="text-sm text-muted">Brand</td></tr>
+<tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-brand-text</code></td><td class="font-mono text-sm break-all">90%</td><td></td><td class="text-sm text-muted">share of brand color in colored text; the rest is --sh-text, for contrast</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-bg</code></td><td class="font-mono text-sm break-all">#fff</td><td><span class="inline-block size-5 rounded border" style="background:var(--sh-bg)" role="img" aria-label="#fff"></span></td><td class="text-sm text-muted">page</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-surface</code></td><td class="font-mono text-sm break-all">#f8fafc</td><td><span class="inline-block size-5 rounded border" style="background:var(--sh-surface)" role="img" aria-label="#f8fafc"></span></td><td class="text-sm text-muted">cards, panels</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-surface-2</code></td><td class="font-mono text-sm break-all">#f1f5f9</td><td><span class="inline-block size-5 rounded border" style="background:var(--sh-surface-2)" role="img" aria-label="#f1f5f9"></span></td><td class="text-sm text-muted">inputs, wells, hover</td></tr>
@@ -145,7 +146,7 @@
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">tone-info</code></td><td class="flex flex-wrap items-center gap-2"><button class="btn btn-sm tone-info">Button</button><button class="btn btn-sm btn-outline tone-info">Outline</button><span class="badge tone-info">Badge</span></td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">tone-neutral</code></td><td class="flex flex-wrap items-center gap-2"><button class="btn btn-sm tone-neutral">Button</button><button class="btn btn-sm btn-outline tone-neutral">Outline</button><span class="badge tone-neutral">Badge</span></td></tr>
 </tbody></table></div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;button class=&quot;btn tone-danger&quot;&gt;Delete&lt;/button&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;button class=&quot;btn tone-danger&quot;&gt;Delete&lt;/button&gt;
 &lt;span class=&quot;badge tone-success&quot;&gt;Live&lt;/span&gt;
 &lt;div class=&quot;alert tone-warning&quot;&gt;Heads up&lt;/div&gt;</code></pre>
 </section>
@@ -165,7 +166,7 @@
   </div>
 </div>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;div class=&quot;stack&quot;&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;div class=&quot;stack&quot;&gt;
   &lt;strong&gt;Stack&lt;/strong&gt;
   &lt;p class=&quot;m-0&quot;&gt;Children are spaced evenly.&lt;/p&gt;
   &lt;div class=&quot;cluster&quot;&gt;
@@ -189,7 +190,7 @@
 </ul>
 <div class="full-bleed bg-surface-2 py-6 text-center">Full-bleed band</div>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;div class=&quot;banner tone-accent&quot;&gt;&lt;span&gt;Shine 1.1 is out.&lt;/span&gt;&lt;a href=&quot;#c-layout&quot;&gt;See what is new&lt;/a&gt;&lt;/div&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;div class=&quot;banner tone-accent&quot;&gt;&lt;span&gt;Shine 1.1 is out.&lt;/span&gt;&lt;a href=&quot;#c-layout&quot;&gt;See what is new&lt;/a&gt;&lt;/div&gt;
 &lt;div class=&quot;stack gap-2&quot;&gt;
   &lt;p class=&quot;eyebrow m-0&quot;&gt;Layout&lt;/p&gt;
   &lt;h3 class=&quot;display-3 m-0&quot;&gt;Fluid headings&lt;/h3&gt;
@@ -234,7 +235,7 @@
 <button class="btn btn-icon" aria-label="Star">★</button>
 <button class="btn" disabled>Disabled</button>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;button class=&quot;btn&quot;&gt;Solid&lt;/button&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;button class=&quot;btn&quot;&gt;Solid&lt;/button&gt;
 &lt;button class=&quot;btn btn-outline&quot;&gt;Outline&lt;/button&gt;
 &lt;button class=&quot;btn btn-soft tone-success&quot;&gt;Soft&lt;/button&gt;
 &lt;button class=&quot;btn btn-ghost&quot;&gt;Ghost&lt;/button&gt;
@@ -267,7 +268,7 @@
   <div class="card-footer"><button class="btn btn-sm">Save</button></div>
 </article>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;article class=&quot;card&quot;&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;article class=&quot;card&quot;&gt;
   &lt;div class=&quot;card-header&quot;&gt;&lt;h3 class=&quot;card-title&quot;&gt;Title&lt;/h3&gt;&lt;/div&gt;
   &lt;div class=&quot;card-body&quot;&gt;Body text. Radius and shadow follow the knobs.&lt;/div&gt;
   &lt;div class=&quot;card-footer&quot;&gt;&lt;button class=&quot;btn btn-sm&quot;&gt;Save&lt;/button&gt;&lt;/div&gt;
@@ -317,7 +318,7 @@
 <input type="range" class="range" aria-label="Volume" value="40">
 <input type="file" class="file" aria-label="Upload file">
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;div class=&quot;field&quot;&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;div class=&quot;field&quot;&gt;
   &lt;label class=&quot;label&quot; for=&quot;ex-name&quot;&gt;Name&lt;/label&gt;
   &lt;input class=&quot;input&quot; id=&quot;ex-name&quot; placeholder=&quot;Ada Lovelace&quot;&gt;
   &lt;span class=&quot;hint&quot;&gt;Helper text&lt;/span&gt;
@@ -379,7 +380,7 @@
 <hr class="divider">
 <div class="divider">or</div>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;span class=&quot;badge&quot;&gt;Default&lt;/span&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;span class=&quot;badge&quot;&gt;Default&lt;/span&gt;
 &lt;span class=&quot;badge tone-success&quot;&gt;Success&lt;/span&gt;
 &lt;span class=&quot;badge badge-solid tone-danger&quot;&gt;Solid&lt;/span&gt;
 &lt;span class=&quot;badge badge-outline tone-info&quot;&gt;Outline&lt;/span&gt;
@@ -406,7 +407,7 @@
 <div class="alert alert-solid tone-danger"><span class="alert-title">Failed</span> Solid alert.</div>
 <p>Press <kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">K</kbd></p>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;div class=&quot;alert tone-info&quot;&gt;&lt;span class=&quot;alert-title&quot;&gt;Heads up&lt;/span&gt; Soft alert.&lt;/div&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;div class=&quot;alert tone-info&quot;&gt;&lt;span class=&quot;alert-title&quot;&gt;Heads up&lt;/span&gt; Soft alert.&lt;/div&gt;
 &lt;div class=&quot;alert alert-solid tone-danger&quot;&gt;&lt;span class=&quot;alert-title&quot;&gt;Failed&lt;/span&gt; Solid alert.&lt;/div&gt;
 &lt;p&gt;Press &lt;kbd class=&quot;kbd&quot;&gt;Ctrl&lt;/kbd&gt; + &lt;kbd class=&quot;kbd&quot;&gt;K&lt;/kbd&gt;&lt;/p&gt;</code></pre>
 </div>
@@ -429,7 +430,7 @@
 </div>
 <div class="toast tone-info">A static toast is just a card notice.</div>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;button class=&quot;btn&quot; popovertarget=&quot;demo-toast&quot;&gt;Show toast&lt;/button&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;button class=&quot;btn&quot; popovertarget=&quot;demo-toast&quot;&gt;Show toast&lt;/button&gt;
 &lt;div id=&quot;demo-toast&quot; popover=&quot;manual&quot; class=&quot;toast tone-success&quot; role=&quot;status&quot;&gt;
   &lt;strong&gt;Saved.&lt;/strong&gt; Your changes are live.
   &lt;button class=&quot;btn-close&quot; popovertarget=&quot;demo-toast&quot; popovertargetaction=&quot;hide&quot; aria-label=&quot;Dismiss&quot;&gt;&lt;/button&gt;
@@ -451,7 +452,7 @@
   </div>
 </dialog>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;button class=&quot;btn&quot; command=&quot;show-modal&quot; commandfor=&quot;demo-modal&quot;&gt;Open modal&lt;/button&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;button class=&quot;btn&quot; command=&quot;show-modal&quot; commandfor=&quot;demo-modal&quot;&gt;Open modal&lt;/button&gt;
 &lt;dialog id=&quot;demo-modal&quot; class=&quot;modal&quot; aria-labelledby=&quot;demo-modal-title&quot;&gt;
   &lt;div class=&quot;modal-header&quot;&gt;
     &lt;h3 class=&quot;card-title&quot; id=&quot;demo-modal-title&quot;&gt;Modal title&lt;/h3&gt;
@@ -475,7 +476,7 @@
   <div class="offcanvas-body">Slides in from the left. Add offcanvas-right, -top or -bottom to change the side.</div>
 </aside>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;button class=&quot;btn&quot; popovertarget=&quot;demo-oc&quot;&gt;Open panel&lt;/button&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;button class=&quot;btn&quot; popovertarget=&quot;demo-oc&quot;&gt;Open panel&lt;/button&gt;
 &lt;aside id=&quot;demo-oc&quot; popover class=&quot;offcanvas&quot; aria-label=&quot;Demo panel&quot;&gt;
   &lt;div class=&quot;offcanvas-header&quot;&gt;
     &lt;strong&gt;Panel&lt;/strong&gt;
@@ -496,7 +497,7 @@
   </ul>
 </details>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;details class=&quot;dropdown&quot;&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;details class=&quot;dropdown&quot;&gt;
   &lt;summary class=&quot;btn btn-outline&quot;&gt;Menu&lt;/summary&gt;
   &lt;ul class=&quot;menu&quot;&gt;
     &lt;li&gt;&lt;a href=&quot;#overlay&quot; class=&quot;active&quot;&gt;Profile&lt;/a&gt;&lt;/li&gt;
@@ -512,7 +513,7 @@
 <button class="btn btn-outline" data-tooltip="Below" data-tooltip-pos="bottom">Bottom</button>
 <button class="btn btn-outline" data-tooltip="Right" data-tooltip-pos="right">Right</button>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;button class=&quot;btn btn-outline&quot; data-tooltip=&quot;Saved to your account&quot;&gt;Hover me&lt;/button&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;button class=&quot;btn btn-outline&quot; data-tooltip=&quot;Saved to your account&quot;&gt;Hover me&lt;/button&gt;
 &lt;button class=&quot;btn btn-outline&quot; data-tooltip=&quot;Below&quot; data-tooltip-pos=&quot;bottom&quot;&gt;Bottom&lt;/button&gt;
 &lt;button class=&quot;btn btn-outline&quot; data-tooltip=&quot;Right&quot; data-tooltip-pos=&quot;right&quot;&gt;Right&lt;/button&gt;</code></pre>
 </div>
@@ -587,7 +588,7 @@
   </ul>
 </nav>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;nav class=&quot;navbar&quot; aria-label=&quot;Demo&quot;&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;nav class=&quot;navbar&quot; aria-label=&quot;Demo&quot;&gt;
   &lt;a class=&quot;navbar-brand&quot; href=&quot;#nav&quot;&gt;Brand&lt;/a&gt;
   &lt;ul class=&quot;navbar-nav&quot;&gt;
     &lt;li&gt;&lt;a href=&quot;#nav&quot; aria-current=&quot;page&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
@@ -646,7 +647,7 @@
   <details><summary>Second item</summary><p>More content.</p></details>
 </div>
 
-<div class="table-wrap max-h-64">
+<div class="table-wrap max-h-64" tabindex="0" role="region" aria-label="Team">
   <table class="table table-striped table-hover table-stack">
     <caption>Team (sort arrows come from aria-sort; stacks into cards on phones)</caption>
     <thead><tr><th aria-sort="ascending">Name</th><th aria-sort="none">Role</th><th class="text-right">Commits</th></tr></thead>
@@ -677,12 +678,12 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;div class=&quot;accordion&quot;&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;div class=&quot;accordion&quot;&gt;
   &lt;details open&gt;&lt;summary&gt;First item&lt;/summary&gt;&lt;p&gt;Opens and closes natively.&lt;/p&gt;&lt;/details&gt;
   &lt;details&gt;&lt;summary&gt;Second item&lt;/summary&gt;&lt;p&gt;More content.&lt;/p&gt;&lt;/details&gt;
 &lt;/div&gt;
 
-&lt;div class=&quot;table-wrap max-h-64&quot;&gt;
+&lt;div class=&quot;table-wrap max-h-64&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Team&quot;&gt;
   &lt;table class=&quot;table table-striped table-hover table-stack&quot;&gt;
     &lt;caption&gt;Team (sort arrows come from aria-sort; stacks into cards on phones)&lt;/caption&gt;
     &lt;thead&gt;&lt;tr&gt;&lt;th aria-sort=&quot;ascending&quot;&gt;Name&lt;/th&gt;&lt;th aria-sort=&quot;none&quot;&gt;Role&lt;/th&gt;&lt;th class=&quot;text-right&quot;&gt;Commits&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
@@ -722,7 +723,7 @@
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.table-bordered</code></td><td>Borders on every cell.</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.table-borderless</code></td><td>No cell borders.</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.active</code></td><td>Highlights a row or cell (also aria-selected="true" or any tone-* class).</td></tr>
-<tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.table-wrap</code></td><td>Scroll container for a table. Give it max-h-* and the header row sticks.</td></tr>
+<tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.table-wrap</code></td><td>Scroll container for a table. Give it max-h-64 or max-h-96 and the header row sticks. Add tabindex="0", role="region" and an aria-label so keyboard users can scroll it.</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.table-sticky-col</code></td><td>Pins the first column while the table scrolls sideways (inside .table-wrap).</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.table-stack</code></td><td>On phones, each row becomes a card. Put data-label="Column" on every td.</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">data-label</code></td><td>Attribute on a td: the column name shown in .table-stack mode.</td></tr>
@@ -771,7 +772,7 @@
 <div class="cluster"><span class="indicator"><span class="indicator-item badge badge-solid tone-danger">3</span><button class="btn">Inbox</button></span><span class="dot tone-success"></span> Online <span class="vr"></span> <mark>marked</mark></div>
 <p class="lead">A lead paragraph.</p>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;div class=&quot;btn-group&quot;&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;div class=&quot;btn-group&quot;&gt;
   &lt;button class=&quot;btn&quot;&gt;Save&lt;/button&gt;
   &lt;button class=&quot;btn btn-caret&quot; popovertarget=&quot;split-menu&quot; aria-label=&quot;More save options&quot;&gt;&lt;/button&gt;
 &lt;/div&gt;
@@ -842,7 +843,7 @@
   <div class="dt-pagebar"><span>1-2 of 2</span><ul class="pagination"><li><span aria-current="page">1</span></li></ul></div>
 </div>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;div class=&quot;dt&quot;&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;div class=&quot;dt&quot;&gt;
   &lt;div class=&quot;dt-toolbar&quot;&gt;&lt;input class=&quot;input dt-search&quot; type=&quot;search&quot; placeholder=&quot;Search&quot;&gt;&lt;div class=&quot;dt-filters&quot;&gt;&lt;button class=&quot;btn btn-sm btn-outline&quot;&gt;Filters&lt;/button&gt;&lt;/div&gt;&lt;span class=&quot;dt-spacer&quot;&gt;&lt;/span&gt;&lt;button class=&quot;btn btn-sm btn-outline&quot;&gt;Columns&lt;/button&gt;&lt;/div&gt;
   &lt;div class=&quot;table-wrap&quot;&gt;
     &lt;table class=&quot;table table-hover table-selectable&quot;&gt;
@@ -882,7 +883,7 @@
   <li class="timeline-item pending"><span class="timeline-marker"></span><span class="timeline-date">Jun 2025</span><div class="timeline-body"><strong>Launch</strong></div></li>
 </ol>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;ol class=&quot;timeline&quot;&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;ol class=&quot;timeline&quot;&gt;
   &lt;li class=&quot;timeline-item&quot;&gt;&lt;span class=&quot;timeline-marker tone-success&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;timeline-date&quot;&gt;Jan 2025&lt;/span&gt;&lt;div class=&quot;timeline-body&quot;&gt;&lt;strong&gt;Kickoff&lt;/strong&gt;&lt;p&gt;Project started.&lt;/p&gt;&lt;/div&gt;&lt;/li&gt;
   &lt;li class=&quot;timeline-item&quot; aria-current=&quot;step&quot;&gt;&lt;span class=&quot;timeline-marker&quot;&gt;&lt;/span&gt;&lt;span class=&quot;timeline-date&quot;&gt;Mar 2025&lt;/span&gt;&lt;div class=&quot;timeline-body&quot;&gt;&lt;strong&gt;Beta&lt;/strong&gt;&lt;/div&gt;&lt;/li&gt;
   &lt;li class=&quot;timeline-item pending&quot;&gt;&lt;span class=&quot;timeline-marker&quot;&gt;&lt;/span&gt;&lt;span class=&quot;timeline-date&quot;&gt;Jun 2025&lt;/span&gt;&lt;div class=&quot;timeline-body&quot;&gt;&lt;strong&gt;Launch&lt;/strong&gt;&lt;/div&gt;&lt;/li&gt;
@@ -911,7 +912,7 @@
   <li class="step"><span class="step-marker"></span><span class="step-label">Done</span></li>
 </ol>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;ol class=&quot;stepper&quot;&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;ol class=&quot;stepper&quot;&gt;
   &lt;li class=&quot;step done&quot;&gt;&lt;span class=&quot;step-marker&quot;&gt;&lt;/span&gt;&lt;span class=&quot;step-label&quot;&gt;Account&lt;/span&gt;&lt;/li&gt;
   &lt;li class=&quot;step&quot; aria-current=&quot;step&quot;&gt;&lt;span class=&quot;step-marker&quot;&gt;&lt;/span&gt;&lt;span class=&quot;step-label&quot;&gt;Details&lt;/span&gt;&lt;/li&gt;
   &lt;li class=&quot;step error&quot;&gt;&lt;span class=&quot;step-marker&quot;&gt;&lt;/span&gt;&lt;span class=&quot;step-label&quot;&gt;Payment&lt;/span&gt;&lt;/li&gt;
@@ -941,7 +942,7 @@
   <input type="radio" name="demo-r" id="dr1"><label for="dr1">1</label><input type="radio" name="demo-r" id="dr2"><label for="dr2">2</label><input type="radio" name="demo-r" id="dr3" checked><label for="dr3">3</label><input type="radio" name="demo-r" id="dr4"><label for="dr4">4</label><input type="radio" name="demo-r" id="dr5"><label for="dr5">5</label>
 </div>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;span class=&quot;rating&quot; role=&quot;img&quot; aria-label=&quot;3.5 out of 5&quot; style=&quot;--sh-rating:3.5&quot;&gt;&lt;/span&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;span class=&quot;rating&quot; role=&quot;img&quot; aria-label=&quot;3.5 out of 5&quot; style=&quot;--sh-rating:3.5&quot;&gt;&lt;/span&gt;
 &lt;div class=&quot;rating-input rating-lg&quot; role=&quot;radiogroup&quot; aria-label=&quot;Rate&quot;&gt;
   &lt;input type=&quot;radio&quot; name=&quot;demo-r&quot; id=&quot;dr1&quot;&gt;&lt;label for=&quot;dr1&quot;&gt;1&lt;/label&gt;&lt;input type=&quot;radio&quot; name=&quot;demo-r&quot; id=&quot;dr2&quot;&gt;&lt;label for=&quot;dr2&quot;&gt;2&lt;/label&gt;&lt;input type=&quot;radio&quot; name=&quot;demo-r&quot; id=&quot;dr3&quot; checked&gt;&lt;label for=&quot;dr3&quot;&gt;3&lt;/label&gt;&lt;input type=&quot;radio&quot; name=&quot;demo-r&quot; id=&quot;dr4&quot;&gt;&lt;label for=&quot;dr4&quot;&gt;4&lt;/label&gt;&lt;input type=&quot;radio&quot; name=&quot;demo-r&quot; id=&quot;dr5&quot;&gt;&lt;label for=&quot;dr5&quot;&gt;5&lt;/label&gt;
 &lt;/div&gt;</code></pre>
@@ -961,7 +962,7 @@
 <div class="card-body grid gap-5">
 <div class="flex gap-3 items-start" aria-busy="true"><span class="skeleton skeleton-avatar"></span><div class="flex-1"><span class="skeleton skeleton-title"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span></div></div>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;div class=&quot;flex gap-3 items-start&quot; aria-busy=&quot;true&quot;&gt;&lt;span class=&quot;skeleton skeleton-avatar&quot;&gt;&lt;/span&gt;&lt;div class=&quot;flex-1&quot;&gt;&lt;span class=&quot;skeleton skeleton-title&quot;&gt;&lt;/span&gt;&lt;span class=&quot;skeleton skeleton-text&quot;&gt;&lt;/span&gt;&lt;span class=&quot;skeleton skeleton-text&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;div class=&quot;flex gap-3 items-start&quot; aria-busy=&quot;true&quot;&gt;&lt;span class=&quot;skeleton skeleton-avatar&quot;&gt;&lt;/span&gt;&lt;div class=&quot;flex-1&quot;&gt;&lt;span class=&quot;skeleton skeleton-title&quot;&gt;&lt;/span&gt;&lt;span class=&quot;skeleton skeleton-text&quot;&gt;&lt;/span&gt;&lt;span class=&quot;skeleton skeleton-text&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
 </div>
 <div class="table-wrap"><table class="table table-compact table-striped"><thead><tr><th scope="col">Class</th><th scope="col">What it does</th></tr></thead><tbody>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.skeleton</code></td><td>Grey placeholder block; hides its children.</td></tr>
@@ -974,7 +975,7 @@
 </section>
 <section id="c-calendar" aria-labelledby="h-c-calendar" class="space-y-4">
 <h3 id="h-c-calendar" class="text-2xl font-semibold">Calendar (widgets add-on)</h3>
-<p class="max-w-prose">Month grid of 7 columns. Week start is just the order of the weekday headers and the leading blank/outside days in your markup. Days are buttons with <code>aria-selected</code>, <code>today</code>, <code>outside</code>, <code>has-event</code> or range classes.</p>
+<p class="max-w-prose">Month grid of 7 columns. Week start is just the order of the weekday headers and the leading blank/outside days in your markup. Days are buttons with <code>aria-pressed="true"</code> when selected, <code>today</code>, <code>outside</code>, <code>has-event</code> or range classes.</p>
 <div class="card card-flat overflow-hidden">
 <div class="card-body grid gap-5">
 <div class="calendar">
@@ -982,16 +983,16 @@
   <div class="calendar-grid">
     <span class="calendar-dow">Mo</span><span class="calendar-dow">Tu</span><span class="calendar-dow">We</span><span class="calendar-dow">Th</span><span class="calendar-dow">Fr</span><span class="calendar-dow">Sa</span><span class="calendar-dow">Su</span>
     <button class="calendar-day outside">24</button><button class="calendar-day outside">25</button><button class="calendar-day outside">26</button><button class="calendar-day outside">27</button><button class="calendar-day outside">28</button><button class="calendar-day">1</button><button class="calendar-day">2</button>
-    <button class="calendar-day today has-event">3</button><button class="calendar-day range-start">4</button><button class="calendar-day in-range">5</button><button class="calendar-day range-end">6</button><button class="calendar-day" disabled>7</button><button class="calendar-day" aria-selected="true">8</button><button class="calendar-day">9</button>
+    <button class="calendar-day today has-event">3</button><button class="calendar-day range-start">4</button><button class="calendar-day in-range">5</button><button class="calendar-day range-end">6</button><button class="calendar-day" disabled>7</button><button class="calendar-day" aria-pressed="true">8</button><button class="calendar-day">9</button>
   </div>
 </div>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;div class=&quot;calendar&quot;&gt;
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;div class=&quot;calendar&quot;&gt;
   &lt;div class=&quot;calendar-head&quot;&gt;&lt;button class=&quot;btn btn-sm btn-ghost&quot; aria-label=&quot;Previous month&quot;&gt;&amp;lsaquo;&lt;/button&gt;&lt;span&gt;March 2025&lt;/span&gt;&lt;button class=&quot;btn btn-sm btn-ghost&quot; aria-label=&quot;Next month&quot;&gt;&amp;rsaquo;&lt;/button&gt;&lt;/div&gt;
   &lt;div class=&quot;calendar-grid&quot;&gt;
     &lt;span class=&quot;calendar-dow&quot;&gt;Mo&lt;/span&gt;&lt;span class=&quot;calendar-dow&quot;&gt;Tu&lt;/span&gt;&lt;span class=&quot;calendar-dow&quot;&gt;We&lt;/span&gt;&lt;span class=&quot;calendar-dow&quot;&gt;Th&lt;/span&gt;&lt;span class=&quot;calendar-dow&quot;&gt;Fr&lt;/span&gt;&lt;span class=&quot;calendar-dow&quot;&gt;Sa&lt;/span&gt;&lt;span class=&quot;calendar-dow&quot;&gt;Su&lt;/span&gt;
     &lt;button class=&quot;calendar-day outside&quot;&gt;24&lt;/button&gt;&lt;button class=&quot;calendar-day outside&quot;&gt;25&lt;/button&gt;&lt;button class=&quot;calendar-day outside&quot;&gt;26&lt;/button&gt;&lt;button class=&quot;calendar-day outside&quot;&gt;27&lt;/button&gt;&lt;button class=&quot;calendar-day outside&quot;&gt;28&lt;/button&gt;&lt;button class=&quot;calendar-day&quot;&gt;1&lt;/button&gt;&lt;button class=&quot;calendar-day&quot;&gt;2&lt;/button&gt;
-    &lt;button class=&quot;calendar-day today has-event&quot;&gt;3&lt;/button&gt;&lt;button class=&quot;calendar-day range-start&quot;&gt;4&lt;/button&gt;&lt;button class=&quot;calendar-day in-range&quot;&gt;5&lt;/button&gt;&lt;button class=&quot;calendar-day range-end&quot;&gt;6&lt;/button&gt;&lt;button class=&quot;calendar-day&quot; disabled&gt;7&lt;/button&gt;&lt;button class=&quot;calendar-day&quot; aria-selected=&quot;true&quot;&gt;8&lt;/button&gt;&lt;button class=&quot;calendar-day&quot;&gt;9&lt;/button&gt;
+    &lt;button class=&quot;calendar-day today has-event&quot;&gt;3&lt;/button&gt;&lt;button class=&quot;calendar-day range-start&quot;&gt;4&lt;/button&gt;&lt;button class=&quot;calendar-day in-range&quot;&gt;5&lt;/button&gt;&lt;button class=&quot;calendar-day range-end&quot;&gt;6&lt;/button&gt;&lt;button class=&quot;calendar-day&quot; disabled&gt;7&lt;/button&gt;&lt;button class=&quot;calendar-day&quot; aria-pressed=&quot;true&quot;&gt;8&lt;/button&gt;&lt;button class=&quot;calendar-day&quot;&gt;9&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </div>
@@ -1006,7 +1007,7 @@
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.in-range</code></td><td>Day inside a selected range.</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.range-start</code></td><td>First day of a range.</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.range-end</code></td><td>Last day of a range.</td></tr>
-<tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.selected</code></td><td>Selected day (aria-selected="true" also works).</td></tr>
+<tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.selected</code></td><td>Selected day (aria-pressed="true" does the same; use aria-selected="true" on role="gridcell").</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.has-event</code></td><td>Adds an event dot under the number.</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.calendar-dots</code></td><td>Several event dots in a row.</td></tr>
 </tbody></table></div>
@@ -1920,24 +1921,24 @@
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">lg:</code></td><td>1024px and up</td><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">lg:grid-cols-3</code></td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">xl:</code></td><td>1280px and up</td><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">xl:grid-cols-3</code></td></tr>
 </tbody></table></div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;div class=&quot;grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4&quot;&gt;…&lt;/div&gt;</code></pre>
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;div class=&quot;grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4&quot;&gt;…&lt;/div&gt;</code></pre>
 </section>
 <section id="v-state" aria-labelledby="h-v-state" class="space-y-3">
 <h3 id="h-v-state" class="text-xl font-semibold">Hover</h3>
 <p class="max-w-prose"><code class="font-mono text-sm bg-surface-2 px-1 rounded">hover:</code> applies on pointer hover and exists on colors, opacity, shadow and underline. <code class="font-mono text-sm bg-surface-2 px-1 rounded">group-hover:</code> applies when a parent with <code class="font-mono text-sm bg-surface-2 px-1 rounded">class=&quot;group&quot;</code> is hovered. Keyboard focus needs no class: every focusable element gets a visible ring.</p>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;a class=&quot;text-muted hover:text-primary hover:underline&quot; href=&quot;#&quot;&gt;Link&lt;/a&gt;</code></pre>
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;a class=&quot;text-muted hover:text-primary hover:underline&quot; href=&quot;#&quot;&gt;Link&lt;/a&gt;</code></pre>
 <p class="max-w-prose">There is no <code>dark:</code> variant. Themes switch dark mode through tokens, so the same classes work in both.</p>
 </section>
 <section id="v-layers" aria-labelledby="h-v-layers" class="space-y-3">
 <h3 id="h-v-layers" class="text-xl font-semibold">Cascade layers</h3>
 <p class="max-w-prose">Shine is built with CSS <code>@layer</code>. Utilities beat components, components beat base, and your own unlayered CSS beats everything, with no specificity fights.</p>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>@layer shine.tokens, shine.reset, shine.base, shine.components, shine.utilities;</code></pre>
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>@layer shine.tokens, shine.reset, shine.base, shine.components, shine.utilities;</code></pre>
 </section>
 <section id="v-opacity" aria-labelledby="h-v-opacity" class="space-y-3">
 <h3 id="h-v-opacity" class="text-xl font-semibold">Opacity modifiers</h3>
 <p class="max-w-prose">Opacity is a second class, not a slash. Add <code class="font-mono text-sm bg-surface-2 px-1 rounded">bg-o-50</code> next to a background color (also <code class="font-mono text-sm bg-surface-2 px-1 rounded">text-o-*</code> and <code class="font-mono text-sm bg-surface-2 px-1 rounded">border-o-*</code>).</p>
 <div class="flex overflow-x-auto" role="img" aria-label="primary at 10, 25, 50, 75 and 100 percent"><div class="bg-primary bg-o-10 h-12 w-16 flex-none"></div><div class="bg-primary bg-o-25 h-12 w-16 flex-none"></div><div class="bg-primary bg-o-50 h-12 w-16 flex-none"></div><div class="bg-primary bg-o-75 h-12 w-16 flex-none"></div><div class="bg-primary bg-o-100 h-12 w-16 flex-none"></div></div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0"><code>&lt;div class=&quot;bg-primary bg-o-50 p-4&quot;&gt;Half-transparent primary&lt;/div&gt;</code></pre>
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;div class=&quot;bg-primary bg-o-50 p-4&quot;&gt;Half-transparent primary&lt;/div&gt;</code></pre>
 </section>
 <section id="v-tailwind" aria-labelledby="h-v-tailwind" class="space-y-3">
 <h3 id="h-v-tailwind" class="text-xl font-semibold">Differences from Tailwind</h3>

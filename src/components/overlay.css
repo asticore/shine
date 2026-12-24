@@ -173,7 +173,7 @@ html:has(:modal) {
 .dropdown-menu[popover] {
   position: absolute;
   top: 100%;
-  left: 0;
+  inset-inline-start: 0;
   z-index: 50;
   min-width: 12rem;
   margin-top: calc(var(--sh-space) * 1);
@@ -185,8 +185,7 @@ html:has(:modal) {
 }
 
 .dropdown-end > .menu {
-  left: auto;
-  right: 0;
+  inset-inline: auto 0;
 }
 
 /* Popover dropdown: <button popovertarget=id> + <div popover class="menu dropdown-menu">. Anchored to its invoker. */
@@ -217,7 +216,7 @@ html:has(:modal) {
   background: transparent;
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
   text-decoration: none;
 }
 

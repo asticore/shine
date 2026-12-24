@@ -28,6 +28,8 @@
   --sh-on-danger: #fff;
   --sh-on-info: #fff;
 
+  --sh-brand-text: 90%;      /* share of brand color in colored text; the rest is --sh-text, for contrast */
+
   /* ---- Surfaces (light) ------------------------------------------------- */
   --sh-bg: #fff;          /* page */
   --sh-surface: #f8fafc;     /* cards, panels */
@@ -76,7 +78,7 @@
 /* Every theme sets the same tokens, so a section can flip back inside another theme */
 [data-theme="auto"],
 [data-theme="light"] {
-  --sh-brand-text: 100%;
+  --sh-brand-text: 90%;
   --sh-bg: #fff;
   --sh-surface: #f8fafc;
   --sh-surface-2: #f1f5f9;
@@ -92,7 +94,7 @@
 }
 
 [data-theme="dark"] {
-  --sh-brand-text: 75%; /* brand-colored text mixes toward --sh-text for contrast */
+  --sh-brand-text: 65%;
   --sh-bg: #0b0f19;
   --sh-surface: #121826;
   --sh-surface-2: #1c2433;
@@ -109,7 +111,7 @@
 
 @media (prefers-color-scheme: dark) {
   [data-theme="auto"] {
-    --sh-brand-text: 75%;
+    --sh-brand-text: 65%;
     --sh-bg: #0b0f19;
     --sh-surface: #121826;
     --sh-surface-2: #1c2433;

@@ -66,11 +66,17 @@
 
 .select {
   appearance: none;
-  padding-right: calc(var(--sh-space) * 9);
+  padding-inline-end: calc(var(--sh-space) * 9);
   background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2394a3b8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='m5 8 5 5 5-5'/></svg>");
   background-repeat: no-repeat;
   background-position: right calc(var(--sh-space) * 2.5) center;
   background-size: 1.25em;
+}
+.select:dir(rtl) { background-position-x: calc(var(--sh-space) * 2.5); }
+
+/* iPhones zoom the page when a field under 16px gets focus */
+@media (pointer: coarse) {
+  .input, .select, .textarea { font-size: 1rem; }
 }
 
 .textarea {
@@ -105,20 +111,18 @@
   content: "";
   position: absolute;
   top: .125rem;
-  left: .125rem;
+  inset-inline-start: .125rem;
   width: 1.25rem;
   height: 1.25rem;
   background-color: #fff;
   border-radius: 9999px;
   box-shadow: 0 1px 2px rgb(0 0 0 / .25);
-  transition: transform var(--sh-duration) var(--sh-ease);
+  transition: inset-inline-start var(--sh-duration) var(--sh-ease);
 }
 .switch:checked {
   background-color: var(--sh-tone, var(--sh-primary));
 }
-.switch:checked::before {
-  transform: translateX(1rem);
-}
+.switch:checked::before { inset-inline-start: 1.125rem; }
 .switch:disabled {
   opacity: .5;
   cursor: not-allowed;
@@ -144,7 +148,7 @@
 }
 .is-invalid + .hint,
 [aria-invalid="true"] + .hint {
-  color: var(--sh-danger);
+  color: color-mix(in oklab, var(--sh-danger) 65%, var(--sh-text));
 }
 
 /* ---- Input group, range, file ------------------------------------------ */

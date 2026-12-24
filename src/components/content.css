@@ -38,7 +38,7 @@
   flex: none;
   width: .5rem;
   height: .5rem;
-  margin-right: .25rem;
+  margin-inline-end: .25rem;
   border-right: 2px solid var(--sh-text-muted);
   border-bottom: 2px solid var(--sh-text-muted);
   transform: rotate(45deg);
@@ -120,12 +120,12 @@
   height: .5rem;
   border: 0;
   border-radius: 9999px;
-  background: var(--sh-surface-2);
+  background: color-mix(in oklab, var(--sh-text) 15%, var(--sh-bg));
   overflow: hidden;
 }
 
 .progress::-webkit-progress-bar {
-  background: var(--sh-surface-2);
+  background: color-mix(in oklab, var(--sh-text) 15%, var(--sh-bg));
 }
 
 .progress::-webkit-progress-value {
@@ -147,13 +147,13 @@
   height: .5rem;
   border: 0;
   border-radius: 9999px;
-  background: var(--sh-surface-2);
+  background: color-mix(in oklab, var(--sh-text) 15%, var(--sh-bg));
   overflow: hidden;
 }
 .meter::-webkit-meter-bar {
   height: .5rem;
   border: 0;
-  background: var(--sh-surface-2);
+  background: color-mix(in oklab, var(--sh-text) 15%, var(--sh-bg));
 }
 .meter::-webkit-meter-optimum-value { background: var(--sh-success); }
 .meter::-webkit-meter-suboptimum-value { background: var(--sh-warning); }
@@ -199,7 +199,7 @@
 :where(.prose) h4 { font-size: 1rem; }
 
 :where(.prose) :is(ul, ol) {
-  padding-left: 1.5em;
+  padding-inline-start: 1.5em;
 }
 
 :where(.prose) ul { list-style: disc; }
@@ -213,8 +213,8 @@
 }
 
 :where(.prose) blockquote {
-  padding-left: 1em;
-  border-left: 4px solid var(--sh-tone, var(--sh-primary));
+  padding-inline-start: 1em;
+  border-inline-start: 4px solid var(--sh-tone, var(--sh-primary));
   color: var(--sh-text-muted);
   font-style: italic;
 }
@@ -262,7 +262,7 @@
 :where(.prose) :is(th, td) {
   padding: .5em .75em;
   border-bottom: var(--sh-border-width) solid var(--sh-border);
-  text-align: left;
+  text-align: start;
 }
 
 .skip-link {

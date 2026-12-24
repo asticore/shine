@@ -7,7 +7,7 @@
   display: block;
   min-height: 1em;
   border-radius: var(--sh-skeleton-radius, calc(var(--sh-radius) * .5));
-  background: var(--sh-skeleton-bg, var(--sh-surface-2));
+  background: var(--sh-skeleton-bg, color-mix(in oklab, var(--sh-text) 12%, var(--sh-bg)));
   color: transparent;
   pointer-events: none;
   user-select: none;
@@ -20,3 +20,4 @@
 .skeleton-card { height: 10rem; border-radius: var(--sh-card-radius, var(--sh-radius)); }
 .skeleton-line { height: 1px; }
 @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+@media (forced-colors: active) { .skeleton { border: 1px solid GrayText; } }
