@@ -44,7 +44,7 @@
 Add one line to your `<head>`:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@v1.1.0/dist/shine.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@v1.1.1/dist/shine.min.css">
 ```
 
 Then build with classes:
@@ -187,8 +187,8 @@ Put `data-shadow` on (or inside) the dark section if that matters.
 Six larger components live in a second file (about 3.3 KB gzipped), so pages that don't need them stay small. Load it after the core:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@v1.1.0/dist/shine.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@v1.1.0/dist/shine-widgets.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@v1.1.1/dist/shine.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@v1.1.1/dist/shine-widgets.min.css">
 ```
 
 - **Data table** `dt dt-toolbar dt-search dt-filters dt-pagebar dt-empty` around a `.table` · `table-selectable table-comfortable table-sticky-head`

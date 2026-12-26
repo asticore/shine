@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.1.1
 
 ### Fixed
 - Focus ring and focused field border: at least 3:1 contrast on every dark surface (was 2.5:1 on `bg-surface-2`)
