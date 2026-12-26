@@ -147,12 +147,12 @@
   border: 0;
   background: color-mix(in oklab, var(--sh-text) 15%, var(--sh-bg));
 }
-.meter::-webkit-meter-optimum-value { background: var(--sh-success); }
-.meter::-webkit-meter-suboptimum-value { background: var(--sh-warning); }
-.meter::-webkit-meter-even-less-good-value { background: var(--sh-danger); }
-.meter:-moz-meter-optimum::-moz-meter-bar { background: var(--sh-success); }
-.meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--sh-warning); }
-.meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--sh-danger); }
+.meter::-webkit-meter-optimum-value { border-radius: 9999px; background: var(--sh-success); }
+.meter::-webkit-meter-suboptimum-value { border-radius: 9999px; background: var(--sh-warning); }
+.meter::-webkit-meter-even-less-good-value { border-radius: 9999px; background: var(--sh-danger); }
+.meter:-moz-meter-optimum::-moz-meter-bar { border-radius: 9999px; background: var(--sh-success); }
+.meter:-moz-meter-sub-optimum::-moz-meter-bar { border-radius: 9999px; background: var(--sh-warning); }
+.meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { border-radius: 9999px; background: var(--sh-danger); }
 
 /* Stat: label / big number / description */
 .stat { display: grid; gap: calc(var(--sh-space) * 1); }

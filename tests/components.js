@@ -84,6 +84,20 @@ withBrowsers(process.argv.slice(2), async ({ browser, open, check }) => {
   check('skeleton-line is 1px', (await p.box('#line')).height === 1, await p.box('#line'));
   check('one-day range keeps round corners', await p.css('#day', 'borderTopLeftRadius') !== '0px' && await p.css('#day', 'borderTopRightRadius') !== '0px', await p.css('#day', 'borderRadius'));
 
+  // Opening a modal must not move the page (browsers without scroll timelines still reserve the gutter on short pages)
+  if (await p.evaluate(() => CSS.supports('animation-timeline: scroll()'))) for (const height of [100, 3000]) {
+    p = await open(`<div id="x" style="height:${height}px">x</div><dialog class="modal" id="m">hi</dialog>`);
+    const before = await p.evaluate(() => [innerWidth, document.documentElement.clientWidth, document.querySelector('#x').offsetWidth]);
+    if (height > 700 && before[0] === before[1]) continue; // this browser hides its scrollbar, so there is no width to keep
+    await p.$eval('#m', d => d.showModal());
+    await p.waitForTimeout(100);
+    const open_ = await p.$eval('#x', e => e.offsetWidth);
+    check(`modal does not move a ${height}px page`, open_ === before[2], [before, open_]);
+  }
+
+  p = await open(`<div class="grid grid-cols-2 gap-4"><div class="field"><span class="label">a</span><select class="select" id="s"><option>x</option></select></div><div class="field"><span class="label">b</span><textarea class="textarea" style="height:200px"></textarea></div></div>`);
+  check('a field beside a taller one keeps its height', (await p.box('#s')).height < 50, await p.box('#s'));
+
   // The docs homepage: hero columns side by side on desktop, no sideways scroll on phones
   const home = await browser.newPage({ viewport: { width: 1200, height: 800 } });
   const errors = [];

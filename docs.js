@@ -88,7 +88,7 @@ const COMPONENTS = [
   <p class="eyebrow m-0">Layout</p>
   <h3 class="display-3 m-0">Fluid headings</h3>
 </div>
-<div class="segmented" role="radiogroup" aria-label="Billing period">
+<div class="segmented self-start" role="radiogroup" aria-label="Billing period">
   <label><input type="radio" name="ex-billing" checked> Monthly</label>
   <label><input type="radio" name="ex-billing"> Yearly</label>
 </div>
@@ -188,8 +188,8 @@ const COMPONENTS = [
 <span class="badge badge-outline tone-info">Outline</span>
 <span class="avatar">AB</span>
 <div class="avatar-group"><span class="avatar">AB</span><span class="avatar">CD</span><span class="avatar">EF</span></div>
-<hr class="divider">
-<div class="divider">or</div>`, wrap: 'flex flex-wrap items-center gap-2' }],
+<hr class="divider w-full">
+<div class="divider w-full">or</div>`, wrap: 'flex flex-wrap items-center gap-2' }],
   },
   {
     id: 'alert', file: 'alert', title: 'Alert and kbd',
@@ -380,17 +380,17 @@ const COMPONENTS = [
 
 <div class="card glass p-6">Frosted glass card</div>
 
-<ul class="list-group">
-  <li>Plain item</li>
-  <li><a href="#extras" aria-current="true">Current link</a></li>
-  <li><a href="#extras">Link item</a></li>
-</ul>
+<div class="list-group">
+  <span>Plain item</span>
+  <a href="#extras" aria-current="true">Current link</a>
+  <a href="#extras">Link item</a>
+</div>
 
 <div class="btn-group"><button class="btn btn-outline">Left</button><button class="btn btn-outline">Middle</button><button class="btn btn-outline">Right</button></div>
 
 <div class="floating"><input class="input" placeholder=" " id="fl-email"><label for="fl-email">Email</label></div>
 
-<div class="carousel carousel-peek carousel-hide-bar">
+<div class="carousel carousel-peek carousel-hide-bar gap-4">
   <div id="s1" class="card card-body">Slide 1 <a href="#s2">Next</a></div>
   <div id="s2" class="card card-body">Slide 2 <a href="#s1">Prev</a></div>
 </div>

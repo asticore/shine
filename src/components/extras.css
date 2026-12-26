@@ -18,7 +18,7 @@
   text-decoration: none;
 }
 .list-group > * + * { border-top: var(--sh-border-width) solid var(--sh-border); }
-.list-group > :is(a, button) { background: none; border-inline: 0; border-bottom: 0; font: inherit; text-align: start; cursor: pointer; outline-offset: -2px; }
+.list-group > :is(a, button) { text-align: start; cursor: pointer; outline-offset: -2px; }
 .list-group > :is(a, button):hover { background: var(--sh-surface-2); }
 .list-group > :is([aria-current], .active),
 .list-group > :is([aria-current], .active):hover {

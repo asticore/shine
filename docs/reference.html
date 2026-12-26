@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shine CSS reference: classes, data attributes and tokens</title>
-<meta name="description" content="Reference for every Shine CSS class and data attribute: master knobs, tones, components with live examples, and 820 utility classes with their CSS.">
+<meta name="description" content="Reference for every Shine CSS class and data attribute: master knobs, tones, components with live examples, and 819 utility classes with their CSS.">
 <link rel="canonical" href="https://asticore.github.io/shine/docs/reference.html">
 <meta property="og:url" content="https://asticore.github.io/shine/docs/reference.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Shine CSS reference: classes, data attributes and tokens">
-<meta property="og:description" content="Reference for every Shine CSS class and data attribute: master knobs, tones, components with live examples, and 820 utility classes with their CSS.">
+<meta property="og:description" content="Reference for every Shine CSS class and data attribute: master knobs, tones, components with live examples, and 819 utility classes with their CSS.">
 <link rel="stylesheet" href="../dist/shine.min.css">
 <link rel="stylesheet" href="../dist/shine-widgets.min.css">
 </head>
@@ -182,7 +182,7 @@
   <p class="eyebrow m-0">Layout</p>
   <h3 class="display-3 m-0">Fluid headings</h3>
 </div>
-<div class="segmented" role="radiogroup" aria-label="Billing period">
+<div class="segmented self-start" role="radiogroup" aria-label="Billing period">
   <label><input type="radio" name="ex-billing" checked> Monthly</label>
   <label><input type="radio" name="ex-billing"> Yearly</label>
 </div>
@@ -196,7 +196,7 @@
   &lt;p class=&quot;eyebrow m-0&quot;&gt;Layout&lt;/p&gt;
   &lt;h3 class=&quot;display-3 m-0&quot;&gt;Fluid headings&lt;/h3&gt;
 &lt;/div&gt;
-&lt;div class=&quot;segmented&quot; role=&quot;radiogroup&quot; aria-label=&quot;Billing period&quot;&gt;
+&lt;div class=&quot;segmented self-start&quot; role=&quot;radiogroup&quot; aria-label=&quot;Billing period&quot;&gt;
   &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;ex-billing&quot; checked&gt; Monthly&lt;/label&gt;
   &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;ex-billing&quot;&gt; Yearly&lt;/label&gt;
 &lt;/div&gt;
@@ -378,8 +378,8 @@
 <span class="badge badge-outline tone-info">Outline</span>
 <span class="avatar">AB</span>
 <div class="avatar-group"><span class="avatar">AB</span><span class="avatar">CD</span><span class="avatar">EF</span></div>
-<hr class="divider">
-<div class="divider">or</div>
+<hr class="divider w-full">
+<div class="divider w-full">or</div>
 </div>
 <pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;span class=&quot;badge&quot;&gt;Default&lt;/span&gt;
 &lt;span class=&quot;badge tone-success&quot;&gt;Success&lt;/span&gt;
@@ -387,8 +387,8 @@
 &lt;span class=&quot;badge badge-outline tone-info&quot;&gt;Outline&lt;/span&gt;
 &lt;span class=&quot;avatar&quot;&gt;AB&lt;/span&gt;
 &lt;div class=&quot;avatar-group&quot;&gt;&lt;span class=&quot;avatar&quot;&gt;AB&lt;/span&gt;&lt;span class=&quot;avatar&quot;&gt;CD&lt;/span&gt;&lt;span class=&quot;avatar&quot;&gt;EF&lt;/span&gt;&lt;/div&gt;
-&lt;hr class=&quot;divider&quot;&gt;
-&lt;div class=&quot;divider&quot;&gt;or&lt;/div&gt;</code></pre>
+&lt;hr class=&quot;divider w-full&quot;&gt;
+&lt;div class=&quot;divider w-full&quot;&gt;or&lt;/div&gt;</code></pre>
 </div>
 <div class="table-wrap"><table class="table table-compact table-striped"><thead><tr><th scope="col">Class</th><th scope="col">What it does</th></tr></thead><tbody>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.badge</code></td><td>Small tinted pill.</td></tr>
@@ -753,17 +753,17 @@
 
 <div class="card glass p-6">Frosted glass card</div>
 
-<ul class="list-group">
-  <li>Plain item</li>
-  <li><a href="#extras" aria-current="true">Current link</a></li>
-  <li><a href="#extras">Link item</a></li>
-</ul>
+<div class="list-group">
+  <span>Plain item</span>
+  <a href="#extras" aria-current="true">Current link</a>
+  <a href="#extras">Link item</a>
+</div>
 
 <div class="btn-group"><button class="btn btn-outline">Left</button><button class="btn btn-outline">Middle</button><button class="btn btn-outline">Right</button></div>
 
 <div class="floating"><input class="input" placeholder=" " id="fl-email"><label for="fl-email">Email</label></div>
 
-<div class="carousel carousel-peek carousel-hide-bar">
+<div class="carousel carousel-peek carousel-hide-bar gap-4">
   <div id="s1" class="card card-body">Slide 1 <a href="#s2">Next</a></div>
   <div id="s2" class="card card-body">Slide 2 <a href="#s1">Prev</a></div>
 </div>
@@ -783,17 +783,17 @@
 
 &lt;div class=&quot;card glass p-6&quot;&gt;Frosted glass card&lt;/div&gt;
 
-&lt;ul class=&quot;list-group&quot;&gt;
-  &lt;li&gt;Plain item&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#extras&quot; aria-current=&quot;true&quot;&gt;Current link&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#extras&quot;&gt;Link item&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
+&lt;div class=&quot;list-group&quot;&gt;
+  &lt;span&gt;Plain item&lt;/span&gt;
+  &lt;a href=&quot;#extras&quot; aria-current=&quot;true&quot;&gt;Current link&lt;/a&gt;
+  &lt;a href=&quot;#extras&quot;&gt;Link item&lt;/a&gt;
+&lt;/div&gt;
 
 &lt;div class=&quot;btn-group&quot;&gt;&lt;button class=&quot;btn btn-outline&quot;&gt;Left&lt;/button&gt;&lt;button class=&quot;btn btn-outline&quot;&gt;Middle&lt;/button&gt;&lt;button class=&quot;btn btn-outline&quot;&gt;Right&lt;/button&gt;&lt;/div&gt;
 
 &lt;div class=&quot;floating&quot;&gt;&lt;input class=&quot;input&quot; placeholder=&quot; &quot; id=&quot;fl-email&quot;&gt;&lt;label for=&quot;fl-email&quot;&gt;Email&lt;/label&gt;&lt;/div&gt;
 
-&lt;div class=&quot;carousel carousel-peek carousel-hide-bar&quot;&gt;
+&lt;div class=&quot;carousel carousel-peek carousel-hide-bar gap-4&quot;&gt;
   &lt;div id=&quot;s1&quot; class=&quot;card card-body&quot;&gt;Slide 1 &lt;a href=&quot;#s2&quot;&gt;Next&lt;/a&gt;&lt;/div&gt;
   &lt;div id=&quot;s2&quot; class=&quot;card card-body&quot;&gt;Slide 2 &lt;a href=&quot;#s1&quot;&gt;Prev&lt;/a&gt;&lt;/div&gt;
 &lt;/div&gt;
@@ -1016,7 +1016,7 @@
 </section>
 <section id="utilities" aria-labelledby="h-utilities" class="space-y-8">
 <h2 id="h-utilities" class="text-3xl font-bold tracking-tight">Utilities</h2>
-<p class="max-w-prose">820 utility rules, generated from <code>src/utilities/*.css</code> when this page is built. Class names follow familiar utility conventions (inspired by Tailwind CSS). The last column lists the prefixed versions that the build creates, such as <code>md:p-4</code> or <code>hover:bg-primary</code>.</p>
+<p class="max-w-prose">819 utility rules, generated from <code>src/utilities/*.css</code> when this page is built. Class names follow familiar utility conventions (inspired by Tailwind CSS). The last column lists the prefixed versions that the build creates, such as <code>md:p-4</code> or <code>hover:bg-primary</code>.</p>
 <div class="field max-w-md" id="util-search-box" hidden>
 <label class="label" for="util-search">Filter utilities by class name</label>
 <input class="input" id="util-search" type="search" placeholder="e.g. flex, p-4, bg-primary" autocomplete="off">
@@ -1836,7 +1836,7 @@
 </section>
 <section id="u-extras" aria-labelledby="h-u-extras" class="space-y-3">
 <h3 id="h-u-extras" class="text-2xl font-semibold">extras</h3>
-<p class="text-muted text-sm m-0">Extras: centering/position helpers, translate, object/overflow/overscroll, container queries (64 rules)</p>
+<p class="text-muted text-sm m-0">Extras: centering/position helpers, translate, object/overflow/overscroll, container queries (63 rules)</p>
 <div class="table-wrap"><table class="table table-compact table-hover util-table"><thead><tr><th scope="col">Class</th><th scope="col">CSS</th><th scope="col">Variants</th></tr></thead><tbody>
 <tr data-c=".top-1/2"><td class="font-mono text-sm"><code>.top-1/2</code></td><td class="text-sm font-mono break-all">top:50%</td><td class="text-sm">-</td></tr>
 <tr data-c=".left-1/2"><td class="font-mono text-sm"><code>.left-1/2</code></td><td class="text-sm font-mono break-all">left:50%</td><td class="text-sm">-</td></tr>
@@ -1898,7 +1898,6 @@
 <tr data-c=".float-none"><td class="font-mono text-sm"><code>.float-none</code></td><td class="text-sm font-mono break-all">float:none</td><td class="text-sm">-</td></tr>
 <tr data-c=".clear-both"><td class="font-mono text-sm"><code>.clear-both</code></td><td class="text-sm font-mono break-all">clear:both</td><td class="text-sm">-</td></tr>
 <tr data-g><th colspan="3" scope="colgroup" class="text-left">Text and flow</th></tr>
-<tr data-c=".antialiased"><td class="font-mono text-sm"><code>.antialiased</code></td><td class="text-sm font-mono break-all">-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale</td><td class="text-sm">-</td></tr>
 <tr data-c=".hyphens-auto"><td class="font-mono text-sm"><code>.hyphens-auto</code></td><td class="text-sm font-mono break-all">hyphens:auto</td><td class="text-sm">-</td></tr>
 <tr data-c=".text-ellipsis"><td class="font-mono text-sm"><code>.text-ellipsis</code></td><td class="text-sm font-mono break-all">text-overflow:ellipsis</td><td class="text-sm">-</td></tr>
 <tr data-c=".break-inside-avoid"><td class="font-mono text-sm"><code>.break-inside-avoid</code></td><td class="text-sm font-mono break-all">break-inside:avoid</td><td class="text-sm">-</td></tr>

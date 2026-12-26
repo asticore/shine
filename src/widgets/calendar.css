@@ -8,6 +8,7 @@
 .calendar {
   --_cell: var(--sh-calendar-cell, 2.5rem);
   display: inline-block;
+  width: fit-content; /* also as a grid or flex item */
   max-width: 100%;
   padding: calc(var(--sh-space) * 3 * var(--sh-density));
   border: var(--sh-border-width) solid var(--sh-border);

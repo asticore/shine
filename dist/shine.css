@@ -316,6 +316,10 @@ html {
 body {
   background-color: var(--sh-bg);
   color: var(--sh-text);
+}
+
+body,
+.antialiased {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -726,6 +730,7 @@ body {
 
 .field {
   display: grid;
+  align-content: start; /* beside a taller field, do not stretch the control */
   gap: calc(var(--sh-space) * 1.5);
 }
 .field > .label { margin-bottom: 0; }
@@ -917,7 +922,7 @@ body {
 
 /* ./components/overlay.css */
 /* Overlay — .modal, .offcanvas, .btn-close, .dropdown/.menu, [data-tooltip]. Zero JS (native dialog/popover/details).
-   Knobs: --sh-card-radius, --sh-density, --sh-duration. Fade/slide use @starting-style (no keyframes). */
+   Knobs: --sh-card-radius, --sh-density, --sh-duration. Fade/slide use @starting-style. */
 
 /* ---- Modal & offcanvas shell ------------------------------------------- */
 .modal,
@@ -964,9 +969,16 @@ body {
   background-color: color-mix(in oklab, black 50%, transparent);
 }
 
+/* Lock the page behind a modal. Keep the scrollbar's width reserved, but only on pages that scroll:
+   a scroll() timeline is inactive when there is nothing to scroll, so short pages do not shift */
+@keyframes sh-gutter { from, to { scrollbar-gutter: stable; } }
 html:has(:modal) {
   overflow: hidden;
-  scrollbar-gutter: stable;
+  animation: sh-gutter both;
+  animation-timeline: scroll();
+}
+@supports not (animation-timeline: scroll()) {
+  html:has(:modal) { scrollbar-gutter: stable; }
 }
 
 .modal-header,
@@ -1040,12 +1052,7 @@ html:has(:modal) {
   flex: none;
   width: 2rem;
   height: 2rem;
-  padding: 0;
-  border: 0;
   border-radius: var(--sh-btn-radius, var(--sh-radius));
-  background: transparent;
-  color: inherit;
-  font: inherit;
   font-size: 1.5rem;
   line-height: 1;
   opacity: .6;
@@ -1112,11 +1119,7 @@ html:has(:modal) {
   display: block;
   width: 100%;
   padding: calc(var(--sh-space) * 2 * var(--sh-density)) calc(var(--sh-space) * 3 * var(--sh-density));
-  border: 0;
   border-radius: var(--sh-radius);
-  background: transparent;
-  color: inherit;
-  font: inherit;
   text-align: start;
   text-decoration: none;
 }
@@ -1350,11 +1353,8 @@ html:has(:modal) {
   display: inline-block;
   margin-bottom: calc(var(--sh-border-width) * -1);
   padding: calc(var(--sh-space) * 2 * var(--sh-density)) calc(var(--sh-space) * 4 * var(--sh-density));
-  border: 0;
   border-bottom: 2px solid transparent;
-  background: transparent;
   color: var(--sh-text-muted);
-  font: inherit;
   font-size: .875rem;
   font-weight: 500;
   text-decoration: none;
@@ -1534,12 +1534,12 @@ html:has(:modal) {
   border: 0;
   background: color-mix(in oklab, var(--sh-text) 15%, var(--sh-bg));
 }
-.meter::-webkit-meter-optimum-value { background: var(--sh-success); }
-.meter::-webkit-meter-suboptimum-value { background: var(--sh-warning); }
-.meter::-webkit-meter-even-less-good-value { background: var(--sh-danger); }
-.meter:-moz-meter-optimum::-moz-meter-bar { background: var(--sh-success); }
-.meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--sh-warning); }
-.meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--sh-danger); }
+.meter::-webkit-meter-optimum-value { border-radius: 9999px; background: var(--sh-success); }
+.meter::-webkit-meter-suboptimum-value { border-radius: 9999px; background: var(--sh-warning); }
+.meter::-webkit-meter-even-less-good-value { border-radius: 9999px; background: var(--sh-danger); }
+.meter:-moz-meter-optimum::-moz-meter-bar { border-radius: 9999px; background: var(--sh-success); }
+.meter:-moz-meter-sub-optimum::-moz-meter-bar { border-radius: 9999px; background: var(--sh-warning); }
+.meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { border-radius: 9999px; background: var(--sh-danger); }
 
 /* Stat: label / big number / description */
 .stat { display: grid; gap: calc(var(--sh-space) * 1); }
@@ -1698,7 +1698,7 @@ html:has(:modal) {
   text-decoration: none;
 }
 .list-group > * + * { border-top: var(--sh-border-width) solid var(--sh-border); }
-.list-group > :is(a, button) { background: none; border-inline: 0; border-bottom: 0; font: inherit; text-align: start; cursor: pointer; outline-offset: -2px; }
+.list-group > :is(a, button) { text-align: start; cursor: pointer; outline-offset: -2px; }
 .list-group > :is(a, button):hover { background: var(--sh-surface-2); }
 .list-group > :is([aria-current], .active),
 .list-group > :is([aria-current], .active):hover {
@@ -2791,7 +2791,6 @@ html:has(:modal) {
 .clear-both{clear:both}
 
 /* Text and flow */
-.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .hyphens-auto{hyphens:auto}
 .text-ellipsis{text-overflow:ellipsis}
 .break-inside-avoid{break-inside:avoid}

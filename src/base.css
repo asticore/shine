@@ -7,6 +7,10 @@ html {
 body {
   background-color: var(--sh-bg);
   color: var(--sh-text);
+}
+
+body,
+.antialiased {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

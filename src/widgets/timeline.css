@@ -38,7 +38,6 @@
   overflow: hidden;
   background: var(--sh-tone, var(--sh-primary));
   color: var(--sh-on-tone, var(--sh-on-primary));
-  box-shadow: 0 0 0 4px var(--sh-bg);
   font-size: .875rem;
   font-weight: 600;
 }
@@ -49,7 +48,7 @@
 .timeline-body > :first-child { margin-top: 0; }
 .timeline-body > :last-child { margin-bottom: 0; }
 .timeline-item[aria-current] .timeline-date { color: var(--sh-text); font-weight: 600; }
-.timeline-item.pending .timeline-marker { background: var(--sh-surface-2); color: var(--sh-text-muted); box-shadow: 0 0 0 4px var(--sh-bg), inset 0 0 0 var(--sh-border-width) var(--sh-border); }
+.timeline-item.pending .timeline-marker { background: var(--sh-surface-2); color: var(--sh-text-muted); box-shadow: inset 0 0 0 var(--sh-border-width) var(--sh-border); }
 
 /* Alternating: centre line from 640px up; stacks as the default vertical below */
 @media (min-width: 640px) {

@@ -15,8 +15,11 @@
 - A `backdrop-saturate-150` inside a blurred element no longer inherits the blur
 - `prose` that starts with a heading has no gap above it
 - `tabs` follow `--sh-border-width`; `modal-full` has equal margins
+- Opening a modal no longer shifts pages that do not scroll (Chrome and Edge 115, Safari 26, Firefox 159)
+- `field` next to a taller field no longer stretches its control
+- `meter` bars have round ends, like `progress`
 - Right-to-left: `divide-x`, `toast-left` and half stars
-- Widgets: stepper line is centered on the markers, `skeleton-line` is 1px, a one-day calendar range keeps round corners
+- Widgets: stepper line is centered on the markers, `skeleton-line` is 1px, a one-day calendar range keeps round corners, a calendar fits its grid, timeline markers lose their stray ring
 - Theme builder: the exported CSS includes corner level 0 and shadow level 0
 - Reference lists every optional variable, including the widget ones
 
