@@ -66,4 +66,4 @@ Wrap rules that need prefixes:
 
 ## Style
 - 2-space indent, one declaration per line in components; utilities may be one rule per line.
-- Short comment header per file. No vendor prefixes unless still required (`-webkit-` for `backdrop-filter`, `appearance`, text-size-adjust).
+- Short comment header per file. No vendor prefixes unless still required (`-webkit-` for text-size-adjust, font-smoothing, line-clamp, the widgets' `mask`, and the `::-webkit-*` / `::-moz-*` parts of native controls).

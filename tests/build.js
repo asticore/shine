@@ -28,6 +28,15 @@ try {
   const { exports: map } = require('../package.json');
   for (const [key, file] of Object.entries(map)) if (!key.includes('*')) assert(fs.existsSync(path.join(root, file)), `export ${key} points to a missing file`);
   for (const id of ['shine-css', 'shine-css/widgets', 'shine-css/dist/shine-widgets.css', 'shine-css/src/index.css']) require.resolve(id);
+
+  // Every variable the CSS reads is either set in tokens/knobs or listed in the reference as optional
+  const strip = f => fs.readFileSync(path.join(root, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const css = strip('dist/shine.css') + strip('dist/shine-widgets.css');
+  const optional = fs.readFileSync(path.join(root, 'docs/reference.html'), 'utf8');
+  const names = re => new Set([...css.matchAll(re)].map(m => m[1]));
+  const set = names(/(--[\w-]+)\s*:/g), used = names(/var\((--[\w-]+)/g);
+  for (const v of used) assert(set.has(v) || new RegExp(`<code[^>]*>${v}<`).test(optional), `${v} is read but neither set nor documented`);
+  for (const v of set) assert(used.has(v), `${v} is set but never read`);
   console.log('build.js: ok');
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });

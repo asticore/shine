@@ -39,7 +39,7 @@ a {
 b, strong { font-weight: bolder; }
 
 code, kbd, samp, pre {
-  font-family: var(--sh-font-mono, ui-monospace, monospace);
+  font-family: var(--sh-font-mono);
   font-size: 1em;
 }
 
@@ -111,8 +111,6 @@ hr {
   color: inherit;
   border-top-width: 1px;
 }
-
-summary { display: list-item; }
 
 /* The only !important in Shine: without it .btn, .flex and other display rules (later layers) would show a hidden element */
 [hidden]:not([hidden="until-found"]) { display: none !important; }

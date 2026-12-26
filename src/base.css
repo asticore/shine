@@ -18,15 +18,13 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--sh-ring, var(--sh-primary));
+  outline: 2px solid var(--sh-ring, color-mix(in oklab, var(--sh-primary) var(--sh-brand-text), var(--sh-text)));
   outline-offset: 2px;
 }
 
 ::selection {
   background-color: color-mix(in oklab, var(--sh-primary) 25%, transparent);
 }
-
-hr { border-color: var(--sh-border); }
 
 .link {
   color: color-mix(in oklab, var(--sh-primary) 65%, var(--sh-text));

@@ -18,12 +18,13 @@
   text-decoration: none;
 }
 .list-group > * + * { border-top: var(--sh-border-width) solid var(--sh-border); }
-.list-group > :is(a, button) { background: none; border-inline: 0; border-bottom: 0; font: inherit; text-align: start; cursor: pointer; }
+.list-group > :is(a, button) { background: none; border-inline: 0; border-bottom: 0; font: inherit; text-align: start; cursor: pointer; outline-offset: -2px; }
 .list-group > :is(a, button):hover { background: var(--sh-surface-2); }
 .list-group > :is([aria-current], .active),
 .list-group > :is([aria-current], .active):hover {
   background: var(--sh-tone, var(--sh-primary));
   color: var(--sh-on-tone, var(--sh-on-primary));
+  outline-color: currentColor;
 }
 
 .btn-group,
@@ -40,8 +41,7 @@
 .btn-group-vertical > .btn:not(.btn-outline, .btn-ghost, .btn-link) + .btn { border-top-color: color-mix(in oklab, currentColor 30%, transparent); }
 
 .floating { position: relative; }
-.floating > .input,
-.floating > .textarea { padding-top: calc(var(--sh-space) * 5 * var(--sh-density)); padding-bottom: calc(var(--sh-space) * 1.5 * var(--sh-density)); }
+.floating > :is(.input, .textarea) { padding-top: calc(var(--sh-space) * 5 * var(--sh-density)); padding-bottom: calc(var(--sh-space) * 1.5 * var(--sh-density)); }
 .floating > label {
   position: absolute;
   top: 0;
@@ -103,8 +103,11 @@
 /* Split button: <div class="btn-group"><button class="btn">Save</button>
    <button class="btn btn-caret" popovertarget="m" aria-label="More"></button></div>
    <div id="m" popover class="menu dropdown-menu dropdown-menu-end">…</div> */
-.btn-caret::after {
+/* ::before, because a tooltip on the same button needs ::after */
+.btn-caret::before {
   content: "";
+  order: 1;
+  margin-block: .425em; /* with the height: one line of text, so a lone caret is as tall as other buttons */
   width: .4em;
   height: .4em;
   border: solid currentColor;

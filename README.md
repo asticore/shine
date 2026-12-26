@@ -81,7 +81,7 @@ Then build with classes:
 
 | | **Shine** | Bootstrap 5 | Tailwind CSS 4 | UnoCSS | Angular Material | Foundation 6 | daisyUI 5 |
 |---|---|---|---|---|---|---|---|
-| Size (min + gzip) | **~17.5 KB** CSS, everything included | 30 KB CSS + 23 KB JS (5.3.8) | Usually under 10 KB **after** a build strips unused classes; the no-build browser script is 72 KB of JS | Depends on build; runtime script 57 KB of JS | Styles ship inside the Angular app JS | 17 KB CSS + 39 KB JS (6.9) | Depends on Tailwind build; full CDN CSS 96 KB |
+| Size (min + gzip) | **~17.5 KB** CSS, everything included | 30 KB CSS + 23 KB JS (5.3.8) | Usually under 10 KB **after** a build strips unused classes; the no-build browser script is 74 KB of JS | Depends on build; runtime script 65 KB of JS | Styles ship inside the Angular app JS | 17 KB CSS + 39 KB JS (6.9) | Depends on Tailwind build; full CDN CSS 96 KB |
 | Works without a build step | **Yes**, one `<link>` | Yes | No (CLI / PostCSS / Vite) | No (or runtime script) | No (Angular app) | Yes | No (Tailwind plugin) |
 | Modals, dropdowns, off-canvas without JS | **Yes** (native `dialog`, `popover`, `details`) | No (needs bootstrap.js) | No components | No components | No (Angular components) | No (JS plugins) | Mostly |
 | Utility classes | **Yes** | Partial | Yes | Yes | No | Partial | Yes (via Tailwind) |
@@ -157,6 +157,7 @@ Small set, all driven by the knobs above:
 - **Content** `accordion` (on `<details name>`) · `table` (striped, hover, bordered, sticky header, sort arrows, phone stacking) · `progress` · `prose` · `skip-link`
 - **Layout & sections** `stack cluster center section` · `full-bleed` (edge-to-edge band) · `grid-hairline` (1px dividers) · `eyebrow` · `display-1/2/3` (fluid hero headings) · `banner` (announcement strip) · `segmented` (pure-CSS switch)
 - **Page rhythm knobs** `--sh-center-max` (page width) · `--sh-section-gap` (space between sections)
+- **All variables**, with defaults: [CSS variables](https://asticore.github.io/shine/docs/reference.html#knob-tokens). Give lengths a unit, even zero (`--sh-border-width:0px`), because Shine calculates with them
 
 All of it works with zero JavaScript: native `<dialog>`, `popover` and `<details>` give you open/close, Esc and focus handling.
 
@@ -206,6 +207,7 @@ They are styling only. For sorting, date picking or a shimmer animation, add you
 | Modal opened by `command="show-modal"` | 135 | 144 | 26.2 |
 | Popover menus anchored to their button (older browsers center them) | 129 | 147 | 26 |
 | Modal closed by a click outside (`closedby="any"`) | 134 | 141 | 27.3 |
+| Everything else (colors, popovers, frosted glass, open/close transitions) | 120 | 129 | 18 |
 
 Versions from [MDN browser-compat-data](https://github.com/mdn/browser-compat-data), December 2026. To open modals in older browsers, add this once per page:
 

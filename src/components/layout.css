@@ -90,4 +90,4 @@
   color: var(--sh-text);
   box-shadow: var(--sh-shadow-1);
 }
-.segmented > :has(:focus-visible) { outline: 2px solid var(--sh-ring, var(--sh-primary)); outline-offset: 2px; }
+.segmented > :has(:focus-visible) { outline: 2px solid var(--sh-ring, color-mix(in oklab, var(--sh-primary) var(--sh-brand-text), var(--sh-text))); outline-offset: 2px; }

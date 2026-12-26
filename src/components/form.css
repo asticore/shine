@@ -3,7 +3,7 @@
 .input,
 .select,
 .textarea {
-  --_tone: var(--sh-tone, var(--sh-primary));
+  --_tone: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) var(--sh-brand-text), var(--sh-text));
   display: block;
   width: 100%;
   padding: calc(var(--sh-space) * 2 * var(--sh-density)) calc(var(--sh-space) * 3 * var(--sh-density));
@@ -22,35 +22,24 @@
   opacity: 1;
 }
 
-.input:where(:hover:not(:disabled)),
-.select:where(:hover:not(:disabled)),
-.textarea:where(:hover:not(:disabled)) {
+:is(.input, .select, .textarea):where(:hover:not(:disabled)) {
   border-color: color-mix(in oklab, var(--sh-text) 25%, var(--sh-border));
 }
 
-.input:focus,
-.select:focus,
-.textarea:focus {
+:is(.input, .select, .textarea):focus {
   outline: 2px solid transparent; /* keeps a visible ring in forced-colors mode */
   border-color: var(--_tone);
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--_tone) 25%, transparent);
 }
 
-.input:disabled,
-.select:disabled,
-.textarea:disabled {
+:is(.input, .select, .textarea):disabled {
   background-color: var(--sh-surface-2);
   color: var(--sh-text-muted);
   opacity: .6;
   cursor: not-allowed;
 }
 
-.input.is-invalid,
-.select.is-invalid,
-.textarea.is-invalid,
-.input[aria-invalid="true"],
-.select[aria-invalid="true"],
-.textarea[aria-invalid="true"] {
+:is(.input, .select, .textarea):is(.is-invalid, [aria-invalid="true"]) {
   --_tone: var(--sh-danger);
   border-color: var(--sh-danger);
 }
@@ -123,10 +112,7 @@
   background-color: var(--sh-tone, var(--sh-primary));
 }
 .switch:checked::before { inset-inline-start: 1.125rem; }
-.switch:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
+.switch:disabled { opacity: .5; }
 
 .label {
   display: block;
@@ -189,6 +175,7 @@
   accent-color: var(--sh-tone, var(--sh-primary));
   cursor: pointer;
 }
+:is(.checkbox, .radio, .range, .switch):disabled { cursor: not-allowed; }
 
 .file {
   width: 100%;

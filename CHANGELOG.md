@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Focus ring and focused field border: at least 3:1 contrast on every dark surface (was 2.5:1 on `bg-surface-2`)
+- List group: the focus ring is no longer cut off
+- `table-borderless` and `table-bordered` apply to the footer row
+- `table-stack`: text next to a link or bold word stays beside its label; `<th scope="row">` fills the row
+- `btn-icon` follows `btn-sm` and `btn-lg`
+- `btn-caret` works with `data-tooltip`, and a lone caret button has full height
+- `aria-disabled` buttons no longer darken when pressed; disabled checkboxes, radios and ranges show the right cursor
+- `pagination` styles `<button>` items
+- `border-white` and `border-black` follow `border-o-*`
+- A `backdrop-saturate-150` inside a blurred element no longer inherits the blur
+- `prose` that starts with a heading has no gap above it
+- `tabs` follow `--sh-border-width`; `modal-full` has equal margins
+- Right-to-left: `divide-x`, `toast-left` and half stars
+- Widgets: stepper line is centered on the markers, `skeleton-line` is 1px, a one-day calendar range keeps round corners
+- Theme builder: the exported CSS includes corner level 0 and shadow level 0
+- Reference lists every optional variable, including the widget ones
+
 ## v1.1.0
 
 ### Fixed

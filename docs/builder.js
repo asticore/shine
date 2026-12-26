@@ -73,9 +73,9 @@ function exports(o) {
   const attrs = Object.entries(o.a).map(([k, val]) => ` data-${k}="${val}"`).join('');
   const style = Object.entries(o.v).map(([k, val]) => `${k}:${val.replace(/"/g, "'")}`).concat(o.fs ? ['font-size:' + o.fs] : []).join('; ');
   const css = { ...o.v };
-  if (o.a.radius) css['--sh-radius'] = px[o.a.radius];
+  if ('radius' in o.a) css['--sh-radius'] = px[o.a.radius];
   ['btn', 'card', 'input'].forEach(k => { const l = o.a[k + '-radius']; if (l) css[`--sh-${k}-radius`] = l == 5 && k !== 'card' ? '9999px' : px[l]; });
-  if (o.a.shadow) css['--sh-elevation'] = o.a.shadow == 0 ? 'none' : `var(--sh-shadow-${o.a.shadow})`;
+  if ('shadow' in o.a) css['--sh-elevation'] = o.a.shadow == 0 ? 'none' : `var(--sh-shadow-${o.a.shadow})`;
   if (o.a.density) css['--sh-density'] = o.a.density === 'compact' ? '.75' : '1.25';
   const block = (sel, obj) => Object.keys(obj).length ? `${sel} {\n${Object.entries(obj).map(([k, val]) => `  ${k}: ${val};`).join('\n')}\n}\n` : '';
   const pre = k => Object.fromEntries(Object.entries(changed(k)).map(([n, val]) => ['--sh-' + n, val]));

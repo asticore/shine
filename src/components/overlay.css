@@ -25,6 +25,7 @@
 .modal-lg { max-width: min(48rem, 100% - 2rem); }
 .modal-full {
   max-width: none;
+  max-height: none;
   width: calc(100% - 2rem);
   height: calc(100% - 2rem);
 }
@@ -35,13 +36,6 @@
   transform: none;
 }
 
-@starting-style {
-  .modal:is([open], :popover-open) {
-    opacity: 0;
-    transform: scale(.96);
-  }
-}
-
 .modal::backdrop,
 .offcanvas::backdrop {
   background-color: transparent;
@@ -50,10 +44,6 @@
 
 :is(.modal, .offcanvas):is([open], :popover-open)::backdrop {
   background-color: color-mix(in oklab, black 50%, transparent);
-}
-
-@starting-style {
-  :is(.modal, .offcanvas):is([open], :popover-open)::backdrop { background-color: transparent; }
 }
 
 html:has(:modal) {
@@ -123,13 +113,6 @@ html:has(:modal) {
 .offcanvas-bottom {
   --sh-oc: translateY(100%);
   inset: auto 0 0;
-}
-
-@starting-style {
-  .offcanvas:is([open], :popover-open) {
-    opacity: 0;
-    transform: var(--sh-oc);
-  }
 }
 
 /* ---- Close button ------------------------------------------------------ */
@@ -269,10 +252,6 @@ html:has(:modal) {
   opacity: 1;
 }
 
-@starting-style {
-  [data-tooltip]:is(:hover, :focus-visible, :focus-within)::after { opacity: 0; }
-}
-
 [data-tooltip-pos="bottom"]::after {
   inset: 100% auto auto 50%;
   margin: .5rem 0 0;
@@ -309,10 +288,23 @@ html:has(:modal) {
   box-shadow: var(--sh-elevation, var(--sh-shadow-1));
 }
 .toast-top { inset-block: 1rem auto; }
-.toast-left { inset-inline: 1rem auto; }
+.toast-left { left: 1rem; right: auto; }
 .toast-center {
   inset-inline: 0;
   margin-inline: auto;
+}
+/* Entry transitions. Kept after the open-state rules above, which have the same specificity */
+@starting-style {
+  .modal:is([open], :popover-open) {
+    opacity: 0;
+    transform: scale(.96);
+  }
+  :is(.modal, .offcanvas):is([open], :popover-open)::backdrop { background-color: transparent; }
+  .offcanvas:is([open], :popover-open) {
+    opacity: 0;
+    transform: var(--sh-oc);
+  }
+  [data-tooltip]:is(:hover, :focus-visible, :focus-within)::after { opacity: 0; }
 }
 /* No anchor positioning (older browsers): show the popover menu centered instead of off-screen */
 @supports not (position-area: block-end) {

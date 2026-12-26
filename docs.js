@@ -614,7 +614,8 @@ ${demo('data-density', `<div class="flex flex-wrap items-center gap-2">${['compa
 <h3 id="h-knob-tokens" class="text-xl font-semibold">CSS variables (tokens)</h3>
 <p class="max-w-prose">Every <code>--sh-*</code> variable defined on <code>:root</code>. Override any of them on any element: <code>style="--sh-primary:#e11d48"</code> re-brands that subtree.</p>
 ${table(['Variable', 'Default', 'Preview', 'Note'], tokenRows)}
-<p class="max-w-prose">Components also read optional variables that are not set by default. Set them to override one component: ${['--sh-stack-gap', '--sh-center-max', '--sh-section-gap', '--sh-tone', '--sh-on-tone', '--sh-btn-radius', '--sh-card-radius', '--sh-input-radius', '--sh-badge-radius', '--sh-card-shadow', '--sh-elevation', '--sh-ring'].map(code).join(' ')}.</p>
+<p class="max-w-prose">Components also read optional variables that are not set by default. Set them to override one component: ${['--sh-stack-gap', '--sh-center-max', '--sh-section-gap', '--sh-tone', '--sh-on-tone', '--sh-btn-radius', '--sh-card-radius', '--sh-input-radius', '--sh-badge-radius', '--sh-card-shadow', '--sh-elevation', '--sh-ring', '--sh-ring-color', '--sh-avatar-ring', '--sh-table-head-bg', '--sh-font-heading', '--sh-glass-blur', '--sh-glass-opacity'].map(code).join(' ')}.</p>
+<p class="max-w-prose">Widgets add-on: ${['--sh-rating', '--sh-rating-size', '--sh-rating-color', '--sh-calendar-cell', '--sh-step-size', '--sh-timeline-marker', '--sh-timeline-line', '--sh-skeleton-bg', '--sh-skeleton-radius'].map(code).join(' ')}.</p>
 </section>
 </section>`);
 

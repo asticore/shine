@@ -46,9 +46,9 @@
 .rounded-l-lg { border-top-left-radius: calc(var(--sh-radius) * 1.5); border-bottom-left-radius: calc(var(--sh-radius) * 1.5); }
 .rounded-l-none { border-top-left-radius: 0; border-bottom-left-radius: 0; }
 
-.divide-x > :not(:last-child) { border-right-width: var(--sh-border-width); border-style: solid; }
+.divide-x > :not(:last-child) { border-inline-end-width: var(--sh-border-width); border-style: solid; }
 .divide-y > :not(:last-child) { border-bottom-width: var(--sh-border-width); border-style: solid; }
-.divide-x-0 > :not(:last-child) { border-right-width: 0; }
+.divide-x-0 > :not(:last-child) { border-inline-end-width: 0; }
 .divide-y-0 > :not(:last-child) { border-bottom-width: 0; }
 
 .ring-0 { box-shadow: 0 0 0 0 var(--sh-ring-color, color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 50%, transparent)); }

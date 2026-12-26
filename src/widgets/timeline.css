@@ -44,7 +44,6 @@
 }
 .timeline-marker img { width: 100%; height: 100%; object-fit: cover; }
 .timeline-marker:empty { width: calc(var(--_m) / 2); height: calc(var(--_m) / 2); margin: calc(var(--_m) / 4); }
-.timeline-item:not(:has(.timeline-marker))::after { content: none; }
 .timeline-date { grid-column: 2; color: var(--sh-text-muted); font-size: .875rem; line-height: calc(var(--_m) / 1.15); }
 .timeline-body { grid-column: 2; }
 .timeline-body > :first-child { margin-top: 0; }
