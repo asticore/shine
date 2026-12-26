@@ -58,6 +58,35 @@ withBrowsers(process.argv.slice(2), async ({ browser, open, check }) => {
   check('rtl: list indent is on the right', parseFloat(await p.css('#ul', 'paddingRight')) > 0, await p.css('#ul', 'paddingRight'));
   check('rtl: checked switch thumb is on the left', parseFloat(await p.css('#s', 'left', '::before')) < 5, await p.css('#s', 'left', '::before'));
 
+  p = await open(`<div class="divide-x flex"><i id="d1">1</i><i>2</i></div><div popover id="t" class="toast toast-left">x</div>
+    <div class="rating-input rating-half"><input type="radio" id="r1"><label id="l1" for="r1">1</label><input type="radio" id="r2"><label id="l2" for="r2">2</label></div>`, { html: 'dir="rtl"' });
+  check('rtl: divide-x draws between items', await p.css('#d1', 'borderLeftWidth') === '1px' && await p.css('#d1', 'borderRightWidth') === '0px', await p.css('#d1', 'borderLeftWidth'));
+  await p.$eval('#t', e => e.showPopover());
+  check('rtl: toast-left sits on the left', (await p.box('#t')).left === 16, await p.box('#t'));
+  check('rtl: half stars show the right half first', (await p.css('#l1', 'maskPosition')).startsWith('100%') && (await p.css('#l2', 'maskPosition')).startsWith('0%'), await p.css('#l1', 'maskPosition'));
+
+  // Focus ring: 3:1 against every surface (WCAG 1.4.11), and not clipped inside a list group
+  for (const theme of ['light', 'dark']) for (const s of SURFACES) {
+    p = await open(`<div class="bg-${s}" id="bg"><button id="f">x</button></div>`, { html: `data-theme="${theme}"` });
+    await p.focus('#f');
+    await p.keyboard.press('Shift');
+    const ratio = await p.evaluate(() => {
+      const lum = v => {
+        const c = document.createElement('canvas').getContext('2d');
+        c.fillStyle = v; c.fillRect(0, 0, 1, 1);
+        const [r, g, b] = [...c.getImageData(0, 0, 1, 1).data].map(x => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4);
+        return .2126 * r + .7152 * g + .0722 * b;
+      };
+      const [a, b] = [getComputedStyle(document.querySelector('#f')).outlineColor, getComputedStyle(document.querySelector('#bg')).backgroundColor].map(lum);
+      return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+    });
+    check(`focus ring contrast ${theme} on bg-${s}`, ratio >= 3, ratio.toFixed(2));
+  }
+  p = await open('<div class="list-group"><a id="f" href="#">x</a></div>');
+  await p.focus('#f');
+  await p.keyboard.press('Shift');
+  check('list group focus ring is drawn inside', await p.css('#f', 'outlineOffset') === '-2px', await p.css('#f', 'outlineOffset'));
+
   p = await open(`<input type="checkbox" class="switch" id="off"><input type="checkbox" class="switch" id="on" checked><div class="segmented"><button aria-pressed="true" id="a">a</button><button id="b">b</button></div>`, { forcedColors: 'active' });
   if (await p.evaluate(() => matchMedia('(forced-colors: active)').matches)) {
     check('high contrast: switch has an edge', await p.css('#off', 'borderTopWidth') === '1px', await p.css('#off', 'borderTopWidth'));

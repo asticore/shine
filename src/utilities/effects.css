@@ -27,7 +27,9 @@
 .opacity-95 { opacity: .95; }
 
 
-/* Backdrop filters: blur and saturate combine (frosted glass) */
+/* Backdrop filters: blur and saturate combine (frosted glass); not inherited, so a nested filter starts clean */
+@property --sh-bd-blur { syntax: "*"; inherits: false; }
+@property --sh-bd-sat { syntax: "*"; inherits: false; }
 :where(.backdrop-blur-none, .backdrop-blur-sm, .backdrop-blur, .backdrop-blur-md, .backdrop-blur-lg, .backdrop-blur-xl, .backdrop-saturate-150) {
   backdrop-filter: blur(var(--sh-bd-blur, 0)) saturate(var(--sh-bd-sat, 1));
 }

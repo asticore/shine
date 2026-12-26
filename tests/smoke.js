@@ -80,7 +80,7 @@ async function run(name) {
   const m = await p.$eval('#modal', d => { const r = d.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
   check('modal roughly centered', Math.abs(m[0] - 500) < 20 && Math.abs(m[1] - 350) < 40, m);
   await p.setViewportSize({ width: 375, height: 700 });
-  check('table-stack stacks on phones', (await css('#stk', 'display')) === 'grid', await css('#stk', 'display'));
+  check('table-stack stacks on phones', (await css('#stk', 'display')) === 'flow-root', await css('#stk', 'display'));
   await p.emulateMedia({ media: 'print' });
   check('print:hidden', (await css('#pr', 'display')) === 'none', await css('#pr', 'display'));
   check('no page errors', errors.length === 0, errors);

@@ -27,7 +27,7 @@
   background: color-mix(in oklab, var(--sh-tone, var(--sh-primary)), black 12%);
 }
 
-.btn:active {
+.btn:active:where(:not(:disabled,[aria-disabled="true"])) {
   background: color-mix(in oklab, var(--sh-tone, var(--sh-primary)), black 22%);
 }
 
@@ -47,50 +47,46 @@
   font-size: 1rem;
 }
 
-.btn-outline {
+.btn-outline,
+.btn-soft,
+.btn-ghost,
+.btn-link {
   background: transparent;
-  border-color: var(--sh-tone, var(--sh-primary));
   color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 65%, var(--sh-text));
 }
+
+.btn-outline { border-color: var(--sh-tone, var(--sh-primary)); }
 
 .btn-outline:hover:where(:not(:disabled,[aria-disabled="true"])),
 .btn-ghost:hover:where(:not(:disabled,[aria-disabled="true"])) {
   background: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 12%, transparent);
 }
 
-.btn-outline:active,
-.btn-ghost:active {
+.btn-outline:active:where(:not(:disabled,[aria-disabled="true"])),
+.btn-ghost:active:where(:not(:disabled,[aria-disabled="true"])) {
   background: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 20%, transparent);
 }
 
 .btn-soft {
   background: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 15%, transparent);
-  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 65%, var(--sh-text));
 }
 
 .btn-soft:hover:where(:not(:disabled,[aria-disabled="true"])) {
   background: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 25%, transparent);
 }
 
-.btn-soft:active {
+.btn-soft:active:where(:not(:disabled,[aria-disabled="true"])) {
   background: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 32%, transparent);
 }
 
-.btn-ghost {
-  background: transparent;
-  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 65%, var(--sh-text));
-}
-
 .btn-link {
-  background: transparent;
-  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 65%, var(--sh-text));
   padding-inline: 0;
   text-decoration: underline;
   text-underline-offset: .2em;
 }
 
 .btn-link:hover:where(:not(:disabled,[aria-disabled="true"])),
-.btn-link:active {
+.btn-link:active:where(:not(:disabled,[aria-disabled="true"])) {
   background: transparent;
   color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 45%, var(--sh-text));
 }
@@ -104,3 +100,5 @@
   padding: calc(var(--sh-space) * 2 * var(--sh-density));
   aspect-ratio: 1;
 }
+.btn-icon.btn-sm { padding: calc(var(--sh-space) * 1 * var(--sh-density)); }
+.btn-icon.btn-lg { padding: calc(var(--sh-space) * 3 * var(--sh-density)); }

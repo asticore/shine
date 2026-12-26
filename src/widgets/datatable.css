@@ -40,13 +40,13 @@
   cursor: pointer;
 }
 .table th[aria-sort] > button:focus-visible,
-.table th[aria-sort]:focus-visible { outline: 2px solid var(--sh-tone, var(--sh-primary)); outline-offset: -2px; }
+.table th[aria-sort]:focus-visible { outline: 2px solid color-mix(in oklab, var(--sh-tone, var(--sh-primary)) var(--sh-brand-text), var(--sh-text)); outline-offset: -2px; }
 .table th[aria-sort="ascending"],
 .table th[aria-sort="descending"] { color: var(--sh-text); }
 
 /* Selectable rows: pointer + visible focus; tint comes from aria-selected="true" */
 .table-selectable tbody tr { cursor: pointer; }
-.table-selectable tbody tr:focus-visible { outline: 2px solid var(--sh-tone, var(--sh-primary)); outline-offset: -2px; }
+.table-selectable tbody tr:focus-visible { outline: 2px solid color-mix(in oklab, var(--sh-tone, var(--sh-primary)) var(--sh-brand-text), var(--sh-text)); outline-offset: -2px; }
 .table-selectable tbody tr[aria-selected="true"] > :first-child { box-shadow: inset 3px 0 0 var(--sh-tone, var(--sh-primary)); }
 .table :is(input[type="checkbox"], .checkbox) { vertical-align: middle; }
 

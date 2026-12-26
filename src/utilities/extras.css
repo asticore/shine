@@ -76,7 +76,6 @@
 .clear-both{clear:both}
 
 /* Text and flow */
-.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .hyphens-auto{hyphens:auto}
 .text-ellipsis{text-overflow:ellipsis}
 .break-inside-avoid{break-inside:avoid}

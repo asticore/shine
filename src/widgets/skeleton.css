@@ -13,11 +13,10 @@
   user-select: none;
 }
 .skeleton > * { visibility: hidden; }
-.skeleton-text { height: .875em; margin-block: .5em; }
+.skeleton-text { height: .875em; min-height: 0; margin-block: .5em; }
 .skeleton-text:last-child:not(:only-child) { width: 60%; }
 .skeleton-title { width: 40%; height: 1.5em; margin-block: .25em .75em; }
 .skeleton-avatar { width: 2.5rem; height: 2.5rem; border-radius: 50%; flex-shrink: 0; }
 .skeleton-card { height: 10rem; border-radius: var(--sh-card-radius, var(--sh-radius)); }
-.skeleton-line { height: 1px; }
-@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+.skeleton-line { height: 1px; min-height: 0; }
 @media (forced-colors: active) { .skeleton { border: 1px solid GrayText; } }

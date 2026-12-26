@@ -40,7 +40,7 @@
 
   /* ---- Shape ------------------------------------------------------------ */
   --sh-radius: .5rem;        /* global corner level (see data-radius) */
-  --sh-border-width: 1px;
+  --sh-border-width: 1px;    /* for none write 0px, not 0: it is used in calc() */
 
   /* ---- Space ------------------------------------------------------------ */
   --sh-space: .25rem;        /* spacing unit: p-4 = 4 x this */

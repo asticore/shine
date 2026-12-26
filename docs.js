@@ -88,7 +88,7 @@ const COMPONENTS = [
   <p class="eyebrow m-0">Layout</p>
   <h3 class="display-3 m-0">Fluid headings</h3>
 </div>
-<div class="segmented" role="radiogroup" aria-label="Billing period">
+<div class="segmented self-start" role="radiogroup" aria-label="Billing period">
   <label><input type="radio" name="ex-billing" checked> Monthly</label>
   <label><input type="radio" name="ex-billing"> Yearly</label>
 </div>
@@ -188,8 +188,8 @@ const COMPONENTS = [
 <span class="badge badge-outline tone-info">Outline</span>
 <span class="avatar">AB</span>
 <div class="avatar-group"><span class="avatar">AB</span><span class="avatar">CD</span><span class="avatar">EF</span></div>
-<hr class="divider">
-<div class="divider">or</div>`, wrap: 'flex flex-wrap items-center gap-2' }],
+<hr class="divider w-full">
+<div class="divider w-full">or</div>`, wrap: 'flex flex-wrap items-center gap-2' }],
   },
   {
     id: 'alert', file: 'alert', title: 'Alert and kbd',
@@ -380,17 +380,17 @@ const COMPONENTS = [
 
 <div class="card glass p-6">Frosted glass card</div>
 
-<ul class="list-group">
-  <li>Plain item</li>
-  <li><a href="#extras" aria-current="true">Current link</a></li>
-  <li><a href="#extras">Link item</a></li>
-</ul>
+<div class="list-group">
+  <span>Plain item</span>
+  <a href="#extras" aria-current="true">Current link</a>
+  <a href="#extras">Link item</a>
+</div>
 
 <div class="btn-group"><button class="btn btn-outline">Left</button><button class="btn btn-outline">Middle</button><button class="btn btn-outline">Right</button></div>
 
 <div class="floating"><input class="input" placeholder=" " id="fl-email"><label for="fl-email">Email</label></div>
 
-<div class="carousel carousel-peek carousel-hide-bar">
+<div class="carousel carousel-peek carousel-hide-bar gap-4">
   <div id="s1" class="card card-body">Slide 1 <a href="#s2">Next</a></div>
   <div id="s2" class="card card-body">Slide 2 <a href="#s1">Prev</a></div>
 </div>
@@ -567,7 +567,7 @@ sections.push(`<section id="getting-started" aria-labelledby="h-getting-started"
 <div class="prose max-w-none">
 <p>Shine is a pure-CSS utility framework. Add one stylesheet and use class names. There is no JavaScript to load and no build step to run.</p>
 </div>
-${pre('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@v1.1.0/dist/shine.min.css">')}
+${pre('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@v1.1.1/dist/shine.min.css">')}
 <div class="prose max-w-none">
 <h3>How classes combine</h3>
 <p>A component class gives you the base look. Modifier classes change it. Tone classes recolor it. Utilities adjust it locally.</p>
@@ -614,7 +614,8 @@ ${demo('data-density', `<div class="flex flex-wrap items-center gap-2">${['compa
 <h3 id="h-knob-tokens" class="text-xl font-semibold">CSS variables (tokens)</h3>
 <p class="max-w-prose">Every <code>--sh-*</code> variable defined on <code>:root</code>. Override any of them on any element: <code>style="--sh-primary:#e11d48"</code> re-brands that subtree.</p>
 ${table(['Variable', 'Default', 'Preview', 'Note'], tokenRows)}
-<p class="max-w-prose">Components also read optional variables that are not set by default. Set them to override one component: ${['--sh-stack-gap', '--sh-center-max', '--sh-section-gap', '--sh-tone', '--sh-on-tone', '--sh-btn-radius', '--sh-card-radius', '--sh-input-radius', '--sh-badge-radius', '--sh-card-shadow', '--sh-elevation', '--sh-ring'].map(code).join(' ')}.</p>
+<p class="max-w-prose">Components also read optional variables that are not set by default. Set them to override one component: ${['--sh-stack-gap', '--sh-center-max', '--sh-section-gap', '--sh-tone', '--sh-on-tone', '--sh-btn-radius', '--sh-card-radius', '--sh-input-radius', '--sh-badge-radius', '--sh-card-shadow', '--sh-elevation', '--sh-ring', '--sh-ring-color', '--sh-avatar-ring', '--sh-table-head-bg', '--sh-font-heading', '--sh-glass-blur', '--sh-glass-opacity'].map(code).join(' ')}.</p>
+<p class="max-w-prose">Widgets add-on: ${['--sh-rating', '--sh-rating-size', '--sh-rating-color', '--sh-calendar-cell', '--sh-step-size', '--sh-timeline-marker', '--sh-timeline-line', '--sh-skeleton-bg', '--sh-skeleton-radius'].map(code).join(' ')}.</p>
 </section>
 </section>`);
 

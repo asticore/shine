@@ -26,7 +26,7 @@
 .step + .step::before {
   content: "";
   position: absolute;
-  top: calc(var(--_s) / 2 - var(--sh-border-width) / 2);
+  top: calc(var(--_s) / 2 - var(--sh-border-width));
   inset-inline: calc(-50% + var(--_s) / 2 + var(--sh-space) * 2) calc(50% + var(--_s) / 2 + var(--sh-space) * 2);
   height: calc(var(--sh-border-width) * 2);
   background: var(--sh-border);
@@ -62,7 +62,7 @@
 }
 .step[aria-current="step"] .step-marker {
   background: var(--sh-bg);
-  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) var(--sh-brand-text, 100%), var(--sh-text));
+  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) var(--sh-brand-text), var(--sh-text));
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 25%, transparent);
 }
 .step.done:not(:has(.step-marker:not(:empty))) .step-marker::before { content: "\2713"; }
@@ -70,7 +70,7 @@
 .step[aria-current="step"] + .step.error::before { background: var(--sh-tone, var(--sh-primary)); }
 .step.error .step-marker { border-color: var(--sh-danger); background: var(--sh-danger); color: var(--sh-on-danger); }
 .step.error:not(:has(.step-marker:not(:empty))) .step-marker::before { content: "!"; }
-.step.error .step-label { color: color-mix(in oklab, var(--sh-danger) var(--sh-brand-text, 100%), var(--sh-text)); }
+.step.error .step-label { color: color-mix(in oklab, var(--sh-danger) var(--sh-brand-text), var(--sh-text)); }
 
 /* Vertical */
 .stepper-vertical { flex-direction: column; }

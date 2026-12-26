@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shine CSS reference: classes, data attributes and tokens</title>
-<meta name="description" content="Reference for every Shine CSS class and data attribute: master knobs, tones, components with live examples, and 820 utility classes with their CSS.">
+<meta name="description" content="Reference for every Shine CSS class and data attribute: master knobs, tones, components with live examples, and 819 utility classes with their CSS.">
 <link rel="canonical" href="https://asticore.github.io/shine/docs/reference.html">
 <meta property="og:url" content="https://asticore.github.io/shine/docs/reference.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Shine CSS reference: classes, data attributes and tokens">
-<meta property="og:description" content="Reference for every Shine CSS class and data attribute: master knobs, tones, components with live examples, and 820 utility classes with their CSS.">
+<meta property="og:description" content="Reference for every Shine CSS class and data attribute: master knobs, tones, components with live examples, and 819 utility classes with their CSS.">
 <link rel="stylesheet" href="../dist/shine.min.css">
 <link rel="stylesheet" href="../dist/shine-widgets.min.css">
 </head>
@@ -52,7 +52,7 @@
 <div class="prose max-w-none">
 <p>Shine is a pure-CSS utility framework. Add one stylesheet and use class names. There is no JavaScript to load and no build step to run.</p>
 </div>
-<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/asticore/shine@v1.1.0/dist/shine.min.css&quot;&gt;</code></pre>
+<pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/asticore/shine@v1.1.1/dist/shine.min.css&quot;&gt;</code></pre>
 <div class="prose max-w-none">
 <h3>How classes combine</h3>
 <p>A component class gives you the base look. Modifier classes change it. Tone classes recolor it. Utilities adjust it locally.</p>
@@ -115,7 +115,7 @@
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-text-muted</code></td><td class="font-mono text-sm break-all">#5f6e84</td><td><span class="inline-block size-5 rounded border" style="background:var(--sh-text-muted)" role="img" aria-label="#5f6e84"></span></td><td class="text-sm text-muted">Surfaces (light)</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-border</code></td><td class="font-mono text-sm break-all">#e2e8f0</td><td><span class="inline-block size-5 rounded border" style="background:var(--sh-border)" role="img" aria-label="#e2e8f0"></span></td><td class="text-sm text-muted">Surfaces (light)</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-radius</code></td><td class="font-mono text-sm break-all">.5rem</td><td></td><td class="text-sm text-muted">global corner level (see data-radius)</td></tr>
-<tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-border-width</code></td><td class="font-mono text-sm break-all">1px</td><td></td><td class="text-sm text-muted">Shape</td></tr>
+<tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-border-width</code></td><td class="font-mono text-sm break-all">1px</td><td></td><td class="text-sm text-muted">for none write 0px, not 0: it is used in calc()</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-space</code></td><td class="font-mono text-sm break-all">.25rem</td><td></td><td class="text-sm text-muted">spacing unit: p-4 = 4 x this</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-density</code></td><td class="font-mono text-sm break-all">1</td><td></td><td class="text-sm text-muted">component padding multiplier</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-shadow-1</code></td><td class="font-mono text-sm break-all">0 1px 2px rgb(0 0 0 / .06), 0 1px 3px rgb(0 0 0 / .08)</td><td><span class="inline-block size-5 rounded bg-surface" style="box-shadow:var(--sh-shadow-1)" role="img" aria-label="shadow preview"></span></td><td class="text-sm text-muted">Elevation</td></tr>
@@ -130,7 +130,8 @@
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-duration</code></td><td class="font-mono text-sm break-all">150ms</td><td></td><td class="text-sm text-muted">Motion</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-ease</code></td><td class="font-mono text-sm break-all">cubic-bezier(.4, 0, .2, 1)</td><td></td><td class="text-sm text-muted">Motion</td></tr>
 </tbody></table></div>
-<p class="max-w-prose">Components also read optional variables that are not set by default. Set them to override one component: <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-stack-gap</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-center-max</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-section-gap</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-tone</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-on-tone</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-btn-radius</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-card-radius</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-input-radius</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-badge-radius</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-card-shadow</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-elevation</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-ring</code>.</p>
+<p class="max-w-prose">Components also read optional variables that are not set by default. Set them to override one component: <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-stack-gap</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-center-max</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-section-gap</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-tone</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-on-tone</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-btn-radius</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-card-radius</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-input-radius</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-badge-radius</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-card-shadow</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-elevation</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-ring</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-ring-color</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-avatar-ring</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-table-head-bg</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-font-heading</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-glass-blur</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-glass-opacity</code>.</p>
+<p class="max-w-prose">Widgets add-on: <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-rating</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-rating-size</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-rating-color</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-calendar-cell</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-step-size</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-timeline-marker</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-timeline-line</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-skeleton-bg</code> <code class="font-mono text-sm bg-surface-2 px-1 rounded">--sh-skeleton-radius</code>.</p>
 </section>
 </section>
 <section id="tones" aria-labelledby="h-tones" class="space-y-4">
@@ -181,7 +182,7 @@
   <p class="eyebrow m-0">Layout</p>
   <h3 class="display-3 m-0">Fluid headings</h3>
 </div>
-<div class="segmented" role="radiogroup" aria-label="Billing period">
+<div class="segmented self-start" role="radiogroup" aria-label="Billing period">
   <label><input type="radio" name="ex-billing" checked> Monthly</label>
   <label><input type="radio" name="ex-billing"> Yearly</label>
 </div>
@@ -195,7 +196,7 @@
   &lt;p class=&quot;eyebrow m-0&quot;&gt;Layout&lt;/p&gt;
   &lt;h3 class=&quot;display-3 m-0&quot;&gt;Fluid headings&lt;/h3&gt;
 &lt;/div&gt;
-&lt;div class=&quot;segmented&quot; role=&quot;radiogroup&quot; aria-label=&quot;Billing period&quot;&gt;
+&lt;div class=&quot;segmented self-start&quot; role=&quot;radiogroup&quot; aria-label=&quot;Billing period&quot;&gt;
   &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;ex-billing&quot; checked&gt; Monthly&lt;/label&gt;
   &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;ex-billing&quot;&gt; Yearly&lt;/label&gt;
 &lt;/div&gt;
@@ -250,8 +251,8 @@
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.btn-sm</code></td><td>Smaller padding and text.</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.btn-lg</code></td><td>Larger padding and text.</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.btn-outline</code></td><td>Transparent with a tone-colored border.</td></tr>
-<tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.btn-ghost</code></td><td>No background until hover.</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.btn-soft</code></td><td>Light tinted background.</td></tr>
+<tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.btn-ghost</code></td><td>No background until hover.</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.btn-link</code></td><td>Looks like an underlined text link.</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.btn-block</code></td><td>Full-width, block-level button.</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.btn-icon</code></td><td>Square button for a single icon or glyph.</td></tr>
@@ -377,8 +378,8 @@
 <span class="badge badge-outline tone-info">Outline</span>
 <span class="avatar">AB</span>
 <div class="avatar-group"><span class="avatar">AB</span><span class="avatar">CD</span><span class="avatar">EF</span></div>
-<hr class="divider">
-<div class="divider">or</div>
+<hr class="divider w-full">
+<div class="divider w-full">or</div>
 </div>
 <pre class="bg-surface-2 p-4 text-sm overflow-x-auto m-0" tabindex="0"><code>&lt;span class=&quot;badge&quot;&gt;Default&lt;/span&gt;
 &lt;span class=&quot;badge tone-success&quot;&gt;Success&lt;/span&gt;
@@ -386,8 +387,8 @@
 &lt;span class=&quot;badge badge-outline tone-info&quot;&gt;Outline&lt;/span&gt;
 &lt;span class=&quot;avatar&quot;&gt;AB&lt;/span&gt;
 &lt;div class=&quot;avatar-group&quot;&gt;&lt;span class=&quot;avatar&quot;&gt;AB&lt;/span&gt;&lt;span class=&quot;avatar&quot;&gt;CD&lt;/span&gt;&lt;span class=&quot;avatar&quot;&gt;EF&lt;/span&gt;&lt;/div&gt;
-&lt;hr class=&quot;divider&quot;&gt;
-&lt;div class=&quot;divider&quot;&gt;or&lt;/div&gt;</code></pre>
+&lt;hr class=&quot;divider w-full&quot;&gt;
+&lt;div class=&quot;divider w-full&quot;&gt;or&lt;/div&gt;</code></pre>
 </div>
 <div class="table-wrap"><table class="table table-compact table-striped"><thead><tr><th scope="col">Class</th><th scope="col">What it does</th></tr></thead><tbody>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.badge</code></td><td>Small tinted pill.</td></tr>
@@ -629,10 +630,10 @@
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.navbar</code></td><td>Horizontal bar that wraps on small screens.</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.navbar-brand</code></td><td>Logo or site name link.</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.navbar-nav</code></td><td>List of navbar links.</td></tr>
-<tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.navbar-end</code></td><td>Pushes an item to the right edge.</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.breadcrumb</code></td><td>Slash-separated trail (use on ol/ul).</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.pagination</code></td><td>Row of page links (use on ul).</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.tabs</code></td><td>Underlined tab row (use on ul).</td></tr>
+<tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.navbar-end</code></td><td>Pushes an item to the right edge.</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.active</code></td><td>Marks the current tab or menu item (aria-current works too).</td></tr>
 <tr><td><code class="font-mono text-sm bg-surface-2 px-1 rounded">.tabs-pills</code></td><td>Combine with tabs for pill-shaped tabs.</td></tr>
 </tbody></table></div>
@@ -752,17 +753,17 @@
 
 <div class="card glass p-6">Frosted glass card</div>
 
-<ul class="list-group">
-  <li>Plain item</li>
-  <li><a href="#extras" aria-current="true">Current link</a></li>
-  <li><a href="#extras">Link item</a></li>
-</ul>
+<div class="list-group">
+  <span>Plain item</span>
+  <a href="#extras" aria-current="true">Current link</a>
+  <a href="#extras">Link item</a>
+</div>
 
 <div class="btn-group"><button class="btn btn-outline">Left</button><button class="btn btn-outline">Middle</button><button class="btn btn-outline">Right</button></div>
 
 <div class="floating"><input class="input" placeholder=" " id="fl-email"><label for="fl-email">Email</label></div>
 
-<div class="carousel carousel-peek carousel-hide-bar">
+<div class="carousel carousel-peek carousel-hide-bar gap-4">
   <div id="s1" class="card card-body">Slide 1 <a href="#s2">Next</a></div>
   <div id="s2" class="card card-body">Slide 2 <a href="#s1">Prev</a></div>
 </div>
@@ -782,17 +783,17 @@
 
 &lt;div class=&quot;card glass p-6&quot;&gt;Frosted glass card&lt;/div&gt;
 
-&lt;ul class=&quot;list-group&quot;&gt;
-  &lt;li&gt;Plain item&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#extras&quot; aria-current=&quot;true&quot;&gt;Current link&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#extras&quot;&gt;Link item&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
+&lt;div class=&quot;list-group&quot;&gt;
+  &lt;span&gt;Plain item&lt;/span&gt;
+  &lt;a href=&quot;#extras&quot; aria-current=&quot;true&quot;&gt;Current link&lt;/a&gt;
+  &lt;a href=&quot;#extras&quot;&gt;Link item&lt;/a&gt;
+&lt;/div&gt;
 
 &lt;div class=&quot;btn-group&quot;&gt;&lt;button class=&quot;btn btn-outline&quot;&gt;Left&lt;/button&gt;&lt;button class=&quot;btn btn-outline&quot;&gt;Middle&lt;/button&gt;&lt;button class=&quot;btn btn-outline&quot;&gt;Right&lt;/button&gt;&lt;/div&gt;
 
 &lt;div class=&quot;floating&quot;&gt;&lt;input class=&quot;input&quot; placeholder=&quot; &quot; id=&quot;fl-email&quot;&gt;&lt;label for=&quot;fl-email&quot;&gt;Email&lt;/label&gt;&lt;/div&gt;
 
-&lt;div class=&quot;carousel carousel-peek carousel-hide-bar&quot;&gt;
+&lt;div class=&quot;carousel carousel-peek carousel-hide-bar gap-4&quot;&gt;
   &lt;div id=&quot;s1&quot; class=&quot;card card-body&quot;&gt;Slide 1 &lt;a href=&quot;#s2&quot;&gt;Next&lt;/a&gt;&lt;/div&gt;
   &lt;div id=&quot;s2&quot; class=&quot;card card-body&quot;&gt;Slide 2 &lt;a href=&quot;#s1&quot;&gt;Prev&lt;/a&gt;&lt;/div&gt;
 &lt;/div&gt;
@@ -1015,7 +1016,7 @@
 </section>
 <section id="utilities" aria-labelledby="h-utilities" class="space-y-8">
 <h2 id="h-utilities" class="text-3xl font-bold tracking-tight">Utilities</h2>
-<p class="max-w-prose">820 utility rules, generated from <code>src/utilities/*.css</code> when this page is built. Class names follow familiar utility conventions (inspired by Tailwind CSS). The last column lists the prefixed versions that the build creates, such as <code>md:p-4</code> or <code>hover:bg-primary</code>.</p>
+<p class="max-w-prose">819 utility rules, generated from <code>src/utilities/*.css</code> when this page is built. Class names follow familiar utility conventions (inspired by Tailwind CSS). The last column lists the prefixed versions that the build creates, such as <code>md:p-4</code> or <code>hover:bg-primary</code>.</p>
 <div class="field max-w-md" id="util-search-box" hidden>
 <label class="label" for="util-search">Filter utilities by class name</label>
 <input class="input" id="util-search" type="search" placeholder="e.g. flex, p-4, bg-primary" autocomplete="off">
@@ -1089,8 +1090,8 @@
 <tr data-c=".scroll-mt-16"><td class="font-mono text-sm"><code>.scroll-mt-16</code></td><td class="text-sm font-mono break-all">scroll-margin-top:calc(var(--sh-space)*16)</td><td class="text-sm">-</td></tr>
 <tr data-c=".scroll-mt-20"><td class="font-mono text-sm"><code>.scroll-mt-20</code></td><td class="text-sm font-mono break-all">scroll-margin-top:calc(var(--sh-space)*20)</td><td class="text-sm">-</td></tr>
 <tr data-c=".scroll-mt-24"><td class="font-mono text-sm"><code>.scroll-mt-24</code></td><td class="text-sm font-mono break-all">scroll-margin-top:calc(var(--sh-space)*24)</td><td class="text-sm">-</td></tr>
-<tr data-c=".sr-only"><td class="font-mono text-sm"><code>.sr-only</code></td><td class="text-sm font-mono break-all">position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border-width:0</td><td class="text-sm">sm md lg xl</td></tr>
-<tr data-c=".not-sr-only"><td class="font-mono text-sm"><code>.not-sr-only</code></td><td class="text-sm font-mono break-all">position:static; width:auto; height:auto; padding:0; margin:0; overflow:visible; clip:auto; white-space:normal</td><td class="text-sm">sm md lg xl</td></tr>
+<tr data-c=".sr-only"><td class="font-mono text-sm"><code>.sr-only</code></td><td class="text-sm font-mono break-all">position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border-width:0</td><td class="text-sm">sm md lg xl</td></tr>
+<tr data-c=".not-sr-only"><td class="font-mono text-sm"><code>.not-sr-only</code></td><td class="text-sm font-mono break-all">position:static; width:auto; height:auto; padding:0; margin:0; overflow:visible; clip-path:none; white-space:normal</td><td class="text-sm">sm md lg xl</td></tr>
 </tbody></table></div>
 </section>
 <section id="u-flex-grid" aria-labelledby="h-u-flex-grid" class="space-y-3">
@@ -1609,13 +1610,13 @@
 <tr data-c=".bg-warning-soft"><td class="font-mono text-sm"><code>.bg-warning-soft</code></td><td class="text-sm font-mono break-all">background-color: color-mix(in oklab, var(--sh-warning) 15%, transparent)</td><td class="text-sm">-</td></tr>
 <tr data-c=".bg-danger-soft"><td class="font-mono text-sm"><code>.bg-danger-soft</code></td><td class="text-sm font-mono break-all">background-color: color-mix(in oklab, var(--sh-danger) 15%, transparent)</td><td class="text-sm">-</td></tr>
 <tr data-c=".bg-info-soft"><td class="font-mono text-sm"><code>.bg-info-soft</code></td><td class="text-sm font-mono break-all">background-color: color-mix(in oklab, var(--sh-info) 15%, transparent)</td><td class="text-sm">-</td></tr>
-<tr data-c=".text-primary"><td class="font-mono text-sm"><code>.text-primary</code></td><td class="text-sm font-mono break-all">color: color-mix(in oklab, color-mix(in oklab, var(--sh-primary) var(--sh-brand-text, 100%), var(--sh-text)) var(--sh-text-o), transparent)</td><td class="text-sm">hover</td></tr>
-<tr data-c=".text-secondary"><td class="font-mono text-sm"><code>.text-secondary</code></td><td class="text-sm font-mono break-all">color: color-mix(in oklab, color-mix(in oklab, var(--sh-secondary) var(--sh-brand-text, 100%), var(--sh-text)) var(--sh-text-o), transparent)</td><td class="text-sm">hover</td></tr>
-<tr data-c=".text-accent"><td class="font-mono text-sm"><code>.text-accent</code></td><td class="text-sm font-mono break-all">color: color-mix(in oklab, color-mix(in oklab, var(--sh-accent) var(--sh-brand-text, 100%), var(--sh-text)) var(--sh-text-o), transparent)</td><td class="text-sm">hover</td></tr>
-<tr data-c=".text-success"><td class="font-mono text-sm"><code>.text-success</code></td><td class="text-sm font-mono break-all">color: color-mix(in oklab, color-mix(in oklab, var(--sh-success) var(--sh-brand-text, 100%), var(--sh-text)) var(--sh-text-o), transparent)</td><td class="text-sm">hover</td></tr>
-<tr data-c=".text-warning"><td class="font-mono text-sm"><code>.text-warning</code></td><td class="text-sm font-mono break-all">color: color-mix(in oklab, color-mix(in oklab, var(--sh-warning) var(--sh-brand-text, 100%), var(--sh-text)) var(--sh-text-o), transparent)</td><td class="text-sm">hover</td></tr>
-<tr data-c=".text-danger"><td class="font-mono text-sm"><code>.text-danger</code></td><td class="text-sm font-mono break-all">color: color-mix(in oklab, color-mix(in oklab, var(--sh-danger) var(--sh-brand-text, 100%), var(--sh-text)) var(--sh-text-o), transparent)</td><td class="text-sm">hover</td></tr>
-<tr data-c=".text-info"><td class="font-mono text-sm"><code>.text-info</code></td><td class="text-sm font-mono break-all">color: color-mix(in oklab, color-mix(in oklab, var(--sh-info) var(--sh-brand-text, 100%), var(--sh-text)) var(--sh-text-o), transparent)</td><td class="text-sm">hover</td></tr>
+<tr data-c=".text-primary"><td class="font-mono text-sm"><code>.text-primary</code></td><td class="text-sm font-mono break-all">color: color-mix(in oklab, color-mix(in oklab, var(--sh-primary) var(--sh-brand-text), var(--sh-text)) var(--sh-text-o), transparent)</td><td class="text-sm">hover</td></tr>
+<tr data-c=".text-secondary"><td class="font-mono text-sm"><code>.text-secondary</code></td><td class="text-sm font-mono break-all">color: color-mix(in oklab, color-mix(in oklab, var(--sh-secondary) var(--sh-brand-text), var(--sh-text)) var(--sh-text-o), transparent)</td><td class="text-sm">hover</td></tr>
+<tr data-c=".text-accent"><td class="font-mono text-sm"><code>.text-accent</code></td><td class="text-sm font-mono break-all">color: color-mix(in oklab, color-mix(in oklab, var(--sh-accent) var(--sh-brand-text), var(--sh-text)) var(--sh-text-o), transparent)</td><td class="text-sm">hover</td></tr>
+<tr data-c=".text-success"><td class="font-mono text-sm"><code>.text-success</code></td><td class="text-sm font-mono break-all">color: color-mix(in oklab, color-mix(in oklab, var(--sh-success) var(--sh-brand-text), var(--sh-text)) var(--sh-text-o), transparent)</td><td class="text-sm">hover</td></tr>
+<tr data-c=".text-warning"><td class="font-mono text-sm"><code>.text-warning</code></td><td class="text-sm font-mono break-all">color: color-mix(in oklab, color-mix(in oklab, var(--sh-warning) var(--sh-brand-text), var(--sh-text)) var(--sh-text-o), transparent)</td><td class="text-sm">hover</td></tr>
+<tr data-c=".text-danger"><td class="font-mono text-sm"><code>.text-danger</code></td><td class="text-sm font-mono break-all">color: color-mix(in oklab, color-mix(in oklab, var(--sh-danger) var(--sh-brand-text), var(--sh-text)) var(--sh-text-o), transparent)</td><td class="text-sm">hover</td></tr>
+<tr data-c=".text-info"><td class="font-mono text-sm"><code>.text-info</code></td><td class="text-sm font-mono break-all">color: color-mix(in oklab, color-mix(in oklab, var(--sh-info) var(--sh-brand-text), var(--sh-text)) var(--sh-text-o), transparent)</td><td class="text-sm">hover</td></tr>
 <tr data-c=".text-default"><td class="font-mono text-sm"><code>.text-default</code></td><td class="text-sm font-mono break-all">color: color-mix(in oklab, var(--sh-text) var(--sh-text-o), transparent)</td><td class="text-sm">-</td></tr>
 <tr data-c=".text-muted"><td class="font-mono text-sm"><code>.text-muted</code></td><td class="text-sm font-mono break-all">color: color-mix(in oklab, var(--sh-text-muted) var(--sh-text-o), transparent)</td><td class="text-sm">-</td></tr>
 <tr data-c=".text-white"><td class="font-mono text-sm"><code>.text-white</code></td><td class="text-sm font-mono break-all">color: color-mix(in oklab, #fff var(--sh-text-o), transparent)</td><td class="text-sm">-</td></tr>
@@ -1678,8 +1679,8 @@
 <tr data-c=".border-gray-600"><td class="font-mono text-sm"><code>.border-gray-600</code></td><td class="text-sm font-mono break-all">border-color: color-mix(in oklab, #475569 var(--sh-border-o), transparent)</td><td class="text-sm">-</td></tr>
 <tr data-c=".border-gray-700"><td class="font-mono text-sm"><code>.border-gray-700</code></td><td class="text-sm font-mono break-all">border-color: color-mix(in oklab, #334155 var(--sh-border-o), transparent)</td><td class="text-sm">-</td></tr>
 <tr data-c=".border-gray-800"><td class="font-mono text-sm"><code>.border-gray-800</code></td><td class="text-sm font-mono break-all">border-color: color-mix(in oklab, #1e293b var(--sh-border-o), transparent)</td><td class="text-sm">-</td></tr>
-<tr data-c=".border-white"><td class="font-mono text-sm"><code>.border-white</code></td><td class="text-sm font-mono break-all">border-color: #fff</td><td class="text-sm">-</td></tr>
-<tr data-c=".border-black"><td class="font-mono text-sm"><code>.border-black</code></td><td class="text-sm font-mono break-all">border-color: #000</td><td class="text-sm">-</td></tr>
+<tr data-c=".border-white"><td class="font-mono text-sm"><code>.border-white</code></td><td class="text-sm font-mono break-all">border-color: color-mix(in oklab, #fff var(--sh-border-o), transparent)</td><td class="text-sm">-</td></tr>
+<tr data-c=".border-black"><td class="font-mono text-sm"><code>.border-black</code></td><td class="text-sm font-mono break-all">border-color: color-mix(in oklab, #000 var(--sh-border-o), transparent)</td><td class="text-sm">-</td></tr>
 <tr data-c=".border-transparent"><td class="font-mono text-sm"><code>.border-transparent</code></td><td class="text-sm font-mono break-all">border-color: transparent</td><td class="text-sm">-</td></tr>
 <tr data-c=".border-current"><td class="font-mono text-sm"><code>.border-current</code></td><td class="text-sm font-mono break-all">border-color: currentColor</td><td class="text-sm">-</td></tr>
 <tr data-c=".border-o-50"><td class="font-mono text-sm"><code>.border-o-50</code></td><td class="text-sm font-mono break-all">--sh-border-o: 50%</td><td class="text-sm">-</td></tr>
@@ -1736,9 +1737,9 @@
 <tr data-c=".rounded-l"><td class="font-mono text-sm"><code>.rounded-l</code></td><td class="text-sm font-mono break-all">border-top-left-radius: var(--sh-radius); border-bottom-left-radius: var(--sh-radius)</td><td class="text-sm">-</td></tr>
 <tr data-c=".rounded-l-lg"><td class="font-mono text-sm"><code>.rounded-l-lg</code></td><td class="text-sm font-mono break-all">border-top-left-radius: calc(var(--sh-radius) * 1.5); border-bottom-left-radius: calc(var(--sh-radius) * 1.5)</td><td class="text-sm">-</td></tr>
 <tr data-c=".rounded-l-none"><td class="font-mono text-sm"><code>.rounded-l-none</code></td><td class="text-sm font-mono break-all">border-top-left-radius: 0; border-bottom-left-radius: 0</td><td class="text-sm">-</td></tr>
-<tr data-c=".divide-x &gt; :not(:last-child)"><td class="font-mono text-sm"><code>.divide-x &gt; :not(:last-child)</code></td><td class="text-sm font-mono break-all">border-right-width: var(--sh-border-width); border-style: solid</td><td class="text-sm">-</td></tr>
+<tr data-c=".divide-x &gt; :not(:last-child)"><td class="font-mono text-sm"><code>.divide-x &gt; :not(:last-child)</code></td><td class="text-sm font-mono break-all">border-inline-end-width: var(--sh-border-width); border-style: solid</td><td class="text-sm">-</td></tr>
 <tr data-c=".divide-y &gt; :not(:last-child)"><td class="font-mono text-sm"><code>.divide-y &gt; :not(:last-child)</code></td><td class="text-sm font-mono break-all">border-bottom-width: var(--sh-border-width); border-style: solid</td><td class="text-sm">-</td></tr>
-<tr data-c=".divide-x-0 &gt; :not(:last-child)"><td class="font-mono text-sm"><code>.divide-x-0 &gt; :not(:last-child)</code></td><td class="text-sm font-mono break-all">border-right-width: 0</td><td class="text-sm">-</td></tr>
+<tr data-c=".divide-x-0 &gt; :not(:last-child)"><td class="font-mono text-sm"><code>.divide-x-0 &gt; :not(:last-child)</code></td><td class="text-sm font-mono break-all">border-inline-end-width: 0</td><td class="text-sm">-</td></tr>
 <tr data-c=".divide-y-0 &gt; :not(:last-child)"><td class="font-mono text-sm"><code>.divide-y-0 &gt; :not(:last-child)</code></td><td class="text-sm font-mono break-all">border-bottom-width: 0</td><td class="text-sm">-</td></tr>
 <tr data-c=".ring-0"><td class="font-mono text-sm"><code>.ring-0</code></td><td class="text-sm font-mono break-all">box-shadow: 0 0 0 0 var(--sh-ring-color, color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 50%, transparent))</td><td class="text-sm">-</td></tr>
 <tr data-c=".ring-1"><td class="font-mono text-sm"><code>.ring-1</code></td><td class="text-sm font-mono break-all">box-shadow: 0 0 0 1px var(--sh-ring-color, color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 50%, transparent))</td><td class="text-sm">-</td></tr>
@@ -1779,7 +1780,7 @@
 <tr data-c=".opacity-80"><td class="font-mono text-sm"><code>.opacity-80</code></td><td class="text-sm font-mono break-all">opacity: .8</td><td class="text-sm">-</td></tr>
 <tr data-c=".opacity-90"><td class="font-mono text-sm"><code>.opacity-90</code></td><td class="text-sm font-mono break-all">opacity: .9</td><td class="text-sm">-</td></tr>
 <tr data-c=".opacity-95"><td class="font-mono text-sm"><code>.opacity-95</code></td><td class="text-sm font-mono break-all">opacity: .95</td><td class="text-sm">-</td></tr>
-<tr data-g><th colspan="3" scope="colgroup" class="text-left">Backdrop filters: blur and saturate combine (frosted glass)</th></tr>
+<tr data-g><th colspan="3" scope="colgroup" class="text-left">Backdrop filters: blur and saturate combine (frosted glass); not inherited, so a nested filter starts clean</th></tr>
 <tr data-c=".backdrop-blur-none"><td class="font-mono text-sm"><code>.backdrop-blur-none</code></td><td class="text-sm font-mono break-all">--sh-bd-blur: 0</td><td class="text-sm">-</td></tr>
 <tr data-c=".backdrop-blur-sm"><td class="font-mono text-sm"><code>.backdrop-blur-sm</code></td><td class="text-sm font-mono break-all">--sh-bd-blur: 4px</td><td class="text-sm">-</td></tr>
 <tr data-c=".backdrop-blur"><td class="font-mono text-sm"><code>.backdrop-blur</code></td><td class="text-sm font-mono break-all">--sh-bd-blur: 8px</td><td class="text-sm">-</td></tr>
@@ -1835,7 +1836,7 @@
 </section>
 <section id="u-extras" aria-labelledby="h-u-extras" class="space-y-3">
 <h3 id="h-u-extras" class="text-2xl font-semibold">extras</h3>
-<p class="text-muted text-sm m-0">Extras: centering/position helpers, translate, object/overflow/overscroll, container queries (64 rules)</p>
+<p class="text-muted text-sm m-0">Extras: centering/position helpers, translate, object/overflow/overscroll, container queries (63 rules)</p>
 <div class="table-wrap"><table class="table table-compact table-hover util-table"><thead><tr><th scope="col">Class</th><th scope="col">CSS</th><th scope="col">Variants</th></tr></thead><tbody>
 <tr data-c=".top-1/2"><td class="font-mono text-sm"><code>.top-1/2</code></td><td class="text-sm font-mono break-all">top:50%</td><td class="text-sm">-</td></tr>
 <tr data-c=".left-1/2"><td class="font-mono text-sm"><code>.left-1/2</code></td><td class="text-sm font-mono break-all">left:50%</td><td class="text-sm">-</td></tr>
@@ -1897,7 +1898,6 @@
 <tr data-c=".float-none"><td class="font-mono text-sm"><code>.float-none</code></td><td class="text-sm font-mono break-all">float:none</td><td class="text-sm">-</td></tr>
 <tr data-c=".clear-both"><td class="font-mono text-sm"><code>.clear-both</code></td><td class="text-sm font-mono break-all">clear:both</td><td class="text-sm">-</td></tr>
 <tr data-g><th colspan="3" scope="colgroup" class="text-left">Text and flow</th></tr>
-<tr data-c=".antialiased"><td class="font-mono text-sm"><code>.antialiased</code></td><td class="text-sm font-mono break-all">-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale</td><td class="text-sm">-</td></tr>
 <tr data-c=".hyphens-auto"><td class="font-mono text-sm"><code>.hyphens-auto</code></td><td class="text-sm font-mono break-all">hyphens:auto</td><td class="text-sm">-</td></tr>
 <tr data-c=".text-ellipsis"><td class="font-mono text-sm"><code>.text-ellipsis</code></td><td class="text-sm font-mono break-all">text-overflow:ellipsis</td><td class="text-sm">-</td></tr>
 <tr data-c=".break-inside-avoid"><td class="font-mono text-sm"><code>.break-inside-avoid</code></td><td class="text-sm font-mono break-all">break-inside:avoid</td><td class="text-sm">-</td></tr>

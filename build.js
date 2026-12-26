@@ -131,7 +131,9 @@ const minify = css => tightMath(css
   .replace(/(\[[\w-]+[~|^$*]?=)"(-?[a-zA-Z_][\w-]*)"\]/g, '$1$2]')
   .replace(/(rgb\([^)]*?) \/ /g, '$1/')
   .replace(/(?<=[{}]|^)([^{}]*)\{/g, (m, sel) => sel.replace(/ ([+~]) /g, '$1') + '{')
-  .replace(/@media \(/g, '@media(')).trim();
+  .replace(/@media \(/g, '@media(')
+  // Join neighbours with the same body, except vendor pseudo-elements: one unknown selector would drop the whole list
+  .replace(/(?<=})([^{}@]+)\{([^{}]*)\}([^{}@]+)\{\2\}/g, (m, a, body, b) => /:-/.test(a + b) ? m : `${a},${b}{${body}}`)).trim();
 
 fs.mkdirSync(DIST, { recursive: true });
 const min = minify(out);

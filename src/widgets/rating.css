@@ -61,6 +61,6 @@
 .rating-input > input:focus-visible + label { background: color-mix(in oklab, var(--_c) 70%, var(--sh-text)); }
 /* Half stars: each label is half a star; even labels show the right half */
 .rating-half > label { width: calc(var(--_sz) / 2); -webkit-mask-size: var(--_sz) 100%; mask-size: var(--_sz) 100%; -webkit-mask-position: left; mask-position: left; }
-.rating-half > label:nth-of-type(even) { -webkit-mask-position: right; mask-position: right; }
+.rating-half > label:is(:nth-of-type(even):not(:dir(rtl)), :nth-of-type(odd):dir(rtl)) { -webkit-mask-position: right; mask-position: right; }
 .rating-input[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 @media (forced-colors: active) { .rating, .rating-input { forced-color-adjust: none; } }

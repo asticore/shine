@@ -1,5 +1,5 @@
 /* Overlay — .modal, .offcanvas, .btn-close, .dropdown/.menu, [data-tooltip]. Zero JS (native dialog/popover/details).
-   Knobs: --sh-card-radius, --sh-density, --sh-duration. Fade/slide use @starting-style (no keyframes). */
+   Knobs: --sh-card-radius, --sh-density, --sh-duration. Fade/slide use @starting-style. */
 
 /* ---- Modal & offcanvas shell ------------------------------------------- */
 .modal,
@@ -25,6 +25,7 @@
 .modal-lg { max-width: min(48rem, 100% - 2rem); }
 .modal-full {
   max-width: none;
+  max-height: none;
   width: calc(100% - 2rem);
   height: calc(100% - 2rem);
 }
@@ -33,13 +34,6 @@
 .offcanvas:is([open], :popover-open) {
   opacity: 1;
   transform: none;
-}
-
-@starting-style {
-  .modal:is([open], :popover-open) {
-    opacity: 0;
-    transform: scale(.96);
-  }
 }
 
 .modal::backdrop,
@@ -52,13 +46,16 @@
   background-color: color-mix(in oklab, black 50%, transparent);
 }
 
-@starting-style {
-  :is(.modal, .offcanvas):is([open], :popover-open)::backdrop { background-color: transparent; }
-}
-
+/* Lock the page behind a modal. Keep the scrollbar's width reserved, but only on pages that scroll:
+   a scroll() timeline is inactive when there is nothing to scroll, so short pages do not shift */
+@keyframes sh-gutter { from, to { scrollbar-gutter: stable; } }
 html:has(:modal) {
   overflow: hidden;
-  scrollbar-gutter: stable;
+  animation: sh-gutter both;
+  animation-timeline: scroll();
+}
+@supports not (animation-timeline: scroll()) {
+  html:has(:modal) { scrollbar-gutter: stable; }
 }
 
 .modal-header,
@@ -125,13 +122,6 @@ html:has(:modal) {
   inset: auto 0 0;
 }
 
-@starting-style {
-  .offcanvas:is([open], :popover-open) {
-    opacity: 0;
-    transform: var(--sh-oc);
-  }
-}
-
 /* ---- Close button ------------------------------------------------------ */
 .btn-close {
   display: inline-grid;
@@ -139,12 +129,7 @@ html:has(:modal) {
   flex: none;
   width: 2rem;
   height: 2rem;
-  padding: 0;
-  border: 0;
   border-radius: var(--sh-btn-radius, var(--sh-radius));
-  background: transparent;
-  color: inherit;
-  font: inherit;
   font-size: 1.5rem;
   line-height: 1;
   opacity: .6;
@@ -211,11 +196,7 @@ html:has(:modal) {
   display: block;
   width: 100%;
   padding: calc(var(--sh-space) * 2 * var(--sh-density)) calc(var(--sh-space) * 3 * var(--sh-density));
-  border: 0;
   border-radius: var(--sh-radius);
-  background: transparent;
-  color: inherit;
-  font: inherit;
   text-align: start;
   text-decoration: none;
 }
@@ -269,10 +250,6 @@ html:has(:modal) {
   opacity: 1;
 }
 
-@starting-style {
-  [data-tooltip]:is(:hover, :focus-visible, :focus-within)::after { opacity: 0; }
-}
-
 [data-tooltip-pos="bottom"]::after {
   inset: 100% auto auto 50%;
   margin: .5rem 0 0;
@@ -309,10 +286,23 @@ html:has(:modal) {
   box-shadow: var(--sh-elevation, var(--sh-shadow-1));
 }
 .toast-top { inset-block: 1rem auto; }
-.toast-left { inset-inline: 1rem auto; }
+.toast-left { left: 1rem; right: auto; }
 .toast-center {
   inset-inline: 0;
   margin-inline: auto;
+}
+/* Entry transitions. Kept after the open-state rules above, which have the same specificity */
+@starting-style {
+  .modal:is([open], :popover-open) {
+    opacity: 0;
+    transform: scale(.96);
+  }
+  :is(.modal, .offcanvas):is([open], :popover-open)::backdrop { background-color: transparent; }
+  .offcanvas:is([open], :popover-open) {
+    opacity: 0;
+    transform: var(--sh-oc);
+  }
+  [data-tooltip]:is(:hover, :focus-visible, :focus-within)::after { opacity: 0; }
 }
 /* No anchor positioning (older browsers): show the popover menu centered instead of off-screen */
 @supports not (position-area: block-end) {

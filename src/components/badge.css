@@ -23,7 +23,6 @@
 .badge-outline {
   background: transparent;
   border-color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 60%, transparent);
-  color: color-mix(in oklab, var(--sh-tone, var(--sh-primary)) 65%, var(--sh-text));
 }
 
 .avatar {
